@@ -1123,6 +1123,7 @@ var DB=null,me={uid:null,name:''},room=null,presence={},posAll={},scores={},team
 var game=null,inGame=false,loaded=false,lastSeq=0,curGid=null,finalizing=false,claimAt=0;
 var running=false,last=0,hud={},moved=false,sendAt=0,stateAt=0,beatAt=0,sentPos='';
 function keyOf(name){return encodeURIComponent(name).replace(/\./g,'%2E').replace(/%/g,'_')}
+function alive(r){return !!(r&&r.phase==='play'&&r.host&&DB.now()-(r.host.beat||0)<20000)} /* 20초 넘게 진행 담당이 없으면 버려진 판 */
 function isHost(){return !!(room&&room.phase==='play'&&room.host&&room.host.uid===me.uid)}
 
 /* ── 입장 ── */
@@ -1151,7 +1152,7 @@ function enter(){
 function drawLobby(){
   if(!DB)return;
   $('lbHello').textContent=me.name+' 님, 어서 오세요';
-  var playing=room&&room.phase==='play';
+  var playing=alive(room);
   $('btnPlay').textContent=playing?'진행 중인 게임에 합류':'게임 시작';
   $('lbState').textContent=playing?'지금 게임이 진행 중입니다. 바로 들어가 함께 일할 수 있습니다.':'접속한 사람 누구나 시작할 수 있습니다. 시작한 뒤에 들어와도 됩니다.';
   var ul=$('lbWho');ul.textContent='';var ids=Object.keys(presence);
@@ -1170,9 +1171,9 @@ function drawLobby(){
 }
 function pressPlay(){
   if(!DB)return;initAudio();
-  if(room&&room.phase==='play'){joinGame();return}
+  if(alive(room)){joinGame();return}
   var now=DB.now();
-  DB.tx('room',function(cur){if(cur&&cur.phase==='play')return;return {phase:'play',gid:'g'+now,host:{uid:me.uid,beat:now}}}).then(function(){joinGame()});
+  DB.tx('room',function(cur){if(cur&&cur.phase==='play'&&cur.host&&now-(cur.host.beat||0)<20000)return;return {phase:'play',gid:'g'+now,host:{uid:me.uid,beat:now}}}).then(function(){joinGame()});
 }
 
 /* ── 게임 들어가기 ── */
@@ -1418,6 +1419,7 @@ $('btnCopy').addEventListener('click',function(){
   var fail=function(){$('copyLine').classList.add('on');$('copyLine').select();$('copied').textContent='아래 문장을 길게 눌러 복사해 주세요.'};
   try{navigator.clipboard.writeText(lastLine).then(done,fail)}catch(e){fail()}
 });
+setInterval(function(){if(DB&&$('lobby').classList.contains('on'))drawLobby()},3000);
 buildBg();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){buildBg()})}
 window.__lk=function(){return {game:game,room:room,me:me,host:isHost(),loaded:loaded,posAll:posAll}};
