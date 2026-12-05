@@ -100,7 +100,7 @@ details ol{margin:6px 0;padding-left:20px}
   <ol>
     <li>방장이 방을 만들고 QR을 보여 주면, 각자 폰으로 스캔해 닉네임으로 참가함. 참가 순서대로 출제자가 됨</li>
     <li>출제자 폰에만 후보 단어 5개가 뜸. 그중 하나를 히든 워드로 고름(다시 뽑기 1번)</li>
-    <li>출제자가 힌트 단어를 내면 AI가 연관성을 소수점 첫째 자리까지 판정함. 다른 사람에게는 점수만 보임</li>
+    <li>출제자가 힌트 단어를 내면 AI가 연관성을 소수점 첫째 자리까지 판정함. 힌트와 점수는 기준점 미만이어도 모두에게 바로 보임</li>
     <li>공개 기준점(기본 95%) 이상이면 그 힌트를 공개하고 모두 맞히기 시작함. 미만이면 출제자가 추가 연상 단어를 냄</li>
     <li>단계마다 정한 횟수 안에 기준점을 못 넘기면 가장 높은 힌트를 공개함. 답 글자가 든 힌트·중복 힌트는 무효</li>
     <li>맞히는 사람은 단계마다 한 번씩 각자 폰으로 답함. 맞히면 +1점. 출제자는 비슷한 말을 정답으로 인정할 수 있음</li>
@@ -198,10 +198,10 @@ function stageHTML(){
       <div class="cands">${ui.cands.map(w=>`<button class="cand" data-pick="${esc(w)}" ${ui.saving?"disabled":""}>${esc(w)}</button>`).join("")}</div>
       <button class="btn ghost small" id="reroll" ${ui.rerolled?"disabled":""}>${ui.rerolled?"다시 뽑기 다 씀":"다시 뽑기 (1번)"}</button><p class="err" id="err">${esc(ui.err)}</p>`;
   }
-  const hs=hints(),rev=hs.filter(x=>x.revealed&&x.stage<g.stage);
+  const hs=hints(),rev=hs.filter(x=>x.stage<g.stage);
   if(g.phase==="hint"){
     let h=head+timerHTML(g.hintEnd);
-    if(rev.length)h+=`<div class="muted">공개된 힌트</div>${rev.map(x=>hrow(x.w,x.score,true)).join("")}`;
+    if(rev.length)h+=`<div class="muted">앞 단계 힌트</div>${rev.map(x=>hrow(x.w,x.score,true)).join("")}`;
     if(isSetter()){
       const sec=mySec();
       if(!sec)return h+`<div class="note hot">이 폰에서 히든 워드를 찾을 수 없습니다. 점수판 아래 '출제자 건너뛰기'로 다음 사람에게 넘기세요.</div>`;
@@ -212,13 +212,13 @@ function stageHTML(){
       <form class="row" id="fHint" style="margin-top:12px"><input type="text" id="hw" placeholder="연상 단어" maxlength="15" autocomplete="off">${st.judge==="manual"?'<input type="number" id="hs" min="0" max="100" step="0.1" placeholder="점수" style="flex:0 1 110px">':""}<button class="btn" ${ui.saving||cur.length>=st.maxTries?"disabled":""}>${ui.saving?"판정 중…":"판정 받기"}</button></form>`;
     }else{
       const cur=hs.filter(x=>x.stage===g.stage);
-      h+=`<p class="muted">${sName}님이 힌트를 내는 중입니다. 점수만 보입니다.</p>${cur.map(x=>hrow("",x.score,false)).join("")||'<p class="muted">아직 판정된 힌트 없음</p>'}`;
+      h+=`<p class="muted">${sName}님이 힌트를 내는 중입니다. 힌트와 점수가 바로 보입니다.</p>${cur.map(x=>hrow(x.w,x.score,true)).join("")||'<p class="muted">아직 판정된 힌트 없음</p>'}`;
     }
     return h+`<p class="err" id="err">${esc(ui.err)}</p>`;
   }
   if(g.phase==="guess"||g.phase==="reveal"){
     const list=guesses().filter(x=>x.stage===g.stage),mine=list.some(x=>x.pid===me),shown=g.phase==="reveal";
-    const rv=hs.filter(x=>x.revealed);
+    const rv=hs;
     let h=`<div class="stagebar"><h2>${g.stage}단계 ${shown?"정답 공개":"맞히기"}</h2><span class="tag">출제자 ${sName}</span></div>${shown?"":timerHTML(g.guessEnd)}${rv.map(x=>hrow(x.w,x.score,true)).join("")||'<p class="muted">시간 안에 힌트가 나오지 않았습니다</p>'}`;
     if(shown)h+=`<div class="note hot" style="margin-top:12px">이번 단계는 아무도 못 맞혔습니다. ${g.stage<3?`곧 ${g.stage+1}단계로 넘어갑니다.`:"곧 결과가 나옵니다."}</div>`;
     else if(isSetter())h+=`<p class="muted" style="margin-top:10px">1분 동안 모두 답을 냅니다. 답은 시간이 끝나면 한 번에 공개됩니다. 비슷한 말이면 '정답 인정'을 눌러 두세요. 이 화면을 켜 두세요.</p>`;
@@ -339,7 +339,7 @@ document.addEventListener("submit",async e=>{
         try{res=await judgeAI(sec.answer,w)}catch(x){ui.saving=false;render();err("AI 판정을 하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 방장이 판정을 '출제자가 직접 점수'로 바꿀 수 있습니다. ("+String(x&&(x.code||x.message)||"").slice(0,60)+")");return}}
       const hid="h"+Date.now().toString(36)+rid().slice(0,3);
       sec.hints=Object.assign(sec.hints||{},{[hid]:{w,reason:res.reason}});ls.set(secKey(),sec);
-      const pass=res.score>=st.th,p={[`game/hints/${hid}`]:{score:res.score,stage:g.stage,at:Date.now(),revealed:pass,w:pass?w:""}};
+      const pass=res.score>=st.th,p={[`game/hints/${hid}`]:{score:res.score,stage:g.stage,at:Date.now(),revealed:pass,w}};
       if(pass){p["game/phase"]="guess";p["game/guessEnd"]=now()+GUESS_MS}
       else{const cur=[...hints().filter(x=>x.stage===g.stage),{id:hid,score:res.score}];
         if(cur.length>=st.maxTries){const best=cur.sort((a,b)=>b.score-a.score)[0];
