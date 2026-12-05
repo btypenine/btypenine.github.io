@@ -279,11 +279,11 @@ JSON 하나만 답하세요: {"score": 숫자, "reason": "판정 이유 20자 �
   for(const name of aiModel?[aiModel,...MODELS.filter(m=>m!==aiModel)]:MODELS)for(let k=0;k<2;k++){
     try{
       const model=aiMod.getGenerativeModel(ai,{model:name,generationConfig:{temperature:0,responseMimeType:"application/json"}});
-      const r=await model.generateContent(prompt);const t=r.response.text();
+      const r=await Promise.race([model.generateContent(prompt),new Promise((_,j)=>setTimeout(()=>j(new Error("timeout")),10000))]);const t=r.response.text();
       const v=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
       const sc=Math.round(Number(v.score)*10)/10;if(!Number.isFinite(sc))throw new Error("점수 읽기 실패");
       aiModel=name;return {score:Math.max(0,Math.min(100,sc)),reason:String(v.reason||"").slice(0,40)};
-    }catch(e){last=e;const m=String(e&&e.message||"");if(/429|503|overload|RESOURCE_EXHAUSTED|UNAVAILABLE/i.test(m)&&k===0){await new Promise(r=>setTimeout(r,1500));continue}break}
+    }catch(e){last=e;const m=String(e&&e.message||"");if(m==="timeout"){if(aiModel===name)aiModel=null;break}if(/429|503|overload|RESOURCE_EXHAUSTED|UNAVAILABLE/i.test(m)&&k===0){await new Promise(r=>setTimeout(r,1500));continue}break}
   }
   throw last||new Error("AI 판정 실패");
 }
