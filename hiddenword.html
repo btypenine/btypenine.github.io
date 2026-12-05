@@ -105,6 +105,7 @@ details ol{margin:6px 0;padding-left:20px}
     <li>출제자가 힌트 단어를 내면 AI가 연관성을 소수점 첫째 자리까지 판정함. 힌트와 점수는 기준점 미만이어도 모두에게 바로 보임</li>
     <li>공개 기준점(기본 95%) 이상이면 그 힌트를 공개하고 모두 맞히기 시작함. 미만이면 출제자가 추가 연상 단어를 냄</li>
     <li>단계마다 정한 횟수 안에 기준점을 못 넘기면 가장 높은 힌트를 공개함. 답 글자가 든 힌트·중복 힌트는 무효</li>
+    <li>힌트와 답은 한 단어만 가능함(띄어쓰기·문장부호 없이 10자 이내)</li>
     <li>맞히는 사람은 단계마다 한 번씩 각자 폰으로 답함. 맞히면 +1점. 출제자는 비슷한 말을 정답으로 인정할 수 있음</li>
     <li>못 맞히면 다음 단계(최대 3단계). 3단계까지 아무도 못 맞히면 출제자 +2점</li>
     <li>시간 진행과 정답 확인은 방에 있는 폰 아무거나 맡음. 출제자 화면이 꺼져도 게임이 멈추지 않음</li>
@@ -162,6 +163,9 @@ function startRound(c,setter,round){c.game={phase:"pick",setter,rk:rid(),round,s
 const timerHTML=end=>end?`<div class="timer" id="tmr" data-end="${end}"><b id="tmrTx"></b><div class="tbar"><i id="tmrBar"></i></div></div>`:"";
 function pick5(){const a=WORDS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
 const err=t=>{ui.err=t;const e=$("#err");if(e)e.textContent=t};
+/* 한 단어만: 띄어쓰기·문장부호 없이 한글·영문·숫자 1~10자 */
+const oneWord=w=>/^[가-힣A-Za-z0-9]{1,10}$/.test(w);
+const WORD_MSG="한 단어만 낼 수 있습니다 (띄어쓰기·문장부호 없이 10자 이내)";
 
 /* ---------- 화면 ---------- */
 function render(){
@@ -213,7 +217,7 @@ function stageHTML(){
       h+=`<div class="env peek${ui.peek?" on":""}" id="peek" style="padding:14px"><span class="seal"></span><div class="s">내 히든 워드 · 누르고 있는 동안만 보임</div><div class="big"><span class="pw">${esc(g.ans||"")}</span><span class="ph">●●●</span></div></div>
       <div class="muted">이번 단계 힌트 (시도 ${cur.length}/${st.maxTries}) · ${st.th}% 이상이면 공개 · 힌트를 낼 때마다 1분이 다시 주어지고, 시간이 끝나면 가장 높은 힌트 공개</div>
       ${cur.map(x=>hrow(x.w,x.score,true)).join("")||'<p class="muted">아직 없음</p>'}
-      <form class="row" id="fHint" style="margin-top:12px"><input type="text" id="hw" placeholder="연상 단어" maxlength="15" autocomplete="off">${st.judge==="manual"?'<input type="number" id="hs" min="0" max="100" step="0.1" placeholder="점수" style="flex:0 1 110px">':""}<button class="btn" ${ui.saving||cur.length>=st.maxTries?"disabled":""}>${ui.saving?"판정 중…":"판정 받기"}</button></form>`;
+      <form class="row" id="fHint" style="margin-top:12px"><input type="text" id="hw" placeholder="연상 단어 (한 단어)" maxlength="10" autocomplete="off">${st.judge==="manual"?'<input type="number" id="hs" min="0" max="100" step="0.1" placeholder="점수" style="flex:0 1 110px">':""}<button class="btn" ${ui.saving||cur.length>=st.maxTries?"disabled":""}>${ui.saving?"판정 중…":"판정 받기"}</button></form>`;
     }else{
       const cur=hs.filter(x=>x.stage===g.stage);
       h+=`<p class="muted">${sName}님이 힌트를 내는 중입니다. 힌트와 점수가 바로 보입니다.</p>${cur.map(x=>hrow(x.w,x.score,true)).join("")||'<p class="muted">아직 판정된 힌트 없음</p>'}`;
@@ -228,7 +232,7 @@ function stageHTML(){
     else if(isSetter())h+=`<p class="muted" style="margin-top:10px">1분 동안 모두 답을 냅니다. 답은 시간이 끝나면 한 번에 공개됩니다. 비슷한 말이면 '정답 인정'을 눌러 두세요.</p>`;
     else if(!amPlayer())h+=`<p class="muted" style="margin-top:10px">참가자가 아니어서 보기만 합니다.</p>`;
     else if(mine)h+=`<p class="muted" style="margin-top:10px">답을 냈습니다. 시간이 끝나면 모두의 답이 한 번에 공개됩니다.</p>`;
-    else h+=`<form class="row" id="fGuess" style="margin-top:12px"><input type="text" id="gw" placeholder="정답 입력 (단계마다 한 번)" maxlength="15" autocomplete="off"><button class="btn" ${ui.saving?"disabled":""}>제출</button></form>`;
+    else h+=`<form class="row" id="fGuess" style="margin-top:12px"><input type="text" id="gw" placeholder="정답 한 단어 (단계마다 한 번)" maxlength="10" autocomplete="off"><button class="btn" ${ui.saving?"disabled":""}>제출</button></form>`;
     h+=`<p class="err" id="err">${esc(ui.err)}</p>`;
     const gl=players().filter(p=>p.id!==g.setter);
     h+=`<div class="muted" style="margin-top:6px">${shown?"모두의 답":`답 낸 사람 ${list.length}/${gl.length}`}</div>`;
@@ -337,7 +341,7 @@ document.addEventListener("submit",async e=>{
     if(id==="fJoin"){const v=$("#nick").value.trim();if(!v)return;if(players().some(p=>p.name===v&&p.id!==me)){err("같은 닉네임이 있습니다");return}
       ls.set("hw-name",v);ui.saving=true;await set(ref(db,ROOT+R+"/players/"+me),{name:v,score:0,joinedAt:Date.now()});ui.err="";}
     if(id==="fHint"){
-      const g=Gm(),st=S();const w=$("#hw").value.trim();if(!w||g.phase!=="hint"||!isSetter())return;if(g.hintEnd&&now()>g.hintEnd){err("시간이 끝났습니다");return}
+      const g=Gm(),st=S();const w=$("#hw").value.trim();if(!w||g.phase!=="hint"||!isSetter())return;if(!oneWord(w)){err(WORD_MSG);return}if(g.hintEnd&&now()>g.hintEnd){err("시간이 끝났습니다");return}
       const a=norm(g.ans),n=norm(w);
       if(n===a||n.includes(a)||a.includes(n)){err("답 글자가 들어간 힌트는 쓸 수 없습니다 (횟수에 안 셈)");return}
       if(hints().some(h=>norm(h.w)===n)){err("이미 낸 힌트입니다 (횟수에 안 셈)");return}
@@ -350,17 +354,17 @@ document.addEventListener("submit",async e=>{
         const sx=Object.assign({th:95,maxTries:5},c.settings||{});G.hints=G.hints||{};
         if(Object.values(G.hints).some(h=>norm(h.w)===n))return false;
         const cur=Object.entries(G.hints).filter(([,h])=>h.stage===G.stage);if(cur.length>=sx.maxTries)return false;
-        const t=now(),pass=res.score>=sx.th;G.hints[hid]={score:res.score,stage:G.stage,at:t,revealed:pass,w,reason:res.reason||""};
+        if(!oneWord(w))return false;const t=now(),pass=res.score>=sx.th;G.hints[hid]={score:res.score,stage:G.stage,at:t,revealed:pass,w,reason:res.reason||""};
         if(pass){G.phase="guess";G.guessEnd=t+GUESS_MS;msg=""}
         else if(cur.length+1>=sx.maxTries){const all=[...cur,[hid,G.hints[hid]]].sort((x,y)=>y[1].score-x[1].score);all[0][1].revealed=true;G.phase="guess";G.guessEnd=t+GUESS_MS;msg="시도를 다 써서 가장 높은 힌트를 공개했습니다"}
         else{G.hintEnd=t+HINT_MS;msg=`${f1(res.score)}% · ${sx.th}% 미만이라 추가 연상 단어를 내 주세요 (1분 다시 시작)`}
         return true});
       ui.err=ok?msg:"이미 다음 단계로 넘어가서 이 힌트는 반영되지 않았습니다";if(ok)ui.clear="hw";
     }
-    if(id==="fGuess"){const w=$("#gw").value.trim(),g=Gm();if(!w)return;
+    if(id==="fGuess"){const w=$("#gw").value.trim(),g=Gm();if(!w)return;if(!oneWord(w)){err(WORD_MSG);return}
       ui.saving=true;const gid="g"+Date.now().toString(36)+rid().slice(0,3);
       const ok=await tx(c=>{const G=c.game;if(!G||G.phase!=="guess"||G.rk!==g.rk||G.stage!==g.stage||G.setter===me)return false;
-        if(G.guessEnd&&now()>G.guessEnd+1500)return false;
+        if(G.guessEnd&&now()>G.guessEnd+1500)return false;if(!oneWord(w))return false;
         c.guesses=c.guesses||{};if(Object.values(c.guesses).some(x=>x.rk===G.rk&&x.stage===G.stage&&x.pid===me))return false;
         c.guesses[gid]={pid:me,rk:G.rk,stage:G.stage,w,status:"pending",at:now()};return true});
       ui.err=ok?"":"시간이 끝났거나 이미 답을 냈습니다";if(ok)ui.clear="gw";}
