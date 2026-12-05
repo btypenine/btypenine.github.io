@@ -110,6 +110,7 @@ details ol{margin:6px 0;padding-left:20px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getDatabase,ref,onValue,set,update,increment} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const CFG={"apiKey":"AIzaSyCMWzmD9qrhdo6mc7SDesKDczbU1gxVaBc","authDomain":"leekoos-tycoon.firebaseapp.com","databaseURL":"https://leekoos-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"leekoos-tycoon","storageBucket":"leekoos-tycoon.firebasestorage.app","messagingSenderId":"199403142941","appId":"1:199403142941:web:127cd11767b0aa0686abf4"};
 const BASE="https://btypenine.github.io/hiddenword.html";
@@ -126,7 +127,7 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e)
 
 let me=ls.get("hw-pid");if(!me){me="p"+rid()+rid();ls.set("hw-pid",me)}
 let R=(new URLSearchParams(location.search).get("r")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
-const app=initializeApp(CFG,"hiddenword");const db=getDatabase(app);
+const app=initializeApp(CFG,"hiddenword");const db=getDatabase(app);const auth=getAuth(app);let authed=false;
 let D=null,loaded=false,dbErr="",unsub=null,aiMod=null,aiModel=null,busy=false;
 let ui={cands:null,candRk:"",rerolled:false,resetAsk:false,skipAsk:false,saving:false,err:"",clear:""};
 
@@ -377,7 +378,9 @@ async function toggleFs(){const m=$("#fsMsg");m.textContent="";
 const fsSync=()=>{$("#fs").textContent=fsEl()?"전체화면 끄기":"전체화면"};
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 
-go(R);
+render();
+onAuthStateChanged(auth,u=>{if(u&&!authed){authed=true;go(R)}});
+signInAnonymously(auth).catch(e=>{dbErr="게임 서버에 접속하지 못했습니다. ("+(e&&e.code||"로그인")+")";loaded=true;D=null;render()});
 </script>
 </body>
 </html>
