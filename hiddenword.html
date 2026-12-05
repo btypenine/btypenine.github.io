@@ -60,6 +60,11 @@ input[type=text],input[type=number]{width:100%;min-height:50px;font-size:18px;bo
 .st{font-size:12px;color:var(--sub)}
 .guess{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .ok{color:var(--ok);font-weight:800}
+.timer{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.timer b{font:400 26px "Black Han Sans",sans-serif;font-variant-numeric:tabular-nums;min-width:2.6em;white-space:nowrap}
+.tbar{flex:1;height:10px;border-radius:5px;background:#2c0c14;overflow:hidden}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3b6b,#ffd0db);border-radius:5px}
+.timer.low b{color:var(--hot)}
 .qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
 .qr img{width:150px;height:150px;border-radius:10px;background:#fff;padding:6px;flex:none}
 .code{font:400 34px "Black Han Sans",sans-serif;letter-spacing:.12em}
@@ -128,7 +133,8 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e)
 let me=ls.get("hw-pid");if(!me){me="p"+rid()+rid();ls.set("hw-pid",me)}
 let R=(new URLSearchParams(location.search).get("r")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
 const app=initializeApp(CFG,"hiddenword");const db=getDatabase(app);const auth=getAuth(app);let authed=false;
-let D=null,loaded=false,dbErr="",unsub=null,aiMod=null,aiModel=null,busy=false;
+let D=null,loaded=false,dbErr="",unsub=null,aiMod=null,aiModel=null,busy=false,off=0;
+const HINT_MS=60000,GUESS_MS=60000,SHOW_MS=6000;const now=()=>Date.now()+off;
 let ui={cands:null,candRk:"",rerolled:false,resetAsk:false,skipAsk:false,saving:false,err:"",clear:""};
 
 const roomRef=()=>ref(db,ROOT+R);
@@ -147,6 +153,7 @@ const hrow=(w,score,show)=>`<div class="hint"><div class="w${show?"":" hid"}">${
 const up=p=>update(roomRef(),p);
 function nextSetter(){const o=players();if(!o.length)return null;const i=o.findIndex(p=>p.id===Gm().setter);return o[(i+1)%o.length].id}
 function newRound(setter,round){return {"game":{phase:"pick",setter,rk:rid(),round,stage:1},"guesses":null}}
+const timerHTML=end=>end?`<div class="timer" id="tmr" data-end="${end}"><b id="tmrTx"></b><div class="tbar"><i id="tmrBar"></i></div></div>`:"";
 function pick5(){const a=WORDS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
 const err=t=>{ui.err=t;const e=$("#err");if(e)e.textContent=t};
 
@@ -193,14 +200,14 @@ function stageHTML(){
   }
   const hs=hints(),rev=hs.filter(x=>x.revealed&&x.stage<g.stage);
   if(g.phase==="hint"){
-    let h=head;
+    let h=head+timerHTML(g.hintEnd);
     if(rev.length)h+=`<div class="muted">공개된 힌트</div>${rev.map(x=>hrow(x.w,x.score,true)).join("")}`;
     if(isSetter()){
       const sec=mySec();
       if(!sec)return h+`<div class="note hot">이 폰에서 히든 워드를 찾을 수 없습니다. 점수판 아래 '출제자 건너뛰기'로 다음 사람에게 넘기세요.</div>`;
       const cur=hs.filter(x=>x.stage===g.stage);
       h+=`<div class="env" style="padding:14px"><span class="seal"></span><div class="s">내 히든 워드</div><div class="big">${esc(sec.answer)}</div></div>
-      <div class="muted">이번 단계 힌트 (시도 ${cur.length}/${st.maxTries}) · ${st.th}% 이상이면 공개</div>
+      <div class="muted">이번 단계 힌트 (시도 ${cur.length}/${st.maxTries}) · ${st.th}% 이상이면 공개 · 1분 안에 못 넘기면 가장 높은 힌트 공개</div>
       ${cur.map(x=>hrow((sec.hints||{})[x.id]?.w||x.w,x.score,true)).join("")||'<p class="muted">아직 없음</p>'}
       <form class="row" id="fHint" style="margin-top:12px"><input type="text" id="hw" placeholder="연상 단어" maxlength="15" autocomplete="off">${st.judge==="manual"?'<input type="number" id="hs" min="0" max="100" step="0.1" placeholder="점수" style="flex:0 1 110px">':""}<button class="btn" ${ui.saving||cur.length>=st.maxTries?"disabled":""}>${ui.saving?"판정 중…":"판정 받기"}</button></form>`;
     }else{
@@ -209,23 +216,30 @@ function stageHTML(){
     }
     return h+`<p class="err" id="err">${esc(ui.err)}</p>`;
   }
-  if(g.phase==="guess"){
-    const list=guesses().filter(x=>x.stage===g.stage),mine=list.some(x=>x.pid===me);
-    let h=`<div class="stagebar"><h2>${g.stage}단계 맞히기</h2><span class="tag">출제자 ${sName}</span></div>${hs.filter(x=>x.revealed).map(x=>hrow(x.w,x.score,true)).join("")}`;
-    if(isSetter())h+=`<p class="muted" style="margin-top:10px">모두가 답하는 중입니다. 비슷한 말이면 '정답 인정'을 누르세요. 이 화면을 켜 두세요.</p>`;
+  if(g.phase==="guess"||g.phase==="reveal"){
+    const list=guesses().filter(x=>x.stage===g.stage),mine=list.some(x=>x.pid===me),shown=g.phase==="reveal";
+    const rv=hs.filter(x=>x.revealed);
+    let h=`<div class="stagebar"><h2>${g.stage}단계 ${shown?"정답 공개":"맞히기"}</h2><span class="tag">출제자 ${sName}</span></div>${shown?"":timerHTML(g.guessEnd)}${rv.map(x=>hrow(x.w,x.score,true)).join("")||'<p class="muted">시간 안에 힌트가 나오지 않았습니다</p>'}`;
+    if(shown)h+=`<div class="note hot" style="margin-top:12px">이번 단계는 아무도 못 맞혔습니다. ${g.stage<3?`곧 ${g.stage+1}단계로 넘어갑니다.`:"곧 결과가 나옵니다."}</div>`;
+    else if(isSetter())h+=`<p class="muted" style="margin-top:10px">1분 동안 모두 답을 냅니다. 답은 시간이 끝나면 한 번에 공개됩니다. 비슷한 말이면 '정답 인정'을 눌러 두세요. 이 화면을 켜 두세요.</p>`;
     else if(!amPlayer())h+=`<p class="muted" style="margin-top:10px">참가자가 아니어서 보기만 합니다.</p>`;
-    else if(mine)h+=`<p class="muted" style="margin-top:10px">이번 단계 답을 냈습니다. 결과를 기다리세요.</p>`;
+    else if(mine)h+=`<p class="muted" style="margin-top:10px">답을 냈습니다. 시간이 끝나면 모두의 답이 한 번에 공개됩니다.</p>`;
     else h+=`<form class="row" id="fGuess" style="margin-top:12px"><input type="text" id="gw" placeholder="정답 입력 (단계마다 한 번)" maxlength="15" autocomplete="off"><button class="btn" ${ui.saving?"disabled":""}>제출</button></form>`;
-    h+=`<p class="err" id="err">${esc(ui.err)}</p>
-    ${list.map(x=>`<div class="guess"><span>${esc(pname(x.pid))} · ${esc(x.w)}</span><span>${x.status==="pending"||x.status==="accepted"?'<span class="muted">확인 중…</span>':x.status==="wrong"?`<span class="muted">오답</span>${isSetter()?` <button class="btn ghost small" data-accept="${esc(x.id)}">정답 인정</button>`:""}`:'<span class="ok">정답</span>'}</span></div>`).join("")}
-    <button class="btn ghost" id="nextStage" style="width:100%;margin-top:14px">${g.stage<3?`아무도 못 맞힘 → ${g.stage+1}단계로`:"아무도 못 맞힘 → 판 끝내기"}</button>`;
+    h+=`<p class="err" id="err">${esc(ui.err)}</p>`;
+    const gl=players().filter(p=>p.id!==g.setter);
+    h+=`<div class="muted" style="margin-top:6px">${shown?"모두의 답":`답 낸 사람 ${list.length}/${gl.length}`}</div>`;
+    h+=list.map(x=>{const word=shown||isSetter()?esc(x.w):"●●●";
+      const tail=shown?(x.status==="right"?'<span class="ok">정답</span>':'<span class="muted">오답</span>'):isSetter()?(x.status==="accepted"?'<span class="ok">정답 인정됨</span>':`<button class="btn ghost small" data-accept="${esc(x.id)}">정답 인정</button>`):'<span class="muted">제출 완료</span>';
+      return `<div class="guess"><span>${esc(pname(x.pid))} · ${word}</span><span>${tail}</span></div>`}).join("");
+    if(!shown&&isSetter())h+=`<button class="btn ghost" id="revealNow" style="width:100%;margin-top:14px">지금 바로 공개하기</button>`;
     return h;
   }
   if(g.phase==="result"){
     const r=g.result||{};
     if(!r.scored)return head+`<p class="muted">출제자 폰에서 결과를 정리하는 중… (출제자 화면이 켜져 있어야 합니다)</p>`;
     return `<div class="stagebar"><h2>${g.round}판 결과</h2><span class="tag">출제자 ${sName}</span></div>
-    <div class="env"><span class="seal"></span><div class="s">히든 워드</div><div class="big">${esc(r.answer)}</div><div class="s">${r.winner?`<b>${esc(pname(r.winner))}</b> 정답 +1점`:`아무도 못 맞힘 · 출제자 <b>${sName}</b> +2점`}</div></div>
+    <div class="env"><span class="seal"></span><div class="s">히든 워드</div><div class="big">${esc(r.answer)}</div><div class="s">${(r.winners||[]).length?`<b>${(r.winners||[]).map(w=>esc(pname(w))).join(", ")}</b> 정답 · 각 +1점`:`아무도 못 맞힘 · 출제자 <b>${sName}</b> +2점`}</div></div>
+    ${guesses().filter(x=>x.stage===g.stage).length?`<div class="muted">${g.stage}단계 모두의 답</div>${guesses().filter(x=>x.stage===g.stage).map(x=>`<div class="guess"><span>${esc(pname(x.pid))} · ${esc(x.w)}</span>${x.status==="right"?'<span class="ok">정답</span>':'<span class="muted">오답</span>'}</div>`).join("")}`:""}
     <div class="muted">힌트 전부</div>${hs.map(x=>hrow(x.w,x.score,true)+(x.reason?`<div class="st">${x.stage}단계 · ${esc(x.reason)}</div>`:"")).join("")||'<p class="muted">없음</p>'}
     <button class="btn" id="nextRound" style="width:100%;margin-top:14px">다음 판 (출제자 ${esc(pname(nextSetter()))})</button>`;
   }
@@ -235,7 +249,7 @@ function renderBoard(){
   const b=$("#board");if(!R||!D){b.hidden=true;return}b.hidden=false;const g=Gm();
   const o=players().sort((a,c)=>(c.score||0)-(a.score||0));
   b.innerHTML=`<h2>점수판 <span class="tag">방 ${esc(R)}</span></h2>${o.map(p=>`<div class="sc"><span class="n">${esc(p.name)}${p.id===me?" (나)":""}${g.phase!=="lobby"&&p.id===g.setter?'<span class="badge">출제자</span>':""}</span><span class="p">${p.score||0}점</span></div>`).join("")||'<p class="muted">참가자가 들어오면 여기에 점수가 쌓입니다.</p>'}
-  <div class="row" style="margin-top:10px">${g.phase==="pick"||g.phase==="hint"||g.phase==="guess"?'<button class="btn ghost small" id="skip">출제자 건너뛰기</button>':""}<button class="btn ghost small" id="reset">게임 리셋</button>${g.phase!=="lobby"?'<button class="btn ghost small" id="showQr">QR 보기</button>':""}</div>
+  <div class="row" style="margin-top:10px">${g.phase==="pick"||g.phase==="hint"||g.phase==="guess"||g.phase==="reveal"?'<button class="btn ghost small" id="skip">출제자 건너뛰기</button>':""}<button class="btn ghost small" id="reset">게임 리셋</button>${g.phase!=="lobby"?'<button class="btn ghost small" id="showQr">QR 보기</button>':""}</div>
   ${ui.showQr&&g.phase!=="lobby"?`<div class="qr" style="margin-top:10px"><img id="qrImg" alt="게임방 QR 코드"><div class="code">${esc(R)}</div></div>`:""}
   ${ui.skipAsk?`<div class="note hot" style="margin-top:10px">출제자 ${esc(pname(g.setter))}님을 건너뛰고 다음 사람에게 넘길까요? 이번 판은 점수 없이 끝납니다.<div class="row" style="margin-top:8px"><button class="btn small" id="skipYes">넘기기</button><button class="btn ghost small" id="skipNo">취소</button></div></div>`:""}
   ${ui.resetAsk?`<div class="note hot" style="margin-top:10px"><b>어떻게 리셋할까요?</b> 모든 폰의 진행 중인 판과 점수가 지워지고 되돌릴 수 없습니다.<div class="row" style="margin-top:8px"><button class="btn small" id="resetKeep">참가자는 남기고 새로 시작</button><button class="btn ghost small" id="resetAll">참가자까지 모두 지우기</button><button class="btn ghost small" id="resetNo">취소</button></div></div>`:""}`;
@@ -275,22 +289,35 @@ JSON 하나만 답하세요: {"score": 숫자, "reason": "판정 이유 20자 �
 async function setterWork(){
   if(busy||!D||!isSetter())return;const g=Gm(),sec=mySec();if(!sec)return;busy=true;
   try{
+    const t=now();
+    if(g.phase==="hint"&&g.hintEnd&&t>g.hintEnd&&!ui.saving){
+      const cur=hints().filter(x=>x.stage===g.stage),p={"game/phase":"guess","game/guessEnd":t+GUESS_MS};
+      if(cur.length){const best=cur.slice().sort((a,b)=>b.score-a.score)[0];p[`game/hints/${best.id}/revealed`]=true;p[`game/hints/${best.id}/w`]=(sec.hints[best.id]||{}).w||""}
+      await up(p);
+    }
     if(g.phase==="guess"){
-      for(const x of guesses().filter(x=>x.status==="pending"||x.status==="accepted")){
-        const right=x.status==="accepted"||norm(x.w)===norm(sec.answer);
-        await up({[`guesses/${x.id}/status`]:right?"right":"wrong"});
-        if(right){await finish(x.pid,sec);break}
+      const gl=players().filter(x=>x.id!==g.setter).map(x=>x.id),list=guesses().filter(x=>x.stage===g.stage);
+      const all=gl.length>0&&gl.every(id=>list.some(x=>x.pid===id));
+      if((g.guessEnd&&t>g.guessEnd)||all||ui.revealNow){ui.revealNow=false;
+        const p={},win=[];
+        for(const x of list){const right=x.status==="accepted"||norm(x.w)===norm(sec.answer);p[`guesses/${x.id}/status`]=right?"right":"wrong";if(right&&!win.includes(x.pid))win.push(x.pid)}
+        if(win.length){await up(p);await finish(win,sec)}
+        else{p["game/phase"]="reveal";p["game/showEnd"]=t+SHOW_MS;await up(p)}
       }
     }
-    if(g.phase==="result"&&g.result&&!g.result.scored)await finish(null,sec);
+    if(g.phase==="reveal"&&g.showEnd&&t>g.showEnd){
+      if(g.stage<3)await up({"game/stage":g.stage+1,"game/phase":"hint","game/hintEnd":t+HINT_MS});
+      else await finish([],sec);
+    }
+    if(g.phase==="result"&&g.result&&!g.result.scored)await finish([],sec);
   }catch(e){}
   busy=false;
 }
-async function finish(winner,sec){
+async function finish(win,sec){
   const g=Gm(),p={};
-  if(winner)p[`players/${winner}/score`]=increment(1);else p[`players/${g.setter}/score`]=increment(2);
+  if(win.length)for(const w of win)p[`players/${w}/score`]=increment(1);else p[`players/${g.setter}/score`]=increment(2);
   for(const id in (sec.hints||{})){if(g.hints&&g.hints[id]){p[`game/hints/${id}/w`]=sec.hints[id].w;p[`game/hints/${id}/reason`]=sec.hints[id].reason||""}}
-  p["game/phase"]="result";p["game/result"]={winner:winner||null,answer:sec.answer,scored:true};
+  p["game/phase"]="result";p["game/result"]={winners:win,answer:sec.answer,scored:true};
   await up(p);
 }
 
@@ -302,7 +329,7 @@ document.addEventListener("submit",async e=>{
     if(id==="fJoin"){const v=$("#nick").value.trim();if(!v)return;if(players().some(p=>p.name===v&&p.id!==me)){err("같은 닉네임이 있습니다");return}
       ls.set("hw-name",v);ui.saving=true;await set(ref(db,ROOT+R+"/players/"+me),{name:v,score:0,joinedAt:Date.now()});ui.err="";}
     if(id==="fHint"){
-      const sec=mySec(),g=Gm(),st=S();const w=$("#hw").value.trim();if(!w||!sec)return;
+      const sec=mySec(),g=Gm(),st=S();const w=$("#hw").value.trim();if(!w||!sec)return;if(g.hintEnd&&now()>g.hintEnd){err("시간이 끝났습니다");return}
       const a=norm(sec.answer),n=norm(w);
       if(n===a||n.includes(a)||a.includes(n)){err("답 글자가 들어간 힌트는 쓸 수 없습니다 (횟수에 안 셈)");return}
       if(Object.values(sec.hints||{}).some(h=>norm(h.w)===n)){err("이미 낸 힌트입니다 (횟수에 안 셈)");return}
@@ -313,16 +340,16 @@ document.addEventListener("submit",async e=>{
       const hid="h"+Date.now().toString(36)+rid().slice(0,3);
       sec.hints=Object.assign(sec.hints||{},{[hid]:{w,reason:res.reason}});ls.set(secKey(),sec);
       const pass=res.score>=st.th,p={[`game/hints/${hid}`]:{score:res.score,stage:g.stage,at:Date.now(),revealed:pass,w:pass?w:""}};
-      if(pass)p["game/phase"]="guess";
+      if(pass){p["game/phase"]="guess";p["game/guessEnd"]=now()+GUESS_MS}
       else{const cur=[...hints().filter(x=>x.stage===g.stage),{id:hid,score:res.score}];
         if(cur.length>=st.maxTries){const best=cur.sort((a,b)=>b.score-a.score)[0];
           if(best.id===hid){p[`game/hints/${hid}`].revealed=true;p[`game/hints/${hid}`].w=w}else{p[`game/hints/${best.id}/revealed`]=true;p[`game/hints/${best.id}/w`]=(sec.hints[best.id]||{}).w||""}
-          p["game/phase"]="guess";ui.err="시도를 다 써서 가장 높은 힌트를 공개했습니다"}
+          p["game/phase"]="guess";p["game/guessEnd"]=now()+GUESS_MS;ui.err="시도를 다 써서 가장 높은 힌트를 공개했습니다"}
         else ui.err=`${f1(res.score)}% · ${st.th}% 미만이라 추가 연상 단어를 내 주세요`}
       if(pass)ui.err="";
       await up(p);ui.clear="hw";
     }
-    if(id==="fGuess"){const w=$("#gw").value.trim(),g=Gm();if(!w)return;if(guesses().some(x=>x.stage===g.stage&&x.pid===me))return;
+    if(id==="fGuess"){const w=$("#gw").value.trim(),g=Gm();if(!w)return;if(g.phase!=="guess"||(g.guessEnd&&now()>g.guessEnd)){err("시간이 끝났습니다");return}if(guesses().some(x=>x.stage===g.stage&&x.pid===me))return;
       ui.saving=true;const gid="g"+Date.now().toString(36)+rid().slice(0,3);
       await set(ref(db,ROOT+R+"/guesses/"+gid),{pid:me,rk:g.rk,stage:g.stage,w,status:"pending",at:Date.now()});ui.err="";ui.clear="gw";}
   }catch(x){err("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요")}
@@ -336,8 +363,9 @@ document.addEventListener("click",async e=>{
     if(t.dataset.th){await up({"settings/th":+t.dataset.th});return}
     if(t.dataset.tries){await up({"settings/maxTries":+t.dataset.tries});return}
     if(t.dataset.judge){await up({"settings/judge":t.dataset.judge});return}
-    if(t.dataset.pick){const g=Gm();ls.set(`hw-sec-${R}-${g.rk}`,{answer:t.dataset.pick,hints:{}});ui.saving=true;render();await up({"game/phase":"hint"});ui.saving=false;render();return}
+    if(t.dataset.pick){const g=Gm();ls.set(`hw-sec-${R}-${g.rk}`,{answer:t.dataset.pick,hints:{}});ui.saving=true;render();await up({"game/phase":"hint","game/hintEnd":now()+HINT_MS});ui.saving=false;render();return}
     if(t.dataset.accept){await up({[`guesses/${t.dataset.accept}/status`]:"accepted"});return}
+    if(t.id==="revealNow"){ui.revealNow=true;setterWork();return}
     const g=Gm();
     switch(t.id){
       case"mkRoom":{let c="";const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];
@@ -347,7 +375,6 @@ document.addEventListener("click",async e=>{
       case"showQr":ui.showQr=!ui.showQr;render();break;
       case"start":{const o=players();if(o.length<2)return;await up(newRound(o[0].id,1));break}
       case"reroll":ui.cands=pick5();ui.rerolled=true;render();break;
-      case"nextStage":if(g.phase!=="guess")return;if(g.stage<3)await up({"game/stage":g.stage+1,"game/phase":"hint"});else await up({"game/phase":"result","game/result":{winner:null,scored:false}});break;
       case"nextRound":await up(newRound(nextSetter(),(g.round||0)+1));break;
       case"skip":ui.skipAsk=!ui.skipAsk;ui.resetAsk=false;renderBoard();break;
       case"skipNo":ui.skipAsk=false;renderBoard();break;
@@ -379,7 +406,10 @@ const fsSync=()=>{$("#fs").textContent=fsEl()?"전체화면 끄기":"전체화�
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 
 render();
-onAuthStateChanged(auth,u=>{if(u&&!authed){authed=true;go(R)}});
+onAuthStateChanged(auth,u=>{if(u&&!authed){authed=true;onValue(ref(db,".info/serverTimeOffset"),s=>{off=s.val()||0});go(R)}});
+setInterval(()=>{const el=$("#tmr");if(el){const end=+el.dataset.end,left=Math.max(0,end-now()),tot=Gm().phase==="hint"?HINT_MS:GUESS_MS;
+  const tx=$("#tmrTx"),bar=$("#tmrBar");if(tx)tx.textContent=Math.ceil(left/1000)+"초";if(bar)bar.style.width=(left/tot*100)+"%";el.classList.toggle("low",left<10000)}
+  setterWork()},250);
 signInAnonymously(auth).catch(e=>{dbErr="게임 서버에 접속하지 못했습니다. ("+(e&&e.code||"로그인")+")";loaded=true;D=null;render()});
 </script>
 </body>
