@@ -1,0 +1,15 @@
+{
+  "name": "히든 워드 연상게임",
+  "short_name": "히든워드",
+  "start_url": "./hiddenword.html",
+  "scope": "./hiddenword.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#2a0710",
+  "theme_color": "#2a0710",
+  "lang": "ko",
+  "icons": [
+    {"src": "hiddenword-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "hiddenword-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0710">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="히든워드">
+<link rel="manifest" href="https://btypenine.github.io/hiddenword.webmanifest">
+<link rel="apple-touch-icon" href="https://btypenine.github.io/hiddenword-icon-192.png">
+<title>히든 워드 연상게임</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2a0710;--bg2:#1a050a;--panel:#140408;--line:#4a1a24;--ink:#fbeef0;--sub:#c9a3ab;--hot:#ff3b6b;--ok:#4fe0b0;--seal:#c8102e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#4a0d1c 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;min-height:100vh;overflow-x:clip}
+h1,h2,.big{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;text-wrap:balance}
+button,input{font:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header svg{flex:none}
+header h1{font-size:clamp(26px,6vw,38px);line-height:1.05;margin:0}
+header p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.card{background:linear-gradient(180deg,#1e0710,var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.tag{display:inline-block;font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.btn{min-height:48px;border:0;border-radius:12px;padding:10px 18px;background:var(--hot);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.btn.small{min-height:40px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid #ffd0db;outline-offset:2px}
+input[type=text],input[type=number]{width:100%;min-height:50px;font-size:18px;border-radius:12px;border:1px solid var(--line);background:#0d0205;color:var(--ink);padding:10px 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 160px}
+.muted{color:var(--sub);font-size:14px}
+.err{color:#ffb3c4;font-size:14px;min-height:20px;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#200810;color:var(--ink);padding:6px 14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--ink);color:#2a0710;font-weight:800}
+.note{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;color:var(--sub)}
+.note.hot{border-color:var(--hot);color:var(--ink)}
+.stagebar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.stagebar h2{margin:0;font-size:clamp(22px,5vw,30px);line-height:1.1}
+.env{position:relative;border-radius:14px;background:#f4e3e6;color:#2a0710;padding:22px 16px 18px;text-align:center;margin:14px 0}
+.env .big{font-size:clamp(30px,8vw,48px);line-height:1.1}
+.env .seal{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 4px #f4e3e6}
+.env .s{color:#7a4a55}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.cand{min-height:72px;border-radius:12px;border:0;background:#f4e3e6;color:#2a0710;font:400 22px "Black Han Sans","Noto Sans KR",sans-serif;cursor:pointer;box-shadow:0 6px 0 #9c6b76}
+.cand:active{transform:translateY(3px);box-shadow:0 3px 0 #9c6b76}
+.hint{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.hint .w{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint .w.hid{color:var(--sub);letter-spacing:.15em}
+.hint .s{text-align:right;font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.meter{position:relative;height:14px;border-radius:7px;background:#2c0c14;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:linear-gradient(90deg,#7a2a3a,#ff7d95);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.meter.pass i{background:linear-gradient(90deg,#ff3b6b,#ffd0db)}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--hot)}
+.st{font-size:12px;color:var(--sub)}
+.guess{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.ok{color:var(--ok);font-weight:800}
+.qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.qr img{width:150px;height:150px;border-radius:10px;background:#fff;padding:6px;flex:none}
+.code{font:400 34px "Black Han Sans",sans-serif;letter-spacing:.12em}
+.board{margin-top:16px}
+.board h2{font-size:20px;margin:0 0 8px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
+.sc .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .p{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{margin-left:6px;font-size:12px;border:1px solid var(--hot);color:var(--hot);border-radius:999px;padding:0 7px;white-space:nowrap}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--sub);min-height:44px;display:flex;align-items:center}
+details ol{margin:6px 0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="4" y="14" width="56" height="38" rx="5" fill="#f4e3e6"/>
+    <path d="M4 18 32 38 60 18" fill="none" stroke="#c9a3ab" stroke-width="2"/>
+    <circle cx="32" cy="36" r="10" fill="#c8102e"/><circle cx="32" cy="36" r="6.5" fill="none" stroke="#ff7d95" stroke-width="1.5"/>
+    <text x="32" y="40.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">?</text>
+  </svg>
+  <div style="flex:1"><h1>히든 워드 연상게임</h1><p>QR로 들어와 각자 폰으로 함께하는 단어 게임</p></div>
+  <button class="btn ghost small" id="fs" hidden>전체화면</button>
+</header>
+<p class="err" id="fsMsg" style="margin:-6px 0 10px"></p>
+<main class="card" id="stage" aria-live="polite"><p class="muted">게임판을 불러오는 중…</p></main>
+<section class="card board" id="board" hidden></section>
+<details class="card">
+  <summary>게임 규칙 보기</summary>
+  <ol>
+    <li>방장이 방을 만들고 QR을 보여 주면, 각자 폰으로 스캔해 닉네임으로 참가함. 참가 순서대로 출제자가 됨</li>
+    <li>출제자 폰에만 후보 단어 5개가 뜸. 그중 하나를 히든 워드로 고름(다시 뽑기 1번)</li>
+    <li>출제자가 힌트 단어를 내면 AI가 연관성을 소수점 첫째 자리까지 판정함. 다른 사람에게는 점수만 보임</li>
+    <li>공개 기준점(기본 95%) 이상이면 그 힌트를 공개하고 모두 맞히기 시작함. 미만이면 출제자가 추가 연상 단어를 냄</li>
+    <li>단계마다 정한 횟수 안에 기준점을 못 넘기면 가장 높은 힌트를 공개함. 답 글자가 든 힌트·중복 힌트는 무효</li>
+    <li>맞히는 사람은 단계마다 한 번씩 각자 폰으로 답함. 맞히면 +1점. 출제자는 비슷한 말을 정답으로 인정할 수 있음</li>
+    <li>못 맞히면 다음 단계(최대 3단계). 3단계까지 아무도 못 맞히면 출제자 +2점</li>
+    <li>히든 워드는 출제자 폰에만 있음. 출제자 폰이 판정과 정답 확인을 맡으므로 게임 중 화면을 켜 두어야 함</li>
+  </ol>
+  <p class="muted">데블스플랜 「히든 워드」를 바탕으로 만든 집에서 하는 판임.</p>
+</details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getDatabase,ref,onValue,set,update,increment} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const CFG={"apiKey":"AIzaSyCMWzmD9qrhdo6mc7SDesKDczbU1gxVaBc","authDomain":"leekoos-tycoon.firebaseapp.com","databaseURL":"https://leekoos-tycoon-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"leekoos-tycoon","storageBucket":"leekoos-tycoon.firebasestorage.app","messagingSenderId":"199403142941","appId":"1:199403142941:web:127cd11767b0aa0686abf4"};
+const BASE="https://btypenine.github.io/hiddenword.html";
+const ROOT="hiddenword/rooms/";
+const MODELS=["gemini-3.6-flash","gemini-3.5-flash-lite","gemini-2.5-flash"];
+const WORDS="사과 바다 기차 우산 커피 피아노 축구 호랑이 겨울 비행기 김치 병원 생일 거울 시계 달 눈사람 도서관 모기 라면 소방관 해바라기 지갑 마스크 캠핑 카메라 할머니 크리스마스 수박 지하철 냉장고 고양이 무지개 사막 별 편지 감기 결혼식 등산 치킨 노래방 공룡 화산 연필 학교 경찰 바나나 선풍기 다이어트 여권 시험 엘리베이터 해적 마법사 로봇 김밥 수영장 태풍 낚시 돼지 카지노 호텔 골프 다리미 칫솔 운동회 산타 귤 벚꽃 단풍 우체국 유령 왕관 보물 지도 나침반 사진 영화관 팝콘 아이스크림 비누 거북이 펭귄 기린 코끼리 빵 떡볶이 소금 설탕 열쇠 자물쇠 침대 베개 모자 장갑 목도리 신발 텐트 불꽃놀이 풍선 촛불 시장 은행 택시 자전거 헬멧 우주 외계인 공항 등대 섬 파도 모래 조개 어항 화분 시골 군대 회사 월급 휴가 여름 장마 번개 지진 피라미드 올림픽 월드컵 야구 볼링 스키 썰매 고드름 귀신 좀비 뱀파이어 천사 악마 왕자 공주 거인 마녀 드래곤 사자 늑대 여우 토끼 원숭이 판다 상어 고래 문어 오징어 새우 독수리 앵무새 닭 달걀 우유 치즈 피자 햄버거 초밥 짜장면 비빔밥 삼겹살 소주 맥주 와인 콜라 사탕 초콜릿 케이크 쿠키 도넛 망치 가위 바늘 단추 지퍼 안경 터널 고속도로 신호등 주유소 편의점 백화점 미용실 목욕탕 찜질방 놀이공원 동물원 박물관 교회 감옥 법원 선생님 의사 간호사 요리사 가수 배우 화가 기자 우주비행사".split(" ");
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=v=>String(v??"").replace(/\s+/g,"").toLowerCase();
+const f1=n=>(Math.round(Number(n)*10)/10).toFixed(1);
+const rid=()=>Math.random().toString(36).slice(2,10);
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let me=ls.get("hw-pid");if(!me){me="p"+rid()+rid();ls.set("hw-pid",me)}
+let R=(new URLSearchParams(location.search).get("r")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+const app=initializeApp(CFG,"hiddenword");const db=getDatabase(app);
+let D=null,loaded=false,dbErr="",unsub=null,aiMod=null,aiModel=null,busy=false;
+let ui={cands:null,candRk:"",rerolled:false,resetAsk:false,skipAsk:false,saving:false,err:"",clear:""};
+
+const roomRef=()=>ref(db,ROOT+R);
+const S=()=>Object.assign({th:95,maxTries:5,judge:"ai"},D&&D.settings||{});
+const Gm=()=>Object.assign({phase:"lobby",stage:1,round:0},D&&D.game||{});
+const players=()=>Object.entries(D&&D.players||{}).map(([id,p])=>({id,...p})).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
+const hints=()=>Object.entries(Gm().hints||{}).map(([id,h])=>({id,...h})).sort((a,b)=>(a.at||0)-(b.at||0));
+const guesses=()=>Object.entries(D&&D.guesses||{}).map(([id,g])=>({id,...g})).filter(g=>g.rk===Gm().rk).sort((a,b)=>(a.at||0)-(b.at||0));
+const pname=id=>{const p=(D&&D.players||{})[id];return p?p.name:"(나간 사람)"};
+const amPlayer=()=>!!(D&&D.players&&D.players[me]);
+const isSetter=()=>Gm().setter===me;
+const secKey=()=>`hw-sec-${R}-${Gm().rk}`;
+const mySec=()=>ls.get(secKey());
+const meter=s=>`<div class="meter${s>=S().th?" pass":""}"><i style="width:${Math.max(0,Math.min(100,s))}%"></i><b style="left:${S().th}%"></b></div>`;
+const hrow=(w,score,show)=>`<div class="hint"><div class="w${show?"":" hid"}">${show?esc(w):"●●●"}</div>${meter(score)}<div class="s">${f1(score)}%</div></div>`;
+const up=p=>update(roomRef(),p);
+function nextSetter(){const o=players();if(!o.length)return null;const i=o.findIndex(p=>p.id===Gm().setter);return o[(i+1)%o.length].id}
+function newRound(setter,round){return {"game":{phase:"pick",setter,rk:rid(),round,stage:1},"guesses":null}}
+function pick5(){const a=WORDS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,5)}
+const err=t=>{ui.err=t;const e=$("#err");if(e)e.textContent=t};
+
+/* ---------- 화면 ---------- */
+function render(){
+  const keep={};document.querySelectorAll("#stage input").forEach(i=>keep[i.id]=i.value);
+  const act=document.activeElement&&document.activeElement.id;
+  $("#stage").innerHTML=stageHTML();renderBoard();
+  for(const k in keep){const i=document.getElementById(k);if(i&&k!==ui.clear)i.value=keep[k]}ui.clear="";
+  if(act){const a=document.getElementById(act);if(a&&a.tagName==="INPUT")a.focus()}
+  const q=$("#qrImg");if(q&&window.qrcode){try{const c=qrcode(0,"M");c.addData(BASE+"?r="+R);c.make();q.src=c.createDataURL(6,2)}catch(e){}}
+}
+function stageHTML(){
+  if(!R)return `<div class="stagebar"><h2>게임방</h2></div>
+    <p>방장이 방을 만들면 QR이 나옵니다. 다른 사람은 그 QR을 스캔하면 바로 들어옵니다.</p>
+    <button class="btn" id="mkRoom" style="width:100%">새 게임방 만들기</button>
+    <p class="muted" style="margin-top:16px">방 코드를 받았다면</p>
+    <form class="row" id="fCode"><input type="text" id="codeIn" placeholder="방 코드 4자리" maxlength="6" autocomplete="off" style="text-transform:uppercase"><button class="btn ghost small">들어가기</button></form>
+    <p class="err" id="err">${esc(ui.err)}</p>`;
+  if(dbErr)return `<p>${esc(dbErr)}</p>`;
+  if(!loaded)return `<p class="muted">게임방 ${esc(R)}에 연결하는 중…</p>`;
+  if(!D)return `<p>방 ${esc(R)}을 찾을 수 없습니다.</p><button class="btn ghost" id="leave">처음으로</button>`;
+  const g=Gm(),st=S(),sName=esc(pname(g.setter));
+  if(g.phase==="lobby"){
+    const o=players();
+    let h=`<div class="stagebar"><h2>참가하기</h2><span class="tag">${o.length}명</span></div>
+    <div class="qr"><img id="qrImg" alt="게임방 QR 코드"><div><div class="muted">방 코드</div><div class="code">${esc(R)}</div><div class="row" style="margin-top:6px"><button class="btn ghost small" id="share">링크 보내기</button></div></div></div>`;
+    if(!amPlayer())h+=`<form class="row" id="fJoin"><input type="text" id="nick" placeholder="닉네임 (예: 다빈)" maxlength="10" autocomplete="off" value="${esc(ls.get("hw-name")||"")}"><button class="btn small">참가</button></form>`;
+    else h+=`<p class="muted">참가 완료. 모두 들어오면 누구든 '게임 시작'을 누르세요.</p>`;
+    h+=`<div class="chips">${o.map(p=>`<span class="chip">${esc(p.name)}${p.id===me?" (나)":""}<button class="btn ghost small" data-kick="${esc(p.id)}" aria-label="${esc(p.name)} 빼기" style="min-height:30px;padding:0 8px">✕</button></span>`).join("")||'<span class="muted">아직 없음</span>'}</div>
+    <div class="row"><span class="muted">공개 기준점</span>${[85,90,95].map(n=>`<button class="chip${st.th===n?" on":""}" data-th="${n}">${n}%</button>`).join("")}</div>
+    <div class="row" style="margin-top:6px"><span class="muted">단계마다 힌트 시도</span>${[3,5,7].map(n=>`<button class="chip${st.maxTries===n?" on":""}" data-tries="${n}">${n}번</button>`).join("")}</div>
+    <div class="row" style="margin-top:6px"><span class="muted">판정</span><button class="chip${st.judge==="ai"?" on":""}" data-judge="ai">AI 판정</button><button class="chip${st.judge==="manual"?" on":""}" data-judge="manual">출제자가 직접 점수</button></div>
+    <p class="err" id="err">${esc(ui.err)}</p><button class="btn" id="start" style="width:100%" ${o.length<2||!amPlayer()?"disabled":""}>게임 시작</button>`;
+    return h;
+  }
+  const head=`<div class="stagebar"><h2>${g.round}판 · ${g.stage}단계</h2><span class="tag">출제자 ${sName}</span></div>`;
+  if(g.phase==="pick"){
+    if(!isSetter())return head+`<div class="env"><span class="seal"></span><div class="big">${sName}</div><div class="s">님이 히든 워드를 고르는 중입니다</div></div>`;
+    if(ui.candRk!==g.rk){ui.cands=pick5();ui.candRk=g.rk;ui.rerolled=false}
+    return head+`<p>남에게 화면이 안 보이게 하고, 히든 워드 하나를 고르세요.</p>
+      <div class="cands">${ui.cands.map(w=>`<button class="cand" data-pick="${esc(w)}" ${ui.saving?"disabled":""}>${esc(w)}</button>`).join("")}</div>
+      <button class="btn ghost small" id="reroll" ${ui.rerolled?"disabled":""}>${ui.rerolled?"다시 뽑기 다 씀":"다시 뽑기 (1번)"}</button><p class="err" id="err">${esc(ui.err)}</p>`;
+  }
+  const hs=hints(),rev=hs.filter(x=>x.revealed&&x.stage<g.stage);
+  if(g.phase==="hint"){
+    let h=head;
+    if(rev.length)h+=`<div class="muted">공개된 힌트</div>${rev.map(x=>hrow(x.w,x.score,true)).join("")}`;
+    if(isSetter()){
+      const sec=mySec();
+      if(!sec)return h+`<div class="note hot">이 폰에서 히든 워드를 찾을 수 없습니다. 점수판 아래 '출제자 건너뛰기'로 다음 사람에게 넘기세요.</div>`;
+      const cur=hs.filter(x=>x.stage===g.stage);
+      h+=`<div class="env" style="padding:14px"><span class="seal"></span><div class="s">내 히든 워드</div><div class="big">${esc(sec.answer)}</div></div>
+      <div class="muted">이번 단계 힌트 (시도 ${cur.length}/${st.maxTries}) · ${st.th}% 이상이면 공개</div>
+      ${cur.map(x=>hrow((sec.hints||{})[x.id]?.w||x.w,x.score,true)).join("")||'<p class="muted">아직 없음</p>'}
+      <form class="row" id="fHint" style="margin-top:12px"><input type="text" id="hw" placeholder="연상 단어" maxlength="15" autocomplete="off">${st.judge==="manual"?'<input type="number" id="hs" min="0" max="100" step="0.1" placeholder="점수" style="flex:0 1 110px">':""}<button class="btn" ${ui.saving||cur.length>=st.maxTries?"disabled":""}>${ui.saving?"판정 중…":"판정 받기"}</button></form>`;
+    }else{
+      const cur=hs.filter(x=>x.stage===g.stage);
+      h+=`<p class="muted">${sName}님이 힌트를 내는 중입니다. 점수만 보입니다.</p>${cur.map(x=>hrow("",x.score,false)).join("")||'<p class="muted">아직 판정된 힌트 없음</p>'}`;
+    }
+    return h+`<p class="err" id="err">${esc(ui.err)}</p>`;
+  }
+  if(g.phase==="guess"){
+    const list=guesses().filter(x=>x.stage===g.stage),mine=list.some(x=>x.pid===me);
+    let h=`<div class="stagebar"><h2>${g.stage}단계 맞히기</h2><span class="tag">출제자 ${sName}</span></div>${hs.filter(x=>x.revealed).map(x=>hrow(x.w,x.score,true)).join("")}`;
+    if(isSetter())h+=`<p class="muted" style="margin-top:10px">모두가 답하는 중입니다. 비슷한 말이면 '정답 인정'을 누르세요. 이 화면을 켜 두세요.</p>`;
+    else if(!amPlayer())h+=`<p class="muted" style="margin-top:10px">참가자가 아니어서 보기만 합니다.</p>`;
+    else if(mine)h+=`<p class="muted" style="margin-top:10px">이번 단계 답을 냈습니다. 결과를 기다리세요.</p>`;
+    else h+=`<form class="row" id="fGuess" style="margin-top:12px"><input type="text" id="gw" placeholder="정답 입력 (단계마다 한 번)" maxlength="15" autocomplete="off"><button class="btn" ${ui.saving?"disabled":""}>제출</button></form>`;
+    h+=`<p class="err" id="err">${esc(ui.err)}</p>
+    ${list.map(x=>`<div class="guess"><span>${esc(pname(x.pid))} · ${esc(x.w)}</span><span>${x.status==="pending"||x.status==="accepted"?'<span class="muted">확인 중…</span>':x.status==="wrong"?`<span class="muted">오답</span>${isSetter()?` <button class="btn ghost small" data-accept="${esc(x.id)}">정답 인정</button>`:""}`:'<span class="ok">정답</span>'}</span></div>`).join("")}
+    <button class="btn ghost" id="nextStage" style="width:100%;margin-top:14px">${g.stage<3?`아무도 못 맞힘 → ${g.stage+1}단계로`:"아무도 못 맞힘 → 판 끝내기"}</button>`;
+    return h;
+  }
+  if(g.phase==="result"){
+    const r=g.result||{};
+    if(!r.scored)return head+`<p class="muted">출제자 폰에서 결과를 정리하는 중… (출제자 화면이 켜져 있어야 합니다)</p>`;
+    return `<div class="stagebar"><h2>${g.round}판 결과</h2><span class="tag">출제자 ${sName}</span></div>
+    <div class="env"><span class="seal"></span><div class="s">히든 워드</div><div class="big">${esc(r.answer)}</div><div class="s">${r.winner?`<b>${esc(pname(r.winner))}</b> 정답 +1점`:`아무도 못 맞힘 · 출제자 <b>${sName}</b> +2점`}</div></div>
+    <div class="muted">힌트 전부</div>${hs.map(x=>hrow(x.w,x.score,true)+(x.reason?`<div class="st">${x.stage}단계 · ${esc(x.reason)}</div>`:"")).join("")||'<p class="muted">없음</p>'}
+    <button class="btn" id="nextRound" style="width:100%;margin-top:14px">다음 판 (출제자 ${esc(pname(nextSetter()))})</button>`;
+  }
+  return "";
+}
+function renderBoard(){
+  const b=$("#board");if(!R||!D){b.hidden=true;return}b.hidden=false;const g=Gm();
+  const o=players().sort((a,c)=>(c.score||0)-(a.score||0));
+  b.innerHTML=`<h2>점수판 <span class="tag">방 ${esc(R)}</span></h2>${o.map(p=>`<div class="sc"><span class="n">${esc(p.name)}${p.id===me?" (나)":""}${g.phase!=="lobby"&&p.id===g.setter?'<span class="badge">출제자</span>':""}</span><span class="p">${p.score||0}점</span></div>`).join("")||'<p class="muted">참가자가 들어오면 여기에 점수가 쌓입니다.</p>'}
+  <div class="row" style="margin-top:10px">${g.phase==="pick"||g.phase==="hint"||g.phase==="guess"?'<button class="btn ghost small" id="skip">출제자 건너뛰기</button>':""}<button class="btn ghost small" id="reset">게임 리셋</button>${g.phase!=="lobby"?'<button class="btn ghost small" id="showQr">QR 보기</button>':""}</div>
+  ${ui.showQr&&g.phase!=="lobby"?`<div class="qr" style="margin-top:10px"><img id="qrImg" alt="게임방 QR 코드"><div class="code">${esc(R)}</div></div>`:""}
+  ${ui.skipAsk?`<div class="note hot" style="margin-top:10px">출제자 ${esc(pname(g.setter))}님을 건너뛰고 다음 사람에게 넘길까요? 이번 판은 점수 없이 끝납니다.<div class="row" style="margin-top:8px"><button class="btn small" id="skipYes">넘기기</button><button class="btn ghost small" id="skipNo">취소</button></div></div>`:""}
+  ${ui.resetAsk?`<div class="note hot" style="margin-top:10px"><b>어떻게 리셋할까요?</b> 모든 폰의 진행 중인 판과 점수가 지워지고 되돌릴 수 없습니다.<div class="row" style="margin-top:8px"><button class="btn small" id="resetKeep">참가자는 남기고 새로 시작</button><button class="btn ghost small" id="resetAll">참가자까지 모두 지우기</button><button class="btn ghost small" id="resetNo">취소</button></div></div>`:""}`;
+}
+
+/* ---------- AI 판정 (출제자 폰) ---------- */
+async function judgeAI(ans,word){
+  if(!aiMod){const [m]=await Promise.all([import("https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js")]);aiMod=m}
+  const ai=aiMod.getAI(app,{backend:new aiMod.GoogleAIBackend()});
+  const prompt=`한국어 단어 연상 게임의 심판입니다. 정답 단어와 힌트 단어 사이의 연관성을 0.0~100.0 사이 숫자로, 소수점 첫째 자리까지 매기세요(예: 93.7).
+이 게임은 후하게 판정합니다. "힌트만 듣고 정답을 맞힐 수 있나"가 아니라 "두 단어가 곧바로 이어지나"로 판정하고, 점수를 아끼지 마세요.
+기준:
+- 100.0: 같은 뜻, 동의어
+- 95.0~99.9: 정답의 대표 구성물·내용물·용도·짝꿍·핵심 특징처럼 곧바로 이어지는 단어 (예: 어항-물고기, 어항-수초, 바다-파도, 커피-카페인, 겨울-눈)
+- 90.0~94.9: 정답과 직접 관련되어 흔히 함께 쓰이는 단어 (예: 어항-유리, 어항-환수, 어항-여과기, 바다-모래)
+- 75.0~89.9: 관련은 분명하지만 한 단계 거쳐 이어짐 (예: 어항-거실)
+- 50.0~74.9: 약한 관련
+- 0.0~49.9: 거의 무관
+같은 급 안에서도 연관이 더 강할수록 높게, 소수점까지 구분하세요. 같은 단어 쌍에는 늘 같은 점수를 주세요.
+정답: ${ans}
+힌트: ${word}
+JSON 하나만 답하세요: {"score": 숫자, "reason": "판정 이유 20자 이내"}`;
+  let last=null;
+  for(const name of aiModel?[aiModel]:MODELS){
+    try{
+      const model=aiMod.getGenerativeModel(ai,{model:name,generationConfig:{temperature:0,responseMimeType:"application/json"}});
+      const r=await model.generateContent(prompt);const t=r.response.text();
+      const v=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+      const sc=Math.round(Number(v.score)*10)/10;if(!Number.isFinite(sc))throw new Error("점수 읽기 실패");
+      aiModel=name;return {score:Math.max(0,Math.min(100,sc)),reason:String(v.reason||"").slice(0,40)};
+    }catch(e){last=e}
+  }
+  throw last||new Error("AI 판정 실패");
+}
+
+/* ---------- 출제자 폰이 맡는 일 ---------- */
+async function setterWork(){
+  if(busy||!D||!isSetter())return;const g=Gm(),sec=mySec();if(!sec)return;busy=true;
+  try{
+    if(g.phase==="guess"){
+      for(const x of guesses().filter(x=>x.status==="pending"||x.status==="accepted")){
+        const right=x.status==="accepted"||norm(x.w)===norm(sec.answer);
+        await up({[`guesses/${x.id}/status`]:right?"right":"wrong"});
+        if(right){await finish(x.pid,sec);break}
+      }
+    }
+    if(g.phase==="result"&&g.result&&!g.result.scored)await finish(null,sec);
+  }catch(e){}
+  busy=false;
+}
+async function finish(winner,sec){
+  const g=Gm(),p={};
+  if(winner)p[`players/${winner}/score`]=increment(1);else p[`players/${g.setter}/score`]=increment(2);
+  for(const id in (sec.hints||{})){if(g.hints&&g.hints[id]){p[`game/hints/${id}/w`]=sec.hints[id].w;p[`game/hints/${id}/reason`]=sec.hints[id].reason||""}}
+  p["game/phase"]="result";p["game/result"]={winner:winner||null,answer:sec.answer,scored:true};
+  await up(p);
+}
+
+/* ---------- 입력 ---------- */
+document.addEventListener("submit",async e=>{
+  e.preventDefault();const id=e.target.id;if(ui.saving)return;
+  try{
+    if(id==="fCode"){const c=$("#codeIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.length<4){err("방 코드 4자리를 넣어 주세요");return}go(c);return}
+    if(id==="fJoin"){const v=$("#nick").value.trim();if(!v)return;if(players().some(p=>p.name===v&&p.id!==me)){err("같은 닉네임이 있습니다");return}
+      ls.set("hw-name",v);ui.saving=true;await set(ref(db,ROOT+R+"/players/"+me),{name:v,score:0,joinedAt:Date.now()});ui.err="";}
+    if(id==="fHint"){
+      const sec=mySec(),g=Gm(),st=S();const w=$("#hw").value.trim();if(!w||!sec)return;
+      const a=norm(sec.answer),n=norm(w);
+      if(n===a||n.includes(a)||a.includes(n)){err("답 글자가 들어간 힌트는 쓸 수 없습니다 (횟수에 안 셈)");return}
+      if(Object.values(sec.hints||{}).some(h=>norm(h.w)===n)){err("이미 낸 힌트입니다 (횟수에 안 셈)");return}
+      let res;
+      if(st.judge==="manual"){const v=$("#hs").value,s=Number(v);if(v===""||!(s>=0&&s<=100)){err("점수를 0~100으로 넣어 주세요");return}res={score:Math.round(s*10)/10,reason:"출제자 판정"}}
+      else{ui.saving=true;render();
+        try{res=await judgeAI(sec.answer,w)}catch(x){ui.saving=false;render();err("AI 판정을 하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 계속 안 되면 방장이 판정을 '출제자가 직접 점수'로 바꿀 수 있습니다. ("+String(x&&(x.code||x.message)||"").slice(0,60)+")");return}}
+      const hid="h"+Date.now().toString(36)+rid().slice(0,3);
+      sec.hints=Object.assign(sec.hints||{},{[hid]:{w,reason:res.reason}});ls.set(secKey(),sec);
+      const pass=res.score>=st.th,p={[`game/hints/${hid}`]:{score:res.score,stage:g.stage,at:Date.now(),revealed:pass,w:pass?w:""}};
+      if(pass)p["game/phase"]="guess";
+      else{const cur=[...hints().filter(x=>x.stage===g.stage),{id:hid,score:res.score}];
+        if(cur.length>=st.maxTries){const best=cur.sort((a,b)=>b.score-a.score)[0];
+          if(best.id===hid){p[`game/hints/${hid}`].revealed=true;p[`game/hints/${hid}`].w=w}else{p[`game/hints/${best.id}/revealed`]=true;p[`game/hints/${best.id}/w`]=(sec.hints[best.id]||{}).w||""}
+          p["game/phase"]="guess";ui.err="시도를 다 써서 가장 높은 힌트를 공개했습니다"}
+        else ui.err=`${f1(res.score)}% · ${st.th}% 미만이라 추가 연상 단어를 내 주세요`}
+      if(pass)ui.err="";
+      await up(p);ui.clear="hw";
+    }
+    if(id==="fGuess"){const w=$("#gw").value.trim(),g=Gm();if(!w)return;if(guesses().some(x=>x.stage===g.stage&&x.pid===me))return;
+      ui.saving=true;const gid="g"+Date.now().toString(36)+rid().slice(0,3);
+      await set(ref(db,ROOT+R+"/guesses/"+gid),{pid:me,rk:g.rk,stage:g.stage,w,status:"pending",at:Date.now()});ui.err="";ui.clear="gw";}
+  }catch(x){err("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요")}
+  ui.saving=false;render();
+});
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="fs"){toggleFs();return}
+  try{
+    if(t.dataset.kick){await set(ref(db,ROOT+R+"/players/"+t.dataset.kick),null);return}
+    if(t.dataset.th){await up({"settings/th":+t.dataset.th});return}
+    if(t.dataset.tries){await up({"settings/maxTries":+t.dataset.tries});return}
+    if(t.dataset.judge){await up({"settings/judge":t.dataset.judge});return}
+    if(t.dataset.pick){const g=Gm();ls.set(`hw-sec-${R}-${g.rk}`,{answer:t.dataset.pick,hints:{}});ui.saving=true;render();await up({"game/phase":"hint"});ui.saving=false;render();return}
+    if(t.dataset.accept){await up({[`guesses/${t.dataset.accept}/status`]:"accepted"});return}
+    const g=Gm();
+    switch(t.id){
+      case"mkRoom":{let c="";const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];
+        await set(ref(db,ROOT+c),{createdAt:Date.now(),settings:{th:95,maxTries:5,judge:"ai"}});go(c);break}
+      case"leave":go("");break;
+      case"share":{const url=BASE+"?r="+R;try{if(navigator.share)await navigator.share({title:"히든 워드 연상게임",text:"게임방 "+R,url});else{await navigator.clipboard.writeText(url);err("링크를 복사했습니다")}}catch(x){}break}
+      case"showQr":ui.showQr=!ui.showQr;render();break;
+      case"start":{const o=players();if(o.length<2)return;await up(newRound(o[0].id,1));break}
+      case"reroll":ui.cands=pick5();ui.rerolled=true;render();break;
+      case"nextStage":if(g.phase!=="guess")return;if(g.stage<3)await up({"game/stage":g.stage+1,"game/phase":"hint"});else await up({"game/phase":"result","game/result":{winner:null,scored:false}});break;
+      case"nextRound":await up(newRound(nextSetter(),(g.round||0)+1));break;
+      case"skip":ui.skipAsk=!ui.skipAsk;ui.resetAsk=false;renderBoard();break;
+      case"skipNo":ui.skipAsk=false;renderBoard();break;
+      case"skipYes":ui.skipAsk=false;await up(newRound(nextSetter(),(g.round||0)+1));break;
+      case"reset":ui.resetAsk=!ui.resetAsk;ui.skipAsk=false;renderBoard();break;
+      case"resetNo":ui.resetAsk=false;renderBoard();break;
+      case"resetKeep":case"resetAll":{ui.resetAsk=false;const p={game:null,guesses:null};
+        if(t.id==="resetAll")p.players=null;else for(const x of players())p[`players/${x.id}/score`]=0;
+        await up(p);window.scrollTo({top:0,behavior:"smooth"});break}
+    }
+  }catch(x){err("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요")}
+});
+
+/* ---------- 방 연결 ---------- */
+function go(code){
+  R=code;if(unsub){unsub();unsub=null}D=null;loaded=false;dbErr="";ui.err="";
+  history.replaceState(null,"",location.pathname+(R?"?r="+R:""));
+  if(R){const timer=setTimeout(()=>{if(!loaded){dbErr="게임방에 연결이 늦습니다. 인터넷 연결을 확인해 주세요.";render()}},10000);
+    unsub=onValue(roomRef(),s=>{clearTimeout(timer);loaded=true;dbErr="";D=s.val();render();setterWork()},e=>{clearTimeout(timer);loaded=true;dbErr="게임방을 열 수 없습니다. ("+(e&&e.code||"권한")+")";render()});}
+  render();
+}
+
+/* ---------- 전체화면 ---------- */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled)$("#fs").hidden=false;
+async function toggleFs(){const m=$("#fsMsg");m.textContent="";
+  try{if(fsEl())await (document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const d=document.documentElement;await (d.requestFullscreen||d.webkitRequestFullscreen).call(d)}}catch(x){m.textContent="이 화면에서는 전체화면이 막혀 있습니다"}}
+const fsSync=()=>{$("#fs").textContent=fsEl()?"전체화면 끄기":"전체화면"};
+document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
+
+go(R);
+</script>
+</body>
+</html>
