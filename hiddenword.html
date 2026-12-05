@@ -65,6 +65,8 @@ input[type=text],input[type=number]{width:100%;min-height:50px;font-size:18px;bo
 .tbar{flex:1;height:10px;border-radius:5px;background:#2c0c14;overflow:hidden}
 .tbar i{display:block;height:100%;background:linear-gradient(90deg,#ff3b6b,#ffd0db);border-radius:5px}
 .timer.low b{color:var(--hot)}
+.peek{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.peek .pw{display:none}.peek.on .pw{display:inline}.peek.on .ph{display:none}.peek .ph{letter-spacing:.12em;color:#9c6b76}
 .qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
 .qr img{width:150px;height:150px;border-radius:10px;background:#fff;padding:6px;flex:none}
 .code{font:400 34px "Black Han Sans",sans-serif;letter-spacing:.12em}
@@ -206,8 +208,8 @@ function stageHTML(){
       const sec=mySec();
       if(!sec)return h+`<div class="note hot">이 폰에서 히든 워드를 찾을 수 없습니다. 점수판 아래 '출제자 건너뛰기'로 다음 사람에게 넘기세요.</div>`;
       const cur=hs.filter(x=>x.stage===g.stage);
-      h+=`<div class="env" style="padding:14px"><span class="seal"></span><div class="s">내 히든 워드</div><div class="big">${esc(sec.answer)}</div></div>
-      <div class="muted">이번 단계 힌트 (시도 ${cur.length}/${st.maxTries}) · ${st.th}% 이상이면 공개 · 1분 안에 못 넘기면 가장 높은 힌트 공개</div>
+      h+=`<div class="env peek${ui.peek?" on":""}" id="peek" style="padding:14px"><span class="seal"></span><div class="s">내 히든 워드 · 누르고 있는 동안만 보임</div><div class="big"><span class="pw">${esc(sec.answer)}</span><span class="ph">●●●</span></div></div>
+      <div class="muted">이번 단계 힌트 (시도 ${cur.length}/${st.maxTries}) · ${st.th}% 이상이면 공개 · 힌트를 낼 때마다 1분이 다시 주어지고, 시간이 끝나면 가장 높은 힌트 공개</div>
       ${cur.map(x=>hrow((sec.hints||{})[x.id]?.w||x.w,x.score,true)).join("")||'<p class="muted">아직 없음</p>'}
       <form class="row" id="fHint" style="margin-top:12px"><input type="text" id="hw" placeholder="연상 단어" maxlength="15" autocomplete="off">${st.judge==="manual"?'<input type="number" id="hs" min="0" max="100" step="0.1" placeholder="점수" style="flex:0 1 110px">':""}<button class="btn" ${ui.saving||cur.length>=st.maxTries?"disabled":""}>${ui.saving?"판정 중…":"판정 받기"}</button></form>`;
     }else{
@@ -345,7 +347,7 @@ document.addEventListener("submit",async e=>{
         if(cur.length>=st.maxTries){const best=cur.sort((a,b)=>b.score-a.score)[0];
           if(best.id===hid){p[`game/hints/${hid}`].revealed=true;p[`game/hints/${hid}`].w=w}else{p[`game/hints/${best.id}/revealed`]=true;p[`game/hints/${best.id}/w`]=(sec.hints[best.id]||{}).w||""}
           p["game/phase"]="guess";p["game/guessEnd"]=now()+GUESS_MS;ui.err="시도를 다 써서 가장 높은 힌트를 공개했습니다"}
-        else ui.err=`${f1(res.score)}% · ${st.th}% 미만이라 추가 연상 단어를 내 주세요`}
+        else{p["game/hintEnd"]=now()+HINT_MS;ui.err=`${f1(res.score)}% · ${st.th}% 미만이라 추가 연상 단어를 내 주세요 (1분 다시 시작)`}}
       if(pass)ui.err="";
       await up(p);ui.clear="hw";
     }
@@ -405,6 +407,11 @@ async function toggleFs(){const m=$("#fsMsg");m.textContent="";
 const fsSync=()=>{$("#fs").textContent=fsEl()?"전체화면 끄기":"전체화면"};
 document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
 
+const peekOn=e=>{const el=e.target.closest&&e.target.closest("#peek");if(!el)return;ui.peek=true;el.classList.add("on")};
+const peekOff=()=>{if(!ui.peek)return;ui.peek=false;const el=$("#peek");if(el)el.classList.remove("on")};
+document.addEventListener("pointerdown",peekOn);["pointerup","pointercancel","blur"].forEach(t=>(t==="blur"?window:document).addEventListener(t,peekOff));
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#peek"))e.preventDefault()});
+document.addEventListener("visibilitychange",peekOff);
 render();
 onAuthStateChanged(auth,u=>{if(u&&!authed){authed=true;onValue(ref(db,".info/serverTimeOffset"),s=>{off=s.val()||0});go(R)}});
 setInterval(()=>{const el=$("#tmr");if(el){const end=+el.dataset.end,left=Math.max(0,end-now()),tot=Gm().phase==="hint"?HINT_MS:GUESS_MS;
