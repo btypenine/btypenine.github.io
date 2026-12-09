@@ -315,6 +315,13 @@ details.art .bd ol{padding-left:22px}
 .addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:16px}
 .addrow button{flex:none;border:0;background:var(--pine);color:#fff;border-radius:10px;padding:0 14px;font-weight:600;white-space:nowrap}
 .qadm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+/* ===== 2026-12-10 추가: 원우 화면 펼치기 ===== */
+.memtg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.memtg button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;word-break:keep-all}
+.memtg button i{font-style:normal;color:var(--muted);transition:transform .2s}
+.memtg button[aria-expanded="true"]{background:var(--pine-soft);border-color:var(--pine);color:var(--pine)}
+.memtg button[aria-expanded="true"] i{transform:rotate(180deg);color:var(--pine)}
+#offWrap{margin-bottom:12px}
 /* ===== 2026-12-10 추가: 관리자 로그인 · 알림 보내기 ===== */
 .addrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:16px}
 .pwin{font-size:20px !important;letter-spacing:.15em;text-align:center;font-family:var(--mono)}
@@ -383,14 +390,14 @@ details.art .bd ol{padding-left:22px}
   </section>
 
   <section id="s-fee">
-    <div class="sh"><h2>회비</h2><small>관리자 입력 · 모두 같이 봄</small></div>
+    <div class="sh"><h2>회비</h2><small>관리자 입력 · 납부자 이름은 관리자만 봄</small></div>
     <div class="seg3" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="1" aria-pressed="false">회비 규정(초안)</button><button type="button" data-t="2" aria-pressed="false">지난 시즌(2026)</button></div>
     <div class="card ledger" id="feeLedger">
       <div class="tot" id="tot"></div>
       <form id="addExp" style="margin-top:12px">
         <select id="eKind" aria-label="구분"><option value="in">입금 (회비·찬조)</option><option value="out">지출</option></select>
         <input id="eAmt" type="number" inputmode="numeric" placeholder="금액 (원)" aria-label="금액">
-        <input id="eWhat" class="full" type="text" placeholder="내용 (예: 연회비, 월례회 식대)" maxlength="40" aria-label="내용">
+        <input id="eWhat" class="full" type="text" placeholder="내용 (예: 연회비) · 이름은 적지 않기" maxlength="40" aria-label="내용">
         <select id="eWho" aria-label="원우"></select>
         <select id="eEv" aria-label="행사"></select>
         <input id="eDate" class="full" type="date" aria-label="날짜">
@@ -405,13 +412,19 @@ details.art .bd ol{padding-left:22px}
 
   <section id="s-mem">
     <div class="sh"><h2>원우</h2><small id="memCount"></small></div>
-    <div class="sh" style="margin-top:-2px"><b style="font-weight:600;font-size:14px">실무 운영진</b><small id="offNote"></small></div>
-    <div class="off" id="off"></div>
-    <div class="offetc" id="offEtc"></div>
-    <button type="button" class="btn" id="offAdd" hidden>＋ 임원·분과장 추가 (사무차장, 골프회장 등)</button>
     <input class="search" type="search" id="memQ" placeholder="이름·회사·업종으로 찾기 (예: 도장, 레이저)" aria-label="원우 찾기">
-    <div class="card"><div id="mems"></div></div>
-    <div class="btns"><button type="button" class="btn" id="memAdd" hidden>＋ 원우 추가</button></div>
+    <div class="memtg"><button type="button" id="tgMem" aria-expanded="false" aria-controls="memWrap"><span>👥 원우 전체 보기</span><i>▾</i></button><button type="button" id="tgOff" aria-expanded="false" aria-controls="offWrap"><span>🏅 운영진 구성 보기</span><i>▾</i></button></div>
+    <div id="offWrap" hidden>
+      <div class="sh" style="margin-top:4px"><b style="font-weight:600;font-size:14px">실무 운영진</b><small id="offNote"></small></div>
+      <div class="off" id="off"></div>
+      <div class="offetc" id="offEtc"></div>
+      <button type="button" class="btn" id="offAdd" hidden>＋ 임원·분과장 추가 (사무차장, 골프회장 등)</button>
+    </div>
+    <div id="memWrap" hidden>
+      <p class="s" id="memHint" hidden></p>
+      <div class="card"><div id="mems"></div></div>
+      <div class="btns"><button type="button" class="btn" id="memAdd" hidden>＋ 원우 추가</button></div>
+    </div>
     <p class="s">이름을 누르면 연락처가 열리고, 📞를 누르면 바로 전화해요. 내 정보는 내가 고칠 수 있어요.</p>
   </section>
 
@@ -612,7 +625,7 @@ details.art .bd ol{padding-left:22px}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.10-2";
+const APP_VER = "2026.12.10-3";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -712,6 +725,7 @@ const offs = () => { const o = {}; OFF0.forEach(x => o[x.id] = { ...x }); Object
 const rolesOf = name => [...new Set(offs().filter(o => o.n === name).map(o => o.r))];
 const isOfficer = () => meOk() && rolesOf(memOf(meKey).name).length > 0;
 let memEdit = null, mbKey = null;
+const memOpen = { mem: false, off: false };   // 원우 화면: 처음엔 접어 두고 단추로 펼침 (이 폰에서 열려 있는 동안만 기억)
 function renderMembers(){
   const O = $("#off"); O.innerHTML = "";
   const OF = offs(), ST = OF.filter(o => o.g === "staff"), ET = OF.filter(o => o.g !== "staff");
@@ -720,6 +734,10 @@ function renderMembers(){
   $("#offNote").textContent = "사무차장·골프회장은 미정"; $("#offAdd").hidden = !admin; $("#memAdd").hidden = !admin;
   const L = members(); $("#memCount").textContent = `원우 ${L.length}명`;
   const term = $("#memQ").value.trim().toLowerCase();
+  $("#offWrap").hidden = !memOpen.off; $("#memWrap").hidden = !(memOpen.mem || term);
+  $("#tgOff").setAttribute("aria-expanded", memOpen.off); $("#tgMem").setAttribute("aria-expanded", memOpen.mem);
+  $("#tgMem span").textContent = memOpen.mem ? "👥 원우 목록 접기" : `👥 원우 전체 보기 (${L.length}명)`; $("#tgOff span").textContent = memOpen.off ? "🏅 운영진 구성 접기" : "🏅 운영진 구성 보기";
+  $("#memHint").hidden = !term; $("#memHint").textContent = term ? `'${$("#memQ").value.trim()}' 찾은 결과` : "";
   const list = L.filter(([,m]) => !term || [m.name, m.co, m.biz, m.pos, m.nick, rolesOf(m.name).join(" ")].join(" ").toLowerCase().includes(term));
   const M = $("#mems"); M.innerHTML = "";
   if (!list.length) M.append(el("p", "s", "찾는 원우가 없어요."));
@@ -732,6 +750,8 @@ function renderMembers(){
   $("#setMeTx").textContent = meOk() ? `이 휴대폰: ${memFull(meKey)}` : "휴대폰 뒷자리로 본인 확인";
 }
 $("#memQ").addEventListener("input", renderMembers);
+$("#tgMem").onclick = () => { memOpen.mem = !memOpen.mem; renderMembers(); };
+$("#tgOff").onclick = () => { memOpen.off = !memOpen.off; renderMembers(); };
 function vcard(m){ return ["BEGIN:VCARD", "VERSION:3.0", `N:${m.name};;;;`, `FN:${m.name}`, m.co ? `ORG:${m.co}` : "", m.pos ? `TITLE:${m.pos}` : "", m.hp ? `TEL;TYPE=CELL:${m.hp}` : "", m.tel ? `TEL;TYPE=WORK:${String(m.tel).split("~")[0]}` : "", m.fax ? `TEL;TYPE=FAX:${m.fax}` : "", `NOTE:스마트허브 25기${m.biz ? " · " + m.biz : ""}`, "END:VCARD"].filter(Boolean).join("\r\n"); }
 function saveFile(name, text, type){ const a = el("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); }
 function openMb(k){
@@ -997,11 +1017,18 @@ function renderLedger(){
   const es = $("#eEv"); if (!es.contains(document.activeElement)) { const keep = es.value; es.innerHTML = ""; const o0 = el("option", null, "행사 (선택)"); o0.value = ""; es.append(o0); evs().forEach(e => { const o = el("option", null, `${md(e.d)} ${e.title}`); o.value = e.id; es.append(o); }); es.value = keep; }
   if (!$("#eDate").value) $("#eDate").value = today();
   const by = {}; L.filter(([,p]) => p.k === "in" && p.m).forEach(([,p]) => by[p.m] = (by[p.m] || 0) + p.amt);
-  const PD = $("#paid"); PD.innerHTML = ""; const tb = el("table"); tb.innerHTML = "<tr><th>원우</th><th class='r'>입금 합계</th></tr>";
-  members().forEach(([k, m]) => { const tr = el("tr"); tr.append(el("td", null, m.name), el("td", "r", by[k] ? won(by[k]) : "—")); tb.append(tr); }); PD.append(tb);
+  // 누가 냈는지는 관리자만 봄. 원우는 자기 입금 합계만 봄 (개인정보)
+  const PD = $("#paid"); PD.innerHTML = ""; $("#paidBox summary").textContent = admin ? "원우별 입금 합계 보기 (관리자만 보임)" : "내 입금 내역 보기";
+  if (admin) { const tb = el("table"); tb.innerHTML = "<tr><th>원우</th><th class='r'>입금 합계</th></tr>";
+    members().forEach(([k, m]) => { const tr = el("tr"); tr.append(el("td", null, m.name), el("td", "r", by[k] ? won(by[k]) : "—")); tb.append(tr); }); PD.append(tb); }
+  else if (!meOk()) PD.append(el("p", "s", "본인 확인을 하면 내 입금 내역을 볼 수 있어요."));
+  else { const mine = L.filter(([,p]) => p.k === "in" && p.m === meKey);
+    PD.append(el("p", "s", mine.length ? `${memLabel(meKey)} 님 입금 합계 ${won(by[meKey] || 0)}` : "아직 기록된 내 입금이 없어요."));
+    mine.forEach(([,p]) => { const r = el("div", "krow"); r.append(el("span", "k", md(p.d || today())), el("span", null, `${p.w || "입금"} · ${won(p.amt)}`)); PD.append(r); });
+    PD.append(el("p", "s", "다른 원우가 누가 얼마를 냈는지는 관리자만 볼 수 있어요.")); }
   const X = $("#exps"); X.innerHTML = ""; if (!L.length) X.append(el("p", "s", "아직 기록이 없어요."));
   L.forEach(([id, p]) => { const r = el("div", "exp"); const l = el("div"); l.append(document.createTextNode(p.w || (p.k === "in" ? "입금" : "지출")));
-    const ev = p.e ? evOf(p.e) : null; l.append(el("small", null, [md(p.d || today()), p.m ? memOf(p.m) && memOf(p.m).name : "", ev ? ev.title : "", p.by ? "입력 " + memLabel(p.by) : ""].filter(Boolean).join(" · ")));
+    const ev = p.e ? evOf(p.e) : null; l.append(el("small", null, [md(p.d || today()), admin && p.m ? memOf(p.m) && memOf(p.m).name : (p.m && p.m === meKey ? "내 입금" : ""), ev ? ev.title : "", p.by ? "입력 " + memLabel(p.by) : ""].filter(Boolean).join(" · ")));
     const a = el("span", "amt " + p.k, (p.k === "in" ? "+" : "−") + won(p.amt)); r.append(l, a); if (admin) { const x = el("button", null, "삭제"); x.type = "button"; armed(x, "삭제", "삭제?", () => change("pay", id, { del: true })); r.append(x); } else r.append(el("span"));
     X.append(r); });
 }
