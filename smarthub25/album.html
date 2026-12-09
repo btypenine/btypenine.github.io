@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스마트허브 25기 · 2027 사진책 편집기</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{--bg:#e9ece8;--ink:#1b2620;--muted:#66736b;--line:#d5dcd6;--pine:#1f5a43;--rose:#b4283c;--paper:#f8f6f0;--gold:#b98a2e;
+  --display:"Song Myung",Georgia,serif;--body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--pg:1045px;--z:.5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
+.bar{position:sticky;top:0;z-index:10;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.bar b{font-family:var(--display);font-size:18px;font-weight:400;margin-right:6px}
+.bar button,.bar select,.bar label.b{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;cursor:pointer}
+.bar .pri{background:var(--pine);border-color:var(--pine);color:#fff}
+.bar .st{font-size:12px;color:var(--muted);margin-left:4px}
+.help{max-width:860px;margin:14px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;line-height:1.6}
+.help h2{font-family:var(--display);font-weight:400;margin:0 0 6px}
+.help ol{margin:0;padding-left:20px}
+.help code{background:var(--bg);border-radius:4px;padding:0 4px}
+.counts{text-align:center;color:var(--muted);font-size:13px;margin:8px 0}
+.book{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:10px 14px 80px}
+.slot{width:calc(var(--pg) * var(--z));height:calc(var(--pg) * var(--z) + 22px);position:relative}
+.slot .pgno{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;color:var(--muted);font-family:var(--mono)}
+.slot .holder{width:var(--pg);height:var(--pg);transform:scale(var(--z));transform-origin:0 0;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+/* ---- 쪽 ---- */
+.page{width:var(--pg);height:var(--pg);background:var(--paper);position:relative;overflow:hidden;font-family:var(--body);color:var(--ink)}
+.page .in{position:absolute;inset:80px;display:flex;flex-direction:column}
+.page .run{position:absolute;top:40px;left:80px;right:80px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.page .folio{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ed{outline:1px dashed transparent;border-radius:4px;min-height:1em}
+.edit .ed{outline-color:rgba(31,90,67,.35)}
+.ed:empty::before{content:attr(data-ph);color:#b9b2a3}
+.photo{position:relative;overflow:hidden;background:#e6e2d8;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:15px}
+.photo.off{opacity:.25}
+.photo .tools{position:absolute;top:8px;right:8px;display:none;gap:6px}
+.edit .photo:hover .tools{display:flex}
+.photo .tools button{font:inherit;font-size:22px;border:0;border-radius:10px;padding:6px 12px;background:rgba(255,255,255,.92);cursor:pointer}
+/* 표지 */
+.cover{background:var(--pine);color:#fff}
+.cover .ph{position:absolute;left:0;right:0;top:0;height:640px}
+.cover .ph img{width:100%;height:100%;object-fit:cover}
+.cover .ttl{position:absolute;left:80px;right:80px;bottom:90px}
+.cover .ey{font-family:var(--mono);font-size:18px;letter-spacing:.2em;opacity:.8}
+.cover h1{font-family:var(--display);font-weight:400;font-size:84px;line-height:1.1;margin:10px 0 12px}
+.cover .sub{font-size:24px;opacity:.9}
+/* 장 표지 */
+.chap .ph{position:absolute;inset:0}
+.chap .ph img{width:100%;height:100%;object-fit:cover}
+.chap .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.65))}
+.chap .tx{position:absolute;left:80px;right:80px;bottom:90px;color:#fff}
+.chap .no{font-family:var(--mono);font-size:20px;letter-spacing:.2em;opacity:.85}
+.chap h2{font-family:var(--display);font-weight:400;font-size:72px;line-height:1.12;margin:8px 0 14px;word-break:keep-all}
+.chap .meta{font-size:22px;opacity:.95;line-height:1.6}
+.chap.noph{background:var(--pine)} .chap.noph .shade{display:none}
+/* 사진 쪽 */
+.grid{position:absolute;inset:80px 80px 90px;display:grid;gap:14px}
+.g1{grid-template:1fr/1fr}.g2{grid-template:1fr 1fr/1fr}.g2w{grid-template:1fr/1fr 1fr}.g3{grid-template:1.3fr 1fr/1fr 1fr}.g3 .photo:first-child{grid-column:1/-1}.g4{grid-template:1fr 1fr/1fr 1fr}
+/* 글 쪽 */
+.h{font-family:var(--display);font-size:44px;font-weight:400;margin:0 0 26px;line-height:1.2}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.q{background:#fff;border-radius:16px;padding:22px 24px;border:1px solid #ebe6da;font-size:19px;line-height:1.6;cursor:pointer}
+.q b{display:block;font-size:15px;color:var(--pine);margin-bottom:6px}
+.q .stars{color:var(--gold);letter-spacing:2px}
+.q.off{opacity:.25}
+.letter{font-size:22px;line-height:1.85;white-space:pre-wrap;flex:1}
+.offs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.offs div{border-top:3px solid var(--pine);padding-top:10px}
+.offs small{display:block;font-size:14px;color:var(--pine);font-weight:700}
+.offs b{font-size:24px;font-weight:600;display:block}
+.offs span{font-size:14px;color:var(--muted)}
+.yr{width:100%;border-collapse:collapse;font-size:20px}
+.yr td{padding:14px 6px;border-bottom:1px solid #e2dccd}
+.yr td:first-child{font-family:var(--mono);color:var(--muted);width:150px}
+.yr td.n{text-align:right;font-family:var(--mono);color:var(--pine);white-space:nowrap}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.big div{background:#fff;border-radius:18px;padding:26px 10px;text-align:center;border:1px solid #ebe6da}
+.big b{display:block;font-family:var(--mono);font-size:58px;font-weight:500;color:var(--pine)}
+.big small{font-size:18px;color:var(--muted)}
+.rank{margin-top:30px;font-size:20px}
+.rank div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2dccd}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;font-size:21px}
+.names span{border-bottom:1px solid #e2dccd;padding:8px 0}
+.names small{display:block;font-size:13px;color:var(--muted)}
+.colo{position:absolute;left:80px;right:80px;bottom:120px;font-size:17px;line-height:1.9;color:var(--muted)}
+.colo h3{font-family:var(--display);font-weight:400;color:var(--ink);font-size:34px;margin:0 0 16px}
+.memo{position:absolute;inset:140px 100px 120px;background:repeating-linear-gradient(transparent 0 55px,#ddd6c6 55px 56px)}
+.stage{position:absolute;left:-99999px;top:0}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>25기 1년 사진책</b>
+  <button id="load" class="pri">☁️ 앱 기록 불러오기</button>
+  <label class="b" for="bakIn">📄 백업 파일로 열기</label><input type="file" id="bakIn" accept=".json" hidden>
+  <label class="b" for="addIn">➕ 내 사진 더 넣기</label><input type="file" id="addIn" accept="image/*" multiple hidden>
+  <select id="addTo" title="더 넣을 사진의 장"></select>
+  <select id="zoom" title="보기 크기"><option value=".3">작게</option><option value=".5" selected>보통</option><option value=".8">크게</option></select>
+  <label class="b"><input type="checkbox" id="editTgl" checked> 편집 표시</label>
+  <button id="saveEd">💾 편집 저장</button>
+  <label class="b" for="edIn">📂 편집 불러오기</label><input type="file" id="edIn" accept=".json" hidden>
+  <button id="exp" disabled>🖼 JPG 내보내기 (ZIP)</button>
+  <span class="st" id="st">위 '앱 기록 불러오기'를 눌러 주세요</span>
+</div>
+<div class="help" id="help">
+  <h2>사용 방법 (PC 크롬·엣지 권장)</h2>
+  <ol>
+    <li><b>☁️ 앱 기록 불러오기</b>를 누르면 25기 앱에 올린 후기·사진·참석 기록으로 책이 자동으로 짜여요. 인터넷이 안 되면 앱의 '전체 백업 저장' 파일을 <b>📄 백업 파일로 열기</b>로 열어요.</li>
+    <li>구성: 겉표지 → 인사말·임원진 → 1년 한눈에 → <b>행사별 장</b>(장 표지 · 사진 · 후기) → 우리 1년 숫자 → 함께한 사람들 → 판권</li>
+    <li>고치기: <b>사진 위 👁</b> = 빼기/다시 넣기 · <b>⭐</b> = 이 장(또는 겉표지) 대표 사진으로 · <b>후기 카드 클릭</b> = 빼기/다시 넣기 · <b>점선 글자</b> = 직접 고치기 (비우면 인쇄 안 됨)</li>
+    <li>앱 사진은 폰 화질을 줄인 것이라, 더 선명한 원본(NAS 베스트컷 등)은 <b>➕ 내 사진 더 넣기</b>로 장을 골라 넣어요. 이 PC 안에만 저장되고 어디에도 올라가지 않아요.</li>
+    <li><b>💾 편집 저장</b>으로 편집 내용 파일을 받아 두면(NAS 보관) 다음에 <b>📂 편집 불러오기</b>로 그대로 이어서 할 수 있어요. 이 브라우저에도 자동 저장돼요.</li>
+    <li><b>🖼 JPG 내보내기</b> → 쪽마다 2468×2468 JPG(퍼블로그 8×8 규격)를 ZIP 하나로 받아요 → 압축 풀고 퍼블로그에 순서대로 올려요. 쪽 수는 짝수로 자동으로 맞춰요.</li>
+  </ol>
+</div>
+<div class="counts" id="counts"></div>
+<div class="book" id="book"></div>
+<div class="stage" id="stage"></div>
+<script src="data.js"></script>
+<script>
+"use strict";
+const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 앱(index.html)과 같은 저장소
+const TITLE = "스마트허브 25기", YEAR = "2027";   // SLOGAN·OFF0·EV0·MEM0 은 data.js
+const offsOf = S => { const o = {}; OFF0.forEach(x => o[x.id] = { ...x }); Object.entries((S || {}).off || {}).forEach(([k, v]) => o[k] = { ...(o[k] || {}), ...v, id: k }); return Object.values(o).filter(x => !x.del && x.n && x.r).sort((a, b) => (+a.o || 99) - (+b.o || 99)); };
+const $ = s => document.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const WK = "일월화수목금토", wk = d => WK[new Date(d + "T00:00:00Z").getUTCDay()];
+const mdw = d => `${+d.slice(5,7)}월 ${+d.slice(8,10)}일 (${wk(d)})`;
+const LS = { get(k,d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+let D = null;                                  // 앱 데이터
+let ED = LS.get("alb-ed", { off: {}, txt: {}, cover: {}, });   // 편집: off(빼기), txt(글), cover(장 대표사진)
+const saveEd = () => LS.set("alb-ed", ED);
+const st = t => $("#st").textContent = t;
+
+// ---------- 내 사진 (IndexedDB · 이 PC에만) ----------
+const idb = new Promise((res, rej) => { const r = indexedDB.open("sh25-album", 1); r.onupgradeneeded = () => r.result.createObjectStore("ph"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function idbAll(){ const db = await idb; return new Promise(res => { const out = []; const tx = db.transaction("ph").objectStore("ph").openCursor(); tx.onsuccess = e => { const c = e.target.result; if (c) { out.push({ id: c.key, ...c.value }); c.continue(); } else res(out); }; tx.onerror = () => res(out); }); }
+async function idbPut(id, v){ const db = await idb; return new Promise((res, rej) => { const t = db.transaction("ph", "readwrite"); t.objectStore("ph").put(v, id); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+function shrink(file, max, q){ return new Promise((res, rej) => { const img = new Image(); const u = URL.createObjectURL(file);
+  img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res({ d: c.toDataURL("image/jpeg", q), w: c.width, h: c.height }); };
+  img.onerror = () => { URL.revokeObjectURL(u); rej(0); }; img.src = u; }); }
+let MINE = [];
+
+// ---------- 앱 사진 불러오기 ----------
+const IMG = new Map();
+async function getText(url){ const r = await fetch(url); if (!r.ok) throw 0; let t = await r.text(); if (t.startsWith('"')) { try { t = JSON.parse(t); } catch(e) {} } return t; }
+async function imgSrc(p){ if (p.src) return p.src; if (IMG.has(p.id)) return IMG.get(p.id);
+  const pr = getText(STORE + "-ph-" + p.id).catch(() => getText(STORE + "-th-" + p.id)).catch(() => ""); IMG.set(p.id, pr); return pr; }
+
+// ---------- 데이터 정리 ----------
+function model(){
+  const S = D || {}; const mm0 = {}; MEM0.forEach(x => mm0[x.id] = { ...x }); Object.entries(S.mem || {}).forEach(([k, v]) => { if (v) mm0[k] = { ...(mm0[k] || {}), ...v }; });
+  const mem = Object.fromEntries(Object.entries(mm0).filter(([,m]) => m && !m.del && m.name));
+  const name = k => mem[k] ? (mem[k].nick || mem[k].name) : "회원";
+  const evm = {}; EV0.forEach(e => evm[e.id] = { ...e }); Object.entries(S.ev || {}).forEach(([k, v]) => evm[k] = { ...(evm[k] || {}), ...v, id: k });
+  const evs = Object.values(evm).filter(e => !e.del && e.d).sort((a, b) => a.d.localeCompare(b.d));
+  const revs = Object.entries(S.rev || {}).filter(([,r]) => r && !r.del).map(([id, r]) => ({ id, ...r, nm: name(r.who) }));
+  const att = id => { const L = Object.entries(S.att || {}).filter(([k, a]) => k.startsWith(id + "|") && a && a.go === "y" && mem[k.split("|")[1]]); return { n: L.length, fam: L.reduce((s, [,a]) => s + (a.fam || 0), 0), who: L.map(([k]) => k.split("|")[1]) }; };
+  const chapters = evs.map(e => { const rs = revs.filter(r => r.b === e.id).sort((a, b) => (a.c||0) - (b.c||0));
+    const photos = []; rs.forEach(r => (r.ph || []).forEach((pid, i) => photos.push({ id: pid, by: r.nm, grp: r.grp, w: (r.pw || [])[i] })));
+    MINE.filter(m => m.ch === e.id).forEach(m => photos.push({ id: m.id, src: m.d, by: "", mine: 1, w: [m.w, m.h] }));
+    return { e, rs, photos, att: att(e.id) }; }).filter(c => c.photos.length || c.rs.some(r => r.text) || c.att.n);
+  return { mem, name, evs, revs, chapters, att };
+}
+
+// ---------- 쪽 만들기 ----------
+let pages = [];
+const txt = (key, def, cls, ph) => { const v = key in ED.txt ? ED.txt[key] : def; const d = h("div", "ed " + (cls || "")); d.contentEditable = "true"; d.dataset.k = key; d.dataset.ph = ph || "여기를 눌러 쓰기"; d.textContent = v || ""; return d; };
+function photoEl(p, opts){
+  const d = h("div", "photo" + (ED.off[p.id] ? " off" : "")); const im = h("img"); im.alt = ""; im.decoding = "async"; d.append(im); d._p = p;
+  if (opts && opts.cap && p.by) d.append(h("div", "cap", esc(p.by)));
+  const tl = h("div", "tools"); const eye = h("button", null, "👁"); eye.title = "빼기/넣기"; eye.onclick = ev => { ev.stopPropagation(); ED.off[p.id] = !ED.off[p.id]; saveEd(); build(); };
+  const star = h("button", null, "⭐"); star.title = "대표 사진으로"; star.onclick = ev => { ev.stopPropagation(); ED.cover[opts && opts.key || "book"] = p.id; saveEd(); build(); toast("대표 사진으로 정했어요"); };
+  const starB = h("button", null, "📕"); starB.title = "겉표지로"; starB.onclick = ev => { ev.stopPropagation(); ED.cover.book = p.id; saveEd(); build(); toast("겉표지 사진으로 정했어요"); };
+  tl.append(eye, star, starB); d.append(tl); return d;
+}
+function page(cls, run){ const p = h("div", "page " + (cls || "")); if (run) { const r = h("div", "run"); r.append(h("span", null, esc(run[0])), h("span", null, esc(run[1] || ""))); p.append(r); } pages.push(p); return p; }
+function pickCover(ch){ const on = ch.photos.filter(p => !ED.off[p.id]); const k = ED.cover[ch.e.id]; return on.find(p => p.id === k) || on.find(p => p.grp) || on.find(p => p.w && p.w[0] >= p.w[1]) || on[0]; }
+function layout(list){ // 사진 묶음 → 쪽 (가로/세로 고려)
+  const out = []; let i = 0; const land = p => !p.w || p.w[0] >= p.w[1];
+  while (i < list.length) { const rest = list.length - i;
+    if (rest === 1) { out.push(["g1", list.slice(i, i + 1)]); i += 1; }
+    else if (rest === 2) { out.push([land(list[i]) && land(list[i+1]) ? "g2" : "g2w", list.slice(i, i + 2)]); i += 2; }
+    else if (rest === 3 || (rest % 4 === 3)) { out.push(["g3", list.slice(i, i + 3)]); i += 3; }
+    else { out.push(["g4", list.slice(i, i + 4)]); i += 4; } }
+  return out;
+}
+function build(){
+  const M = model(); pages = []; const book = $("#book"); book.innerHTML = "";
+  const allOn = M.chapters.flatMap(c => c.photos).filter(p => !ED.off[p.id]);
+  // 1. 겉표지
+  const cv = page("cover"); const cp = allOn.find(p => p.id === ED.cover.book) || allOn.find(p => p.grp) || allOn[0];
+  if (cp) { const w = h("div", "ph"); w.append(photoEl(cp, { key: "book" })); w.firstChild.style.height = "100%"; cv.append(w); }
+  const t = h("div", "ttl"); t.append(h("div", "ey", `SMART HUB · 25 · ${YEAR}`), txt("cv.t", `${TITLE}\n${YEAR} 함께한 1년`, "", "제목"), txt("cv.s", SLOGAN, "sub", "부제"));
+  t.children[1].style.cssText = "font-family:var(--display);font-size:84px;line-height:1.1;margin:10px 0 12px;white-space:pre-wrap"; cv.append(t);
+  // 2. 인사말 · 임원진
+  const p2 = page("", ["인사말", `${TITLE} ${YEAR}`]); const in2 = h("div", "in"); in2.append(h("h2", "h", "한 해를 마치며"),
+    txt("letter", "", "letter", "회장님 인사말이나 사무국장의 한 해 소감을 여기에 써 주세요. (비우면 인쇄 안 됨)"));
+  const offs = h("div", "offs"); offsOf(D).forEach(o => offs.append(h("div", null, `<small>${esc(o.r)}</small><b>${esc(o.n)}</b><span>${esc(o.c || "")}</span>`))); in2.append(h("div", null, `<div style="font-size:16px;color:var(--muted);margin-top:20px">${YEAR} 임원진</div>`), offs); p2.append(in2);
+  // 3. 1년 한눈에
+  const p3 = page("", ["1년 한눈에", YEAR]); const in3 = h("div", "in"); in3.append(h("h2", "h", `${YEAR} 우리가 함께한 날`)); const tb = h("table", "yr");
+  M.evs.forEach(e => { const a = M.att(e.id); const tr = h("tr"); tr.append(h("td", null, esc(e.d.slice(5).replace("-", ". "))), h("td", null, esc(e.title)), h("td", "n", a.n ? `${a.n + a.fam}명` : "")); tb.append(tr); });
+  in3.append(tb); p3.append(in3);
+  // 4. 행사별 장
+  M.chapters.forEach((ch, ci) => { const e = ch.e, on = ch.photos.filter(p => !ED.off[p.id]), cover = pickCover(ch);
+    const cpg = page("chap" + (cover ? "" : " noph")); if (cover) { const w = h("div", "ph"); const pe = photoEl(cover, { key: e.id }); pe.style.height = "100%"; w.append(pe); cpg.append(w); } cpg.append(h("div", "shade"));
+    const tx = h("div", "tx"); tx.append(h("div", "no", `CHAPTER ${String(ci + 1).padStart(2, "0")}`), h("h2", null, esc(e.title)),
+      h("div", "meta", esc(e.d2 && e.d2 !== e.d ? `${mdw(e.d)} ~ ${mdw(e.d2)}` : mdw(e.d)) + (e.place ? "<br>" + esc(e.place) : "") + (ch.att.n ? `<br>회원 ${ch.att.n}명 · 가족 ${ch.att.fam}명` : "")),
+      txt("ch." + e.id, "", "", "이날 한 줄 (선택)")); tx.lastChild.style.cssText = "font-size:22px;margin-top:10px"; cpg.append(tx);
+    const rest = ch.photos.filter(p => !cover || p.id !== cover.id);     // 빼둔 사진도 보이게 (흐리게) → 다시 넣을 수 있음
+    layout(rest).forEach(([g, L]) => { const pg = page("", [`CHAPTER ${String(ci + 1).padStart(2, "0")}`, e.title]); const G = h("div", "grid " + g); L.forEach(p => G.append(photoEl(p, { key: e.id, cap: true }))); pg.append(G); });
+    const qs = ch.rs.filter(r => r.text); for (let i = 0; i < qs.length; i += 6) { const pg = page("", [`CHAPTER ${String(ci + 1).padStart(2, "0")}`, "한마디"]); const inq = h("div", "in");
+      inq.append(h("h2", "h", i ? "한마디 (이어서)" : "그날의 한마디")); const Q = h("div", "quotes");
+      qs.slice(i, i + 6).forEach(r => { const k = "q" + r.id; const c = h("div", "q" + (ED.off[k] ? " off" : ""), `<b>${esc(r.nm)} ${r.st ? `<span class="stars">${"★".repeat(r.st)}</span>` : ""}</b>${esc(r.text.length > 160 ? r.text.slice(0, 158) + "…" : r.text)}`);
+        c.onclick = () => { ED.off[k] = !ED.off[k]; saveEd(); build(); }; Q.append(c); }); inq.append(Q); pg.append(inq); } });
+  // 5. 숫자
+  const p5 = page("", ["우리 1년 숫자", YEAR]); const in5 = h("div", "in"); in5.append(h("h2", "h", "숫자로 본 우리 1년"));
+  const tot = M.chapters.reduce((s, c) => s + c.att.n + c.att.fam, 0); const nph = allOn.length, nrv = M.revs.length;
+  const big = h("div", "big"); [[M.evs.filter(e => e.d <= new Date().toISOString().slice(0, 10)).length || M.evs.length, "번 만났어요"], [tot, "명이 함께 (연인원)"], [nph, "장의 사진"]].forEach(([v, l]) => big.append(h("div", null, `<b>${v}</b><small>${l}</small>`))); in5.append(big);
+  const cnt = {}; M.chapters.forEach(c => c.att.who.forEach(k => cnt[k] = (cnt[k] || 0) + 1));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5); if (top.length) { const R = h("div", "rank", `<div style="border:0;color:var(--muted);font-size:16px">🏅 개근상 후보 (참석 횟수)</div>`); top.forEach(([k, n]) => R.append(h("div", null, `<span>${esc(M.mem[k].name)}</span><b>${n}회</b>`))); in5.append(R); }
+  in5.append(h("div", null, `<div style="margin-top:20px;font-size:17px;color:var(--muted)">후기 ${nrv}개 · 댓글 ${Object.values((D||{}).cmt || {}).filter(c => c && !c.del).length}개</div>`)); p5.append(in5);
+  // 6. 함께한 사람들
+  const ms = Object.entries(M.mem).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko"));
+  for (let i = 0; i < Math.max(1, ms.length); i += 40) { const p6 = page("", ["함께한 사람들", YEAR]); const in6 = h("div", "in"); in6.append(h("h2", "h", i ? "함께한 사람들 (이어서)" : "함께한 사람들")); const N = h("div", "names");
+    ms.slice(i, i + 40).forEach(([, m]) => N.append(h("span", null, `${esc(m.name)}<small>${esc(m.co || "")}</small>`))); if (!ms.length) in6.append(h("p", null, "앱에 회원이 등록되면 이름이 들어가요.")); in6.append(N); p6.append(in6); }
+  // 7. 판권
+  const pc = page(""); const c7 = h("div", "colo"); c7.append(h("h3", null, `${TITLE} · ${YEAR} 함께한 1년`), txt("colo", `만든 날  ${new Date().getFullYear()}년 ${new Date().getMonth() + 1}월\n엮은이  ${YEAR} 사무국장 구성민\n함께 만든 사람  25기 회원과 가족 모두\n사진과 글  25기 앱에 올린 후기·사진`, "", "판권 글")); c7.lastChild.style.whiteSpace = "pre-wrap"; pc.append(c7);
+  // 짝수 맞추기 (판권 앞에 메모 쪽)
+  if (pages.length % 2) { const last = pages.pop(); const pm = page("", ["메모", ""]); pm.append(h("div", "memo")); pages.push(last); }
+  // 화면에 놓기
+  pages.forEach((p, i) => { if (i > 0 && i < pages.length - 1 && !p.querySelector(".folio") && !p.classList.contains("chap")) p.append(h("div", "folio", String(i)));
+    const s = h("div", "slot"); const hd = h("div", "holder"); hd.append(p); s.append(hd, h("div", "pgno", i === 0 ? "겉표지" : `${i}쪽`)); book.append(s); });
+  book.classList.toggle("edit", $("#editTgl").checked);
+  book.querySelectorAll(".ed").forEach(d => d.addEventListener("input", () => { ED.txt[d.dataset.k] = d.innerText.replace(/\n$/, ""); saveEd(); }));
+  $("#counts").textContent = `${pages.length}쪽 · 행사 장 ${M.chapters.length}개 · 사진 ${allOn.length}장 (뺀 사진 ${M.chapters.flatMap(c => c.photos).length - allOn.length}장) · 후기 ${M.revs.length}개`;
+  const sel = $("#addTo"); sel.innerHTML = ""; M.evs.forEach(e => { const o = h("option", null, esc(`${e.d.slice(5)} ${e.title}`)); o.value = e.id; sel.append(o); });
+  lazy(); $("#exp").disabled = !pages.length;
+}
+// ---------- 사진 천천히 불러오기 ----------
+let obs = null;
+function lazy(){ if (obs) obs.disconnect(); obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { obs.unobserve(e.target); loadPh(e.target); } }), { rootMargin: "800px" });
+  document.querySelectorAll("#book .photo").forEach(d => obs.observe(d)); }
+async function loadPh(d){ const im = d.querySelector("img"); if (im.src) return; const s = await imgSrc(d._p); if (s) im.src = s; }
+function toast(t){ st(t); }
+
+// ---------- 버튼 ----------
+$("#load").onclick = async () => { st("불러오는 중…"); try { const r = await fetch(STORE, { cache: "no-store" }); if (!r.ok) throw 0; let t = await r.text(); let v = JSON.parse(t); if (typeof v === "string") v = JSON.parse(v); D = v; MINE = await idbAll(); build(); st("앱 기록을 불러왔어요"); $("#help").open = false; }
+  catch(e) { st("불러오지 못했어요 · 인터넷을 확인하거나 백업 파일로 열어 주세요"); } };
+$("#bakIn").onchange = async () => { const f = $("#bakIn").files[0]; if (!f) return; try { const j = JSON.parse(await f.text()); D = j.data || j; MINE = await idbAll(); build(); st("백업 파일로 열었어요 (앱 사진은 인터넷이 있어야 보여요)"); } catch(e) { st("파일을 읽지 못했어요"); } $("#bakIn").value = ""; };
+$("#addIn").onchange = async () => { const fs = [...$("#addIn").files]; const ch = $("#addTo").value; if (!fs.length || !ch) return; let n = 0;
+  for (const f of fs) { st(`사진 넣는 중 ${++n}/${fs.length}`); try { const r = await shrink(f, 2468, 0.9); await idbPut("my" + Date.now().toString(36) + n, { ch, d: r.d, w: r.w, h: r.h, name: f.name }); } catch(e) {} }
+  $("#addIn").value = ""; MINE = await idbAll(); build(); st(`${fs.length}장을 넣었어요`); };
+$("#zoom").onchange = () => document.documentElement.style.setProperty("--z", $("#zoom").value);
+$("#editTgl").onchange = () => $("#book").classList.toggle("edit", $("#editTgl").checked);
+$("#saveEd").onclick = () => { const a = h("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(ED)], { type: "application/json" })); a.download = `스마트허브25기_사진책_편집_${new Date().toISOString().slice(0, 10)}.json`; document.body.append(a); a.click(); a.remove(); st("편집 파일을 저장했어요 (NAS에 보관해 두세요)"); };
+$("#edIn").onchange = async () => { const f = $("#edIn").files[0]; if (!f) return; try { ED = { off: {}, txt: {}, cover: {}, ...JSON.parse(await f.text()) }; saveEd(); if (D) build(); st("편집을 불러왔어요"); } catch(e) { st("편집 파일을 읽지 못했어요"); } $("#edIn").value = ""; };
+$("#exp").onclick = async () => {
+  $("#exp").disabled = true; const zip = new JSZip(); const stage = $("#stage");
+  try { await document.fonts.ready;
+    for (let i = 0; i < pages.length; i++) { st(`JPG 만드는 중 ${i + 1}/${pages.length}`);
+      const pg = pages[i]; await Promise.all([...pg.querySelectorAll(".photo")].map(loadPh));
+      const cl = pg.cloneNode(true); cl.querySelectorAll(".tools").forEach(x => x.remove()); cl.querySelectorAll(".photo.off, .q.off").forEach(x => x.style.visibility = "hidden");
+      cl.querySelectorAll(".ed").forEach(x => { x.style.outline = "none"; if (!x.textContent.trim()) x.style.visibility = "hidden"; });
+      stage.innerHTML = ""; stage.append(cl); await Promise.all([...cl.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+      const url = await htmlToImage.toJpeg(cl, { quality: 0.92, pixelRatio: 2468 / 1045, width: 1045, height: 1045, backgroundColor: getComputedStyle(cl).backgroundColor || "#f8f6f0" });
+      const name = i === 0 ? "000_표지_앞.jpg" : `p${String(i).padStart(3, "0")}.jpg`; zip.file(name, url.split(",")[1], { base64: true }); }
+    stage.innerHTML = ""; st("ZIP 묶는 중…"); const blob = await zip.generateAsync({ type: "blob" });
+    const a = h("a"); a.href = URL.createObjectURL(blob); a.download = `스마트허브25기_2027_사진책_JPG.zip`; document.body.append(a); a.click(); a.remove(); st(`${pages.length}쪽 JPG를 ZIP으로 저장했어요`);
+  } catch(e) { st("내보내기 중 문제가 생겼어요: " + (e && e.message || e)); }
+  $("#exp").disabled = false;
+};
+</script>
+</body>
+</html>
