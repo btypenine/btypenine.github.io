@@ -8,6 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f5a43">
+<script>try{var T=JSON.parse(localStorage.getItem("sh-theme")||"null"),D={night:1,gold:1,violet:1};if(T&&T!=="auto"){document.documentElement.dataset.theme=T;document.documentElement.dataset.tone=D[T]?"dark":"light";}}catch(e){}</script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -20,6 +21,7 @@
   --paper:#f3f6f2; --card:#fff; --ink:#15241d; --muted:#5d6d64; --line:#dce5de;
   --pine:#1f5a43; --pine-soft:#e2efe7; --hero:#1f5a43; --sky:#2a5d9f; --sky-soft:#e5edf8;
   --rose:#b4283c; --rose-soft:#fbe5e8; --ochre:#9a6a0b; --ochre-soft:#faf0d9;
+  --on:#fff;
   --display:"Song Myung",Georgia,serif;
   --body:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -27,7 +29,7 @@
 @media (prefers-color-scheme:dark){:root{
   --paper:#0c1411; --card:#14201b; --ink:#e6efe9; --muted:#9aaba1; --line:#26362e;
   --pine:#6fcf9f; --pine-soft:#15302a; --hero:#173d2f; --sky:#8fb4ff; --sky-soft:#1a2747;
-  --rose:#ff7d8f; --rose-soft:#3a1620; --ochre:#f0c266; --ochre-soft:#2e2615; color-scheme:dark}}
+  --rose:#ff7d8f; --rose-soft:#3a1620; --ochre:#f0c266; --ochre-soft:#2e2615; --on:#0c1411; color-scheme:dark}}
 html{overflow-x:clip}
 *{box-sizing:border-box}
 body{word-break:keep-all;overflow-wrap:break-word;margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;overflow-x:clip}
@@ -66,8 +68,7 @@ section{display:flex;flex-direction:column;gap:10px;scroll-margin-top:118px}
 .s{color:var(--muted);font-size:13px;margin:0}
 .btns{display:flex;gap:6px;flex-wrap:wrap}
 .btn{flex:1;min-width:0;text-align:center;word-break:keep-all;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 8px;font-size:14px;font-weight:600}
-.btn.pri{background:var(--pine);border-color:var(--pine);color:#fff}
-@media (prefers-color-scheme:dark){.btn.pri{color:#0c1411}}
+.btn.pri{background:var(--pine);border-color:var(--pine);color:var(--on)}
 .btn.sm{flex:none;padding:5px 10px;font-size:12px}
 .btn.warn{color:var(--rose);border-color:var(--rose)}
 label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -76,14 +77,14 @@ label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sync{font-size:12px;color:var(--muted)}
 .dotk{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:5px}
 .dotk.ok{background:var(--pine)} .dotk.wait{background:var(--ochre)}
-.upd{position:sticky;top:118px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--pine);color:#fff;border-radius:12px;padding:8px 12px;font-size:14px}
+.upd{position:sticky;top:118px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--pine);color:var(--on);border-radius:12px;padding:8px 12px;font-size:14px}
 .upd button{border:0;background:#fff;color:var(--pine);border-radius:8px;padding:5px 10px;font-weight:700}
 .inst{display:none;align-items:center;gap:10px;background:var(--pine-soft);border-radius:14px;padding:12px 14px;font-size:14px}
 .inst.on{display:flex}
-.inst button{flex:none;border:0;background:var(--pine);color:#fff;border-radius:10px;padding:8px 12px;font-weight:600}
+.inst button{flex:none;border:0;background:var(--pine);color:var(--on);border-radius:10px;padding:8px 12px;font-weight:600}
 .inst .x{background:none;color:var(--muted);padding:4px 6px}
 /* 다음 모임 */
-.next .dd{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:500;background:var(--rose);color:#fff;border-radius:8px;padding:2px 9px}
+.next .dd{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:500;background:var(--rose);color:var(--on);border-radius:8px;padding:2px 9px}
 .next .dd.today{background:var(--pine)}
 .next h3{font-family:var(--display);font-size:24px;margin-top:6px;line-height:1.25;word-break:keep-all}
 .info{display:grid;grid-template-columns:24px 1fr;gap:4px 8px;margin-top:10px;font-size:14px}
@@ -93,9 +94,9 @@ label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .att .q{font-weight:600}
 .att .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .att .go{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 6px;font-weight:700;font-size:15px}
-.att .go[aria-pressed="true"].y{background:var(--pine);border-color:var(--pine);color:#fff}
-.att .go[aria-pressed="true"].n{background:var(--muted);border-color:var(--muted);color:#fff}
-.att .go[aria-pressed="true"].m{background:var(--ochre);border-color:var(--ochre);color:#fff}
+.att .go[aria-pressed="true"].y{background:var(--pine);border-color:var(--pine);color:var(--on)}
+.att .go[aria-pressed="true"].n{background:var(--muted);border-color:var(--muted);color:var(--on)}
+.att .go[aria-pressed="true"].m{background:var(--ochre);border-color:var(--ochre);color:var(--on)}
 .stepper{display:flex;align-items:center;gap:6px;font-size:14px}
 .stepper button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1}
 .stepper b{font-family:var(--mono);font-size:17px;min-width:22px;text-align:center}
@@ -113,7 +114,7 @@ button.evr{all:unset;cursor:pointer;display:grid;grid-template-columns:54px 1fr 
 .evr .dt b{display:block;font-size:19px;font-family:var(--mono);font-weight:500}
 .evr .dt small{font-size:11px}
 .evr.past{opacity:.6}
-.evr.nx .dt{background:var(--rose);color:#fff}
+.evr.nx .dt{background:var(--rose);color:var(--on)}
 .evr .tt b{font-weight:600;display:block;line-height:1.35}
 .evr .tt small{display:block;color:var(--muted);font-size:12px}
 .evr .ct{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;font-family:var(--mono)}
@@ -141,8 +142,7 @@ button.bd:first-child{border-top:0}
 .bd .pic img{width:100%;height:100%;object-fit:cover}
 .bd b{font-weight:600;display:block;line-height:1.35}
 .bd small{color:var(--muted);font-size:12px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.bd .n{font-size:12.5px;font-weight:700;color:#fff;background:var(--pine);border-radius:999px;padding:6px 11px;white-space:nowrap}
-@media (prefers-color-scheme:dark){.bd .n{color:#0c1411}}
+.bd .n{font-size:12.5px;font-weight:700;color:var(--on);background:var(--pine);border-radius:999px;padding:6px 11px;white-space:nowrap}
 .who{font-size:13px;color:var(--muted)} .who b{color:var(--ink)}
 .who button,.who select{border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12px;padding:2px 8px;margin-left:4px}
 .stars{display:flex;gap:2px}
@@ -170,9 +170,9 @@ button.bd:first-child{border-top:0}
 .cadd{all:unset;cursor:pointer;font-size:12px;color:var(--sky);padding:2px 0}
 .cform{display:flex;gap:6px}
 .cform input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 9px;font-size:15px}
-.cform button{flex:none;border:0;background:var(--pine);color:#fff;border-radius:8px;padding:0 12px;font-weight:600}
+.cform button{flex:none;border:0;background:var(--pine);color:var(--on);border-radius:8px;padding:0 12px;font-weight:600}
 .more{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px;font-size:14px;margin-top:10px;width:100%}
-#bdMic.on{background:var(--rose);border-color:var(--rose);color:#fff}
+#bdMic.on{background:var(--rose);border-color:var(--rose);color:var(--on)}
 .sheet.photo{align-items:center;background:rgba(0,0,0,.92)}
 .sheet.photo img{max-width:100%;max-height:100%;object-fit:contain}
 .sheet.photo .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;color:#fff;font-size:26px}
@@ -180,7 +180,7 @@ button.bd:first-child{border-top:0}
 .ledger form{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .ledger input,.ledger select{width:100%;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;font-size:15px}
 .ledger form .full{grid-column:1/-1}
-.ledger form button{grid-column:1/-1;border:0;background:var(--pine);color:#fff;border-radius:10px;padding:10px;font-weight:600}
+.ledger form button{grid-column:1/-1;border:0;background:var(--pine);color:var(--on);border-radius:10px;padding:10px;font-weight:600}
 .tot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tot div{background:var(--paper);border-radius:10px;padding:8px;text-align:center}
 .tot b{display:block;font-family:var(--mono);font-weight:500;font-size:16px}
@@ -209,7 +209,7 @@ td.r,th.r{text-align:right;font-family:var(--mono)}
 .mem{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .mem:first-child{border-top:0}
 .mem b{font-weight:600} .mem small{color:var(--muted);font-size:12px;margin-left:6px}
-.mem .me{font-size:11px;font-weight:700;color:#fff;background:var(--sky);border-radius:6px;padding:1px 6px;margin-left:6px}
+.mem .me{font-size:11px;font-weight:700;color:var(--on);background:var(--sky);border-radius:6px;padding:1px 6px;margin-left:6px}
 /* 공지문 */
 .ntc{white-space:pre-wrap;font-size:14px;background:var(--paper);border-radius:12px;padding:12px;border:1px dashed var(--line);font-family:var(--body);margin:0}
 .ntc mark{background:var(--ochre-soft);color:var(--ochre);border-radius:4px;padding:0 2px}
@@ -245,14 +245,14 @@ html.big .wrap,html.big .sheetin,html.big .gatein{zoom:1.18}
 .gatein .err{min-height:21px;color:#ffd47a;font-size:14px}
 .gatein small{color:rgba(255,255,255,.72);font-size:12.5px;word-break:keep-all}
 .kko{background:var(--ochre-soft);color:var(--ochre);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center;word-break:keep-all}
-.kko button{flex:none;border:0;background:var(--ochre);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+.kko button{flex:none;border:0;background:var(--ochre);color:var(--on);border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
 .search{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:16px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .mrow:first-child{border-top:0}
 .mrow button.nm{all:unset;cursor:pointer;min-width:0;display:block}
 .mrow b{font-weight:600}
 .mrow small{display:block;color:var(--muted);font-size:12.5px;word-break:keep-all}
-.mrow .me{font-size:11px;font-weight:700;color:#fff;background:var(--sky);border-radius:6px;padding:1px 6px;margin-left:6px}
+.mrow .me{font-size:11px;font-weight:700;color:var(--on);background:var(--sky);border-radius:6px;padding:1px 6px;margin-left:6px}
 .mrow a.call{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--pine-soft);text-decoration:none;font-size:18px}
 .rpill{display:inline-block;font-size:11px;font-weight:700;color:var(--pine);background:var(--pine-soft);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .kv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 10px;font-size:16px;align-items:baseline}
@@ -296,9 +296,8 @@ details.art .bd ol{padding-left:22px}
 .opts{display:grid;gap:8px}
 .opts.ox{grid-template-columns:1fr 1fr}
 .opt{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font-size:16px;font-weight:600;text-align:center;word-break:keep-all}
-.opt.right{background:var(--pine);border-color:var(--pine);color:#fff}
-.opt.wrong{background:var(--rose);border-color:var(--rose);color:#fff}
-@media (prefers-color-scheme:dark){.opt.right,.opt.wrong{color:#0c1411}}
+.opt.right{background:var(--pine);border-color:var(--pine);color:var(--on)}
+.opt.wrong{background:var(--rose);border-color:var(--rose);color:var(--on)}
 .prog{height:6px;background:var(--paper);border-radius:3px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--pine)}
 .fameg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
@@ -313,8 +312,36 @@ details.art .bd ol{padding-left:22px}
 .todo.done b{text-decoration:line-through;color:var(--muted)}
 .addrow{display:flex;gap:6px}
 .addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:16px}
-.addrow button{flex:none;border:0;background:var(--pine);color:#fff;border-radius:10px;padding:0 14px;font-weight:600;white-space:nowrap}
+.addrow button{flex:none;border:0;background:var(--pine);color:var(--on);border-radius:10px;padding:0 14px;font-weight:600;white-space:nowrap}
 .qadm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+/* ===== 2026-12-10 추가: 화면 테마 (폰마다 고름, html[data-theme]) ===== */
+html[data-theme="forest"]{--paper:#f3f6f2;--card:#fff;--ink:#15241d;--muted:#5d6d64;--line:#dce5de;--pine:#1f5a43;--pine-soft:#e2efe7;--hero:#1f5a43;--sky:#2a5d9f;--sky-soft:#e5edf8;--rose:#b4283c;--rose-soft:#fbe5e8;--ochre:#9a6a0b;--ochre-soft:#faf0d9;--on:#fff;color-scheme:light}
+html[data-theme="night"]{--paper:#0c1411;--card:#14201b;--ink:#e6efe9;--muted:#9aaba1;--line:#26362e;--pine:#6fcf9f;--pine-soft:#15302a;--hero:#173d2f;--sky:#8fb4ff;--sky-soft:#1a2747;--rose:#ff7d8f;--rose-soft:#3a1620;--ochre:#f0c266;--ochre-soft:#2e2615;--on:#0c1411;color-scheme:dark}
+html[data-theme="ocean"]{--paper:#f0f5f9;--card:#fff;--ink:#10223a;--muted:#5a6b80;--line:#d8e2ec;--pine:#1d5d8c;--pine-soft:#e1edf7;--hero:#17406b;--sky:#0f7c8c;--sky-soft:#dff2f4;--rose:#c0392b;--rose-soft:#fbe4e1;--ochre:#a36a00;--ochre-soft:#fbefd6;--on:#fff;color-scheme:light}
+html[data-theme="blossom"]{--paper:#fbf4f6;--card:#fff;--ink:#2e1a22;--muted:#7a6068;--line:#f0dbe2;--pine:#b03a6a;--pine-soft:#fae3ec;--hero:#9c2f5c;--sky:#6a4fb0;--sky-soft:#ece6f8;--rose:#c62f3f;--rose-soft:#fde4e6;--ochre:#a0680a;--ochre-soft:#fbf0d8;--on:#fff;color-scheme:light}
+html[data-theme="sunset"]{--paper:#fbf5ee;--card:#fffdf9;--ink:#2f1d12;--muted:#7a6556;--line:#eedfcf;--pine:#b4541f;--pine-soft:#fbe7d8;--hero:#8f3b17;--sky:#2f6a8a;--sky-soft:#e2eef5;--rose:#b3262f;--rose-soft:#fbe2e3;--ochre:#a36a00;--ochre-soft:#fbefd6;--on:#fff;color-scheme:light}
+html[data-theme="hanji"]{--paper:#f4efe4;--card:#fbf8f1;--ink:#2b241b;--muted:#6f6556;--line:#e2d9c8;--pine:#5b4a2e;--pine-soft:#ece3d0;--hero:#3e3423;--sky:#3b5f7a;--sky-soft:#e3ebf0;--rose:#a8322d;--rose-soft:#f5e1dc;--ochre:#8c6512;--ochre-soft:#f3e8cf;--on:#fff;color-scheme:light}
+html[data-theme="gold"]{--paper:#0f0e0b;--card:#1a1814;--ink:#f1eadb;--muted:#a89f8c;--line:#302b22;--pine:#e0b552;--pine-soft:#2e2715;--hero:#2a2416;--sky:#9cc2ff;--sky-soft:#1b2538;--rose:#ff8a8a;--rose-soft:#3a1a1a;--ochre:#f0c266;--ochre-soft:#2e2615;--on:#15120a;color-scheme:dark}
+html[data-theme="violet"]{--paper:#110e1a;--card:#1b1727;--ink:#ece8f6;--muted:#a59fb8;--line:#2e2840;--pine:#b79cff;--pine-soft:#2a2244;--hero:#2d2152;--sky:#8fd0ff;--sky-soft:#1a2a3e;--rose:#ff8fb1;--rose-soft:#3c1a28;--ochre:#f0c266;--ochre-soft:#2e2615;--on:#140f22;color-scheme:dark}
+html[data-theme="contrast"]{--paper:#ffffff;--card:#fff;--ink:#000000;--muted:#2b2b2b;--line:#8c8c8c;--pine:#000000;--pine-soft:#e8e8e8;--hero:#000000;--sky:#0040c0;--sky-soft:#e6ecfa;--rose:#c00000;--rose-soft:#fde6e6;--ochre:#8a5a00;--ochre-soft:#f7ecd6;--on:#fff;color-scheme:light}
+html[data-tone="light"] .bar a{color:hsl(var(--h) 50% 28%);background:hsl(var(--h) 55% 94%);border-color:hsl(var(--h) 45% 86%)}
+html[data-tone="dark"] .bar a{color:hsl(var(--h) 60% 82%);background:hsl(var(--h) 30% 16%);border-color:hsl(var(--h) 30% 24%)}
+html[data-tone] .bar a.on{background:hsl(var(--h) 50% 38%);color:#fff;border-color:transparent}
+html[data-theme="contrast"] .bar a{color:#000;background:#fff;border-color:#000}
+html[data-theme="contrast"] .bar a.on{background:#000;color:#fff}
+html[data-tone="light"] .cpill.spon{background:#fbe9c8;color:#8a5a00} html[data-tone="light"] .cpill.out{background:#fbe0e4;color:var(--rose)}
+html[data-tone="dark"] .cpill.spon{background:#4a3a1a;color:#f0c870} html[data-tone="dark"] .cpill.out{background:#4a2228;color:#f4a3b0}
+.thgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.thb{all:unset;cursor:pointer;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.thb[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.thb .pv{display:block;height:58px;position:relative}
+.thb .pv i{position:absolute;left:0;right:0;top:0;height:26px}
+.thb .pv b{position:absolute;left:10px;right:10px;bottom:8px;height:16px;border-radius:6px}
+.thb .pv s{position:absolute;right:12px;top:16px;width:22px;height:22px;border-radius:50%;text-decoration:none;border:2px solid rgba(255,255,255,.7)}
+.thb .nm{display:block;padding:7px 10px 9px;font-size:14px;font-weight:600;color:var(--ink);word-break:keep-all}
+.thb .nm small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.accbx{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.lockbox{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;gap:8px}
 /* ===== 2026-12-10 추가: 장부 입력(운영진) · 찬조 · 경조사 ===== */
 .seg4{grid-template-columns:repeat(4,1fr)}
 .seg4 button{font-size:13px;padding:8px 2px}
@@ -322,7 +349,7 @@ details.art .bd ol{padding-left:22px}
 #ldgIn{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .lk{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 .lk button,.lf button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 6px;font:inherit;font-size:14px;font-weight:600;word-break:keep-all}
-.lk button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.lk button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:var(--on)}
 .ledger form .chkrow{font-size:13px}
 .lf{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .lf button{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
@@ -414,6 +441,7 @@ details.art .bd ol{padding-left:22px}
     <div class="card ledger" id="feeLedger">
       <div class="tot" id="tot"></div>
       <p class="s totsub" id="totSub"></p>
+      <div class="lockbox" id="ldgLock" hidden><p class="s">장부를 적으려면 운영진 비밀번호로 로그인해 주세요.</p><button type="button" class="btn pri" id="ldgLogin">🔐 운영진 장부 로그인</button></div>
       <div id="ldgIn" hidden>
         <div class="lk" id="ldgKind" role="group" aria-label="입력할 것"><button type="button" data-k="dues" aria-pressed="true">💳 회비 입금</button><button type="button" data-k="spon" aria-pressed="false">🎁 찬조 입금</button><button type="button" data-k="out" aria-pressed="false">💸 지출</button><button type="button" data-k="gj" aria-pressed="false">🕊️ 경조사</button></div>
         <form id="addExp">
@@ -501,12 +529,14 @@ details.art .bd ol{padding-left:22px}
     <div class="card setlist">
       <button type="button" id="setMe"><span>🙋</span><div><b>내 정보</b><small id="setMeTx">휴대폰 뒷자리로 본인 확인</small></div><i>›</i></button>
       <button type="button" id="setBig"><span>🔎</span><div><b>글씨 크게</b><small id="setBigTx">화면 글씨를 크게 봐요</small></div><i>›</i></button>
+      <button type="button" id="setTheme"><span>🎨</span><div><b>화면 테마</b><small id="setThemeTx">색깔 고르기</small></div><i>›</i></button>
       <button type="button" id="pushOpen"><span>🔔</span><div><b>알림 받기</b><small>새 후기·공지 알림 (무료 앱 ntfy)</small></div><i>›</i></button>
       <button type="button" id="setInst"><span>📲</span><div><b>앱으로 설치하기</b><small>홈 화면에 아이콘 만들기</small></div><i>›</i></button>
       <a href="album.html"><span>📖</span><div><b>연말 1년 사진책</b><small>행사별 사진·후기로 책 만들기 (PC 권장)</small></div><i>›</i></a>
       <button type="button" id="bakSave"><span>💾</span><div><b>전체 백업 저장</b><small>모든 기록을 파일 하나로 내려받기</small></div><i>›</i></button>
       <label for="bakFile" style="all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)"><span style="font-size:20px;text-align:center">♻️</span><div><b style="font-weight:600;display:block">백업 불러오기</b><small style="display:block;color:var(--muted);font-size:12px">지운 것만 되살리고 지금 기록은 그대로 둬요</small></div><i style="font-style:normal;color:var(--muted);font-size:20px">›</i></label><input type="file" id="bakFile" accept=".json,application/json" hidden>
       <button type="button" id="adminTgl" class="adm" hidden><span>🔑</span><div><b id="adminTglB">관리자 로그인</b><small id="adminTx">일정·장부·명단 고치기, 공지문·알림 보내기</small></div><i>›</i></button>
+      <button type="button" id="accTgl" hidden><span>🔐</span><div><b id="accTglB">운영진 장부 로그인</b><small id="accTx">회비·찬조·지출·경조사 적기</small></div><i>›</i></button>
       <button type="button" id="setRefresh"><span>🔄</span><div><b>새로고침</b><small id="setVer"></small></div><i>›</i></button>
       <button type="button" id="setOut"><span>🚪</span><div><b>나가기</b><small>다른 사람으로 다시 들어가기</small></div><i>›</i></button>
     </div>
@@ -616,6 +646,31 @@ details.art .bd ol{padding-left:22px}
 </div></div>
 
 <!-- 관리자 로그인 -->
+<div class="sheet" id="thSheet" role="dialog" aria-modal="true" aria-labelledby="thT"><div class="sheetin">
+  <div class="sh"><h2 id="thT">🎨 화면 테마</h2><button type="button" class="x" data-close="thSheet" aria-label="닫기">✕</button></div>
+  <p class="s">이 폰에서만 바뀌어요. 누르면 바로 적용돼요.</p>
+  <div class="thgrid" id="thGrid"></div>
+  <div class="btns"><button type="button" class="btn pri" data-close="thSheet">닫기</button></div>
+</div></div>
+<div class="sheet" id="accSheet" role="dialog" aria-modal="true" aria-labelledby="accT"><div class="sheetin">
+  <div class="sh"><h2 id="accT">🔐 운영진 장부 로그인</h2><button type="button" class="x" data-close="accSheet" aria-label="닫기">✕</button></div>
+  <div class="stack" id="accLogin">
+    <p class="s" id="accLead"></p>
+    <label class="fld">운영진 비밀번호<input type="password" class="pwin" id="cPw" maxlength="40" autocomplete="current-password"></label>
+    <p class="aerr" id="cErr" role="alert"></p>
+    <div class="btns"><button type="button" class="btn" data-close="accSheet">취소</button><button type="button" class="btn pri" id="cGo">로그인</button></div>
+  </div>
+  <div class="stack" id="accMgr" hidden>
+    <p class="s" id="accWho"></p>
+    <div class="card stack"><span class="lab" id="cNewLab">내 비밀번호 바꾸기</span>
+      <label class="fld">새 비밀번호 (6자 이상)<input type="password" class="pwin" id="cNew" maxlength="40" autocomplete="new-password"></label>
+      <label class="fld">한 번 더<input type="password" class="pwin" id="cNew2" maxlength="40" autocomplete="new-password"></label>
+      <p class="aerr" id="cNewErr" role="alert"></p>
+      <button type="button" class="btn pri" id="cChg">비밀번호 바꾸기</button>
+      <small class="s">바꾸면 내 다른 폰은 로그아웃되고, 새 비밀번호로 다시 들어와야 해요.</small></div>
+    <div class="btns"><button type="button" class="btn warn" id="cOut">로그아웃</button><button type="button" class="btn" data-close="accSheet">닫기</button></div>
+  </div>
+</div></div>
 <div class="sheet" id="admSheet" role="dialog" aria-modal="true" aria-labelledby="admT"><div class="sheetin">
   <div class="sh"><h2 id="admT">🔑 관리자 로그인</h2><button type="button" class="x" data-close="admSheet" aria-label="닫기">✕</button></div>
   <div class="stack" id="admLogin">
@@ -664,7 +719,7 @@ details.art .bd ol{padding-left:22px}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.10-4";
+const APP_VER = "2026.12.10-5";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -693,7 +748,7 @@ function toast(t){ const T = $("#toast"); T.textContent = t; T.classList.add("on
 function armed(btn, label, armLabel, fn){ btn.onclick = () => { if (btn.dataset.arm) { fn(); return; } btn.dataset.arm = 1; btn.textContent = armLabel; setTimeout(() => { delete btn.dataset.arm; btn.textContent = label; }, 2500); }; }
 
 // ---------- 공유 저장소 (합치기만 함: 데이터는 절대 지워지지 않고, 삭제는 del 표시) ----------
-const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {} });   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
+const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {} });   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
 const newer = (a,b) => !a ? b : !b ? a : ((b.at||0) > (a.at||0) ? b : a);
 const mm = (x,y) => { const o = {}; new Set([...Object.keys(x||{}), ...Object.keys(y||{})]).forEach(k => o[k] = newer((x||{})[k], (y||{})[k])); return o; };
 const kindsOf = (...ds) => [...new Set(ds.flatMap(d => Object.keys(d || {}).filter(k => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))))];
@@ -1054,7 +1109,13 @@ const pays = () => Object.entries(state.pay || {}).filter(([,p]) => p && !p.del 
 const ACC0 = ["m30", "m02", "m03"];   // 이성연 회장, 구성민 사무국장, 권다은 재무
 const accs = () => { const o = {}; ACC0.forEach(k => o[k] = true); Object.entries(state.acc || {}).forEach(([k, v]) => { if (v) o[k] = !v.del; });
   return Object.keys(o).filter(k => o[k] && memOf(k) && !memOf(k).del && memOf(k).name); };
-const canL = () => adminValid() || (meOk() && accs().includes(meKey));
+// 2026-12-10: 장부 입력 운영진은 각자 비밀번호로 로그인. 처음 비밀번호는 "00" + 휴대폰 뒷자리 4자리, 로그인 뒤 각자 바꿈
+// opw[원우id] = { h, salt } (PBKDF2 해시만 저장). 관리자가 초기화하면 del 표시 → 다시 처음 비밀번호
+const isAccMem = k => !!k && accs().includes(k);
+const opwRec = k => { const r = (state.opw || {})[k]; return r && !r.del && r.h && r.salt ? r : null; };
+const defPw = k => { const m = memOf(k); const d = digits(m && m.hp); return d.length >= 4 ? "00" + d.slice(-4) : ""; };
+const accLogged = () => { if (!meOk() || !isAccMem(meKey) || LS.get("sh-acc-k", "") !== meKey) return false; const tok = LS.get("sh-acc-h", ""), r = opwRec(meKey); return !!tok && (r ? tok === r.h : tok === "default"); };
+const canL = () => adminValid() || accLogged();
 const CAT = { dues: "회비", spon: "찬조", evt: "행사비", gj: "경조사비", gift: "선물·기념품", ops: "운영비", etc: "기타" };
 const catOf = p => p.cat || (p.k === "in" ? "dues" : "etc");          // 예전 입금 기록은 회비로 봄(이름 가림)
 const canDel = rec => adminValid() || (canL() && rec.by === meKey);
@@ -1213,6 +1274,7 @@ function renderAdmin(){
   $("#pushTest").hidden = !admin; $("#s-push").hidden = !admin; $("#navPush").hidden = !admin;
   renderBanner(); if (admin) renderPushAdmin();
   if ($("#admSheet").classList.contains("on") && !$("#admSheet").contains(document.activeElement)) drawAdmSheet();
+  renderAccUI();
 }
 function openAdm(){
   if (!meOk() || !isAdminMem(meKey)) { toast("관리자 명단에 있는 원우만 들어올 수 있어요"); return; }
@@ -1232,8 +1294,9 @@ function drawAdmSheet(){
   const S = $("#admPick"); if (!S.contains(document.activeElement)) { S.innerHTML = ""; const o0 = el("option", null, "관리자로 더할 원우 고르기"); o0.value = ""; S.append(o0);
     members().filter(([k]) => !A.includes(k)).forEach(([k, m]) => { const o = el("option", null, m.name + (m.co ? " · " + m.co : "")); o.value = k; S.append(o); }); }
   const AL = $("#accList"), C = accs(); AL.innerHTML = ""; if (!C.length) AL.append(el("p", "s", "아직 없어요. 관리자만 장부를 적을 수 있어요."));
-  C.forEach(k => { const m = memOf(k), r = el("div", "qadm"), ro = rolesOf(m.name); r.append(el("span", null, memFull(k) + (ro.length ? " · " + ro.join("·") : "")));
-    const x = el("button", "del", "빼기"); x.type = "button"; armed(x, "빼기", "한 번 더", () => { change("acc", k, { del: true, by: meKey }); toast(`${memLabel(k)}님을 장부 입력에서 뺐어요`); }); r.append(x); AL.append(r); });
+  C.forEach(k => { const m = memOf(k), r = el("div", "qadm"), ro = rolesOf(m.name); r.append(el("span", null, memFull(k) + (ro.length ? " · " + ro.join("·") : "") + (opwRec(k) ? " · 비번 바꿈" : " · 처음 비번")));
+    const bx = el("span", "accbx"); if (opwRec(k)) { const rs = el("button", "del", "비번 초기화"); rs.type = "button"; armed(rs, "비번 초기화", "한 번 더", () => { change("opw", k, { del: true, by: meKey }); toast(`${memLabel(k)}님 비밀번호를 처음 비밀번호(00+뒷자리)로 돌렸어요`); }); bx.append(rs); }
+    const x = el("button", "del", "빼기"); x.type = "button"; armed(x, "빼기", "한 번 더", () => { change("acc", k, { del: true, by: meKey }); toast(`${memLabel(k)}님을 장부 입력에서 뺐어요`); }); bx.append(x); r.append(bx); AL.append(r); });
   const P = $("#accPick"); if (!P.contains(document.activeElement)) { P.innerHTML = ""; const o0 = el("option", null, "장부를 적을 운영진 고르기"); o0.value = ""; P.append(o0);
     members().filter(([k]) => !C.includes(k)).forEach(([k, m]) => { const ro = rolesOf(m.name); const o = el("option", null, m.name + (ro.length ? " · " + ro.join("·") : "")); o.value = k; P.append(o); }); }
 }
@@ -1262,6 +1325,79 @@ $("#aChg").onclick = async () => { const a = $("#aNew").value, b = $("#aNew2").v
   const salt = uid("s"), h = await pwHash(a, salt); LS.set("sh-admin-h", h); change("cfg", "adminpw", { h, salt, by: meKey });
   $("#aNew").value = ""; $("#aNew2").value = ""; toast("관리자 비밀번호를 바꿨어요"); };
 $("#admAdd").onclick = () => { const k = $("#admPick").value; if (!k || !adminValid()) return; change("adm", k, { del: false, by: meKey }); toast(`${memLabel(k)}님을 관리자로 더했어요`); };
+
+
+// ---------- 운영진 장부 로그인 (2026-12-10) ----------
+function renderAccUI(){
+  if (LS.get("sh-acc-h", "") && !accLogged()) { LS.set("sh-acc-h", ""); LS.set("sh-acc-k", ""); }   // 명단에서 빠지거나 비밀번호가 바뀌면 자동 로그아웃
+  const mine = meOk() && isAccMem(meKey) && !adminValid(), on = accLogged();   // 관리자로 로그인 중이면 따로 안 보임
+  $("#accTgl").hidden = !mine; $("#accTglB").textContent = on ? "운영진 장부 (로그인 중)" : "운영진 장부 로그인";
+  $("#accTx").textContent = on ? "내 비밀번호 바꾸기 · 로그아웃" : "회비·찬조·지출·경조사 적기";
+  $("#ldgLock").hidden = !(mine && !canL());
+  if ($("#accSheet").classList.contains("on") && !$("#accSheet").contains(document.activeElement)) drawAccSheet();
+}
+function openAcc(){
+  if (!meOk() || !isAccMem(meKey)) { toast("장부 입력 운영진만 들어올 수 있어요"); return; }
+  ["#cPw", "#cNew", "#cNew2"].forEach(i => $(i).value = ""); $("#cErr").textContent = ""; $("#cNewErr").textContent = "";
+  drawAccSheet(); openSheet("accSheet"); if (!accLogged()) setTimeout(() => { try { $("#cPw").focus(); } catch(e) {} }, 60);
+}
+function drawAccSheet(){
+  const on = accLogged(); $("#accLogin").hidden = on; $("#accMgr").hidden = !on; $("#accT").textContent = on ? "🔐 운영진 장부" : "🔐 운영진 장부 로그인";
+  if (!on) { $("#accLead").textContent = opwRec(meKey) ? `${memLabel(meKey)}님, 내가 바꾼 운영진 비밀번호를 넣어 주세요.` : `${memLabel(meKey)}님, 처음 비밀번호는 00 뒤에 내 휴대폰 뒷자리 4자리예요. (예: 뒷자리가 1234면 001234)`; return; }
+  const first = !opwRec(meKey); $("#accWho").textContent = `${memFull(meKey)} · 이 폰은 로그아웃할 때까지 장부를 적을 수 있어요.` + (first ? " 아직 처음 비밀번호예요. 꼭 바꿔 주세요." : "");
+  $("#cNewLab").textContent = first ? "⚠️ 처음 비밀번호를 내 비밀번호로 바꿔 주세요" : "내 비밀번호 바꾸기";
+}
+$("#accTgl").onclick = openAcc; $("#ldgLogin").onclick = openAcc;
+$("#cPw").addEventListener("keydown", e => { if (e.key === "Enter") $("#cGo").click(); });
+$("#cGo").onclick = async () => { const pw = $("#cPw").value.trim(), err = $("#cErr"); err.textContent = "";
+  if (Date.now() < LS.get("sh-acc-wait", 0)) { err.textContent = "여러 번 틀려서 잠시 막혔어요. 1분 뒤에 다시 해 주세요."; return; }
+  if (!meOk() || !isAccMem(meKey)) { err.textContent = "장부 입력 운영진 명단에 없어요."; return; }
+  if (!pw) { err.textContent = "비밀번호를 넣어 주세요."; return; }
+  const r = opwRec(meKey); let tok = "";
+  if (r) { if (!(window.crypto && crypto.subtle)) { err.textContent = "이 브라우저에서는 로그인할 수 없어요. 크롬·사파리로 열어 주세요."; return; }
+    $("#cGo").disabled = true; const h = await pwHash(pw, r.salt); $("#cGo").disabled = false; if (h === r.h) tok = h; }
+  else if (defPw(meKey) && pw === defPw(meKey)) tok = "default";
+  if (!tok) { const n = LS.get("sh-acc-fail", 0) + 1; LS.set("sh-acc-fail", n); if (n >= 5) { LS.set("sh-acc-wait", Date.now() + 60e3); LS.set("sh-acc-fail", 0); }
+    err.textContent = "비밀번호가 달라요."; $("#cPw").select(); return; }
+  LS.set("sh-acc-fail", 0); LS.set("sh-acc-k", meKey); LS.set("sh-acc-h", tok); $("#cPw").value = "";
+  renderAll(); if (tok === "default") { drawAccSheet(); toast("로그인했어요 · 비밀번호를 바꿔 주세요"); setTimeout(() => { try { $("#cNew").focus(); } catch(e) {} }, 60); }
+  else { closeSheet("accSheet"); toast("운영진 장부에 로그인했어요"); } };
+$("#cChg").onclick = async () => { const a = $("#cNew").value.trim(), b = $("#cNew2").value.trim(), err = $("#cNewErr"); err.textContent = ""; if (!accLogged()) return;
+  if (a.length < 6) { err.textContent = "6자 이상으로 정해 주세요."; return; } if (a !== b) { err.textContent = "두 번 넣은 비밀번호가 달라요."; return; }
+  if (a === defPw(meKey)) { err.textContent = "처음 비밀번호와 다르게 정해 주세요."; return; }
+  if (!(window.crypto && crypto.subtle)) { err.textContent = "이 브라우저에서는 바꿀 수 없어요. 크롬·사파리로 열어 주세요."; return; }
+  if (online !== true) { err.textContent = "인터넷에 연결된 뒤에 바꿀 수 있어요."; return; }
+  const salt = uid("s"), h = await pwHash(a, salt); LS.set("sh-acc-h", h); change("opw", meKey, { h, salt, del: false, by: meKey });
+  $("#cNew").value = ""; $("#cNew2").value = ""; closeSheet("accSheet"); toast("내 운영진 비밀번호를 바꿨어요"); };
+$("#cOut").onclick = () => { LS.set("sh-acc-h", ""); LS.set("sh-acc-k", ""); closeSheet("accSheet"); renderAll(); toast("운영진 장부에서 로그아웃했어요"); };
+
+// ---------- 화면 테마 (2026-12-10, 폰마다) ----------
+const THEMES = [
+  ["auto", "기본", "폰 설정 따라 밝게·어둡게", null],
+  ["forest", "숲", "초록 · 밝게", "light"], ["night", "밤", "초록 · 어둡게", "dark"],
+  ["ocean", "바다", "파랑 · 밝게", "light"], ["blossom", "벚꽃", "분홍 · 밝게", "light"],
+  ["sunset", "노을", "주황 · 밝게", "light"], ["hanji", "한지", "베이지 · 밝게", "light"],
+  ["gold", "금빛 밤", "금색 · 어둡게", "dark"], ["violet", "보랏빛 밤", "보라 · 어둡게", "dark"],
+  ["contrast", "또렷하게", "흑백 · 글씨가 잘 보임", "light"] ];
+function applyTheme(k){ const T = THEMES.find(x => x[0] === k) || THEMES[0], H = document.documentElement;
+  if (T[0] === "auto") { delete H.dataset.theme; delete H.dataset.tone; } else { H.dataset.theme = T[0]; H.dataset.tone = T[3]; }
+  requestAnimationFrame(() => { const c = getComputedStyle(H).getPropertyValue("--hero").trim(); const m = document.querySelector('meta[name="theme-color"]'); if (m && c) m.content = c; });
+  $("#setThemeTx").textContent = "지금: " + T[1] + " · " + T[2]; }
+function drawThemes(){ const G = $("#thGrid"), cur = LS.get("sh-theme", "auto"); G.innerHTML = "";
+  THEMES.forEach(([k, n, d]) => { const b = el("button", "thb"); b.type = "button"; b.setAttribute("aria-pressed", k === cur);
+    const pv = el("span", "pv");
+    b.append(pv, el("span", "nm", null)); b.lastChild.append(document.createTextNode(n), el("small", null, d));
+    b.onclick = () => { LS.set("sh-theme", k); applyTheme(k); drawThemes(); toast(`'${n}' 테마로 바꿨어요`); }; G.append(b); });
+  paintPreviews(); }
+// 미리보기: 각 테마의 색을 실제 CSS에서 읽어 칠함
+function paintPreviews(){ const H = document.documentElement, old = H.dataset.theme, oldTone = H.dataset.tone;
+  [...document.querySelectorAll("#thGrid .thb")].forEach((b, i) => { const k = THEMES[i][0];
+    if (k === "auto") { delete H.dataset.theme; } else H.dataset.theme = k;
+    const cs = getComputedStyle(H), v = n => cs.getPropertyValue(n).trim(), pv = b.querySelector(".pv");
+    pv.innerHTML = ""; pv.style.background = v("--paper"); const i1 = el("i"); i1.style.background = v("--hero"); const bb = el("b"); bb.style.background = v("--card"); bb.style.border = "1px solid " + v("--line"); const s = el("s"); s.style.background = v("--pine"); pv.append(i1, bb, s); });
+  if (old) H.dataset.theme = old; else delete H.dataset.theme; if (oldTone) H.dataset.tone = oldTone; else delete H.dataset.tone; }
+$("#setTheme").onclick = () => { drawThemes(); openSheet("thSheet"); };
+applyTheme(LS.get("sh-theme", "auto"));
 
 // ---------- 알림 보내기 (관리자) · 첫 화면 알림 ----------
 const pushes = () => Object.entries(state.push || {}).filter(([,p]) => p && !p.del && p.t).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.c || 0) - (a.c || 0));
