@@ -315,6 +315,22 @@ details.art .bd ol{padding-left:22px}
 .addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:16px}
 .addrow button{flex:none;border:0;background:var(--pine);color:#fff;border-radius:10px;padding:0 14px;font-weight:600;white-space:nowrap}
 .qadm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+/* ===== 2026-12-10 추가: 관리자 로그인 · 알림 보내기 ===== */
+.addrow select{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:16px}
+.pwin{font-size:20px !important;letter-spacing:.15em;text-align:center;font-family:var(--mono)}
+.aerr{min-height:19px;color:var(--rose);font-size:13px;margin:0;word-break:keep-all}
+.hist{display:flex;flex-direction:column}
+.hrow{padding:9px 0;border-top:1px solid var(--line);font-size:14px;word-break:keep-all}
+.hrow:first-child{border-top:0}
+.hrow b{font-weight:600;display:block}
+.hrow p{margin:2px 0 0;white-space:pre-line;color:var(--ink)}
+.hrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.bann{background:var(--sky-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start;word-break:keep-all}
+.bann>div{flex:1;min-width:0}
+.bann b{display:block;color:var(--sky);font-weight:700}
+.bann p{margin:3px 0 0;white-space:pre-line}
+.bann small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.bann button{flex:none;border:0;background:transparent;color:var(--muted);font-size:16px;padding:0 2px}
 </style>
 </head>
 <body>
@@ -328,13 +344,15 @@ details.art .bd ol{padding-left:22px}
   </header>
 
   <nav class="bar" aria-label="바로가기">
-    <a href="#s-next" style="--h:150"><i>📌</i>다음 모임</a><a href="#s-plan" style="--h:210"><i>🗓️</i>연간 일정</a><a href="#s-rev" style="--h:340"><i>💬</i>후기·사진</a><a href="#s-fee" style="--h:40"><i>💰</i>회비</a><a href="#s-mem" style="--h:180"><i>👥</i>원우</a><a href="#s-quiz" style="--h:290"><i>🧠</i>퀴즈</a><a href="#s-ntc" id="navNtc" hidden style="--h:265"><i>📢</i>공지문</a><a href="#s-set" style="--h:0"><i>⚙️</i>설정</a><button type="button" class="refresh" id="refresh" style="--h:0"><i>↻</i>새로고침</button>
+    <a href="#s-next" style="--h:150"><i>📌</i>다음 모임</a><a href="#s-plan" style="--h:210"><i>🗓️</i>연간 일정</a><a href="#s-rev" style="--h:340"><i>💬</i>후기·사진</a><a href="#s-fee" style="--h:40"><i>💰</i>회비</a><a href="#s-mem" style="--h:180"><i>👥</i>원우</a><a href="#s-quiz" style="--h:290"><i>🧠</i>퀴즈</a><a href="#s-ntc" id="navNtc" hidden style="--h:265"><i>📢</i>공지문</a><a href="#s-push" id="navPush" hidden style="--h:20"><i>🔔</i>알림</a><a href="#s-set" style="--h:0"><i>⚙️</i>설정</a><button type="button" class="refresh" id="refresh" style="--h:0"><i>↻</i>새로고침</button>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="upd" id="upd" hidden><span>새 버전이 있어요</span><button type="button" id="updBtn">지금 적용</button></div>
   <div class="inst" id="inst"><div style="flex:1"><b>앱처럼 쓰기</b><br><span id="instTx">홈 화면에 추가하면 아이콘으로 바로 열려요.</span></div><button type="button" id="instBtn">설치</button><button type="button" class="x" id="instX" aria-label="닫기">✕</button></div>
-  <div class="adminbar" id="adminBar" hidden><span>✏️ 운영진 편집 모드 켜짐</span><button type="button" id="adminOff">끄기</button></div>
+  <div class="adminbar" id="adminBar" hidden><span id="adminBarTx">🔑 관리자 로그인 중</span><button type="button" id="adminOff">로그아웃</button></div>
   <div class="kko" id="kko" hidden><div style="flex:1"><b>카카오톡 안에서 열렸어요</b><br>설치하려면 크롬·사파리에서 열어야 해요.</div><button type="button" id="kkoBtn">다른 브라우저로 열기</button></div>
+
+  <div class="bann" id="bann" hidden></div>
 
   <section id="s-next">
     <div class="sh"><h2>다음 모임</h2><small class="sync"><span class="dotk" id="dot"></span><span id="sync">연결 중…</span></small></div>
@@ -345,7 +363,7 @@ details.art .bd ol{padding-left:22px}
     <div class="sh"><h2>운영진이 정할 것</h2><small id="todoCount"></small></div>
     <div class="card"><div id="todos"></div></div>
     <form class="addrow" id="todoForm"><input type="text" id="todoNew" maxlength="60" placeholder="정할 것·할 일 추가" aria-label="추가할 일"><button type="submit">추가</button></form>
-    <p class="s">운영진 편집 모드에서만 보여요. 체크하면 운영진 모두에게 같이 보여요.</p>
+    <p class="s">관리자로 로그인했을 때만 보여요. 체크하면 다른 관리자에게도 같이 보여요.</p>
   </section>
 
   <section id="s-plan">
@@ -364,7 +382,7 @@ details.art .bd ol{padding-left:22px}
   </section>
 
   <section id="s-fee">
-    <div class="sh"><h2>회비</h2><small>운영진 입력 · 모두 같이 봄</small></div>
+    <div class="sh"><h2>회비</h2><small>관리자 입력 · 모두 같이 봄</small></div>
     <div class="seg3" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="1" aria-pressed="false">회비 규정(초안)</button><button type="button" data-t="2" aria-pressed="false">지난 시즌(2026)</button></div>
     <div class="card ledger" id="feeLedger">
       <div class="tot" id="tot"></div>
@@ -400,11 +418,11 @@ details.art .bd ol{padding-left:22px}
     <div class="sh"><h2>추억 퀴즈</h2><small id="quizCount"></small></div>
     <div class="card quiz" id="quizCard"></div>
     <div class="card"><span class="lab">명예의 전당</span><div class="fameg" id="fame"></div></div>
-    <div id="qzAdmin" hidden><button type="button" class="btn" id="qzAdd" style="width:100%">＋ 퀴즈 문제 추가 (운영진)</button><div id="qzList"></div></div>
+    <div id="qzAdmin" hidden><button type="button" class="btn" id="qzAdd" style="width:100%">＋ 퀴즈 문제 추가 (관리자)</button><div id="qzList"></div></div>
   </section>
 
   <section id="s-ntc" hidden>
-    <div class="sh"><h2>공지문 만들기</h2><small>운영진용 · 단톡방에 붙여넣기</small></div>
+    <div class="sh"><h2>공지문 만들기</h2><small>관리자용 · 단톡방에 붙여넣기</small></div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
       <label class="fld">행사<select id="nEv"></select></label>
       <div class="seg4" id="nKind"><button type="button" data-k="0" aria-pressed="true">2주 전 안내</button><button type="button" data-k="1" aria-pressed="false">1주 전 참석</button><button type="button" data-k="2" aria-pressed="false">3일 전 확정</button><button type="button" data-k="3" aria-pressed="false">행사 후 감사</button></div>
@@ -412,6 +430,19 @@ details.art .bd ol{padding-left:22px}
       <small class="s" id="nHint">노란 칸 【 】은 아직 정보가 없는 곳이에요. 행사 정보를 채우면 자동으로 바뀌어요.</small>
       <div class="btns"><button type="button" class="btn pri" id="nCopy">📋 복사</button><button type="button" class="btn" id="nEdit" hidden>✏️ 행사 정보 고치기</button><button type="button" class="btn" id="nPush" hidden>🔔 앱 알림도 보내기</button></div>
     </div>
+  </section>
+
+  <section id="s-push" hidden>
+    <div class="sh"><h2>알림 보내기</h2><small>관리자만 · 원우 모두에게</small></div>
+    <div class="card stack">
+      <label class="fld">제목<input type="text" id="pTitle" maxlength="40" placeholder="예: 12/21 송년회 안내"></label>
+      <label class="fld">내용<textarea id="pMsg" rows="4" maxlength="300" placeholder="휴대폰 알림에 보일 내용"></textarea></label>
+      <label class="fld">알림을 누르면 열 곳<select id="pTo"></select></label>
+      <label class="chkrow"><input type="checkbox" id="pHome" checked> 앱 첫 화면에도 7일 동안 띄우기</label>
+      <button type="button" class="btn pri" id="pSend">🔔 원우 모두에게 보내기</button>
+      <small class="s" id="pNote">휴대폰 알림은 ntfy 앱에서 25기 채널을 구독한 원우에게 가요. 구독 안내: 설정 → 알림 받기</small>
+    </div>
+    <div class="card"><span class="lab">보낸 알림</span><div class="hist" id="pHist"></div></div>
   </section>
 
   <section id="s-set">
@@ -424,7 +455,7 @@ details.art .bd ol{padding-left:22px}
       <a href="album.html"><span>📖</span><div><b>연말 1년 사진책</b><small>행사별 사진·후기로 책 만들기 (PC 권장)</small></div><i>›</i></a>
       <button type="button" id="bakSave"><span>💾</span><div><b>전체 백업 저장</b><small>모든 기록을 파일 하나로 내려받기</small></div><i>›</i></button>
       <label for="bakFile" style="all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)"><span style="font-size:20px;text-align:center">♻️</span><div><b style="font-weight:600;display:block">백업 불러오기</b><small style="display:block;color:var(--muted);font-size:12px">지운 것만 되살리고 지금 기록은 그대로 둬요</small></div><i style="font-style:normal;color:var(--muted);font-size:20px">›</i></label><input type="file" id="bakFile" accept=".json,application/json" hidden>
-      <button type="button" id="adminTgl" class="adm"><span>✏️</span><div><b>운영진 편집 모드</b><small id="adminTx">일정·장부·명단 고치기, 공지문 만들기 (임원진용)</small></div><i>›</i></button>
+      <button type="button" id="adminTgl" class="adm" hidden><span>🔑</span><div><b id="adminTglB">관리자 로그인</b><small id="adminTx">일정·장부·명단 고치기, 공지문·알림 보내기</small></div><i>›</i></button>
       <button type="button" id="setRefresh"><span>🔄</span><div><b>새로고침</b><small id="setVer"></small></div><i>›</i></button>
       <button type="button" id="setOut"><span>🚪</span><div><b>나가기</b><small>다른 사람으로 다시 들어가기</small></div><i>›</i></button>
     </div>
@@ -528,8 +559,33 @@ details.art .bd ol{padding-left:22px}
       <a class="btn" id="topicLink" style="margin-top:6px;display:block">안드로이드: 눌러서 바로 구독</a></li>
     <li><b>알림 허용</b> · 앱이 알림 권한을 물으면 '허용'</li>
   </ol>
-  <div class="btns"><button type="button" class="btn" id="pushTest">테스트 알림 보내기</button><button type="button" class="btn pri" data-close="pushSheet">완료</button></div>
+  <p class="s">구독해 두면 관리자가 보내는 공지와 새 후기 알림이 와요.</p>
+  <div class="btns"><button type="button" class="btn" id="pushTest" hidden>테스트 알림 보내기 (관리자)</button><button type="button" class="btn pri" data-close="pushSheet">완료</button></div>
   <small class="s" id="pushMsg"></small>
+</div></div>
+
+<!-- 관리자 로그인 -->
+<div class="sheet" id="admSheet" role="dialog" aria-modal="true" aria-labelledby="admT"><div class="sheetin">
+  <div class="sh"><h2 id="admT">🔑 관리자 로그인</h2><button type="button" class="x" data-close="admSheet" aria-label="닫기">✕</button></div>
+  <div class="stack" id="admLogin">
+    <p class="s" id="admLead"></p>
+    <label class="fld">관리자 비밀번호<input type="password" class="pwin" id="aPw" maxlength="40" autocomplete="current-password"></label>
+    <label class="fld" id="aPw2Row" hidden>한 번 더 입력<input type="password" class="pwin" id="aPw2" maxlength="40" autocomplete="new-password"></label>
+    <p class="aerr" id="aErr" role="alert"></p>
+    <div class="btns"><button type="button" class="btn" data-close="admSheet">취소</button><button type="button" class="btn pri" id="aGo">로그인</button></div>
+  </div>
+  <div class="stack" id="admMgr" hidden>
+    <p class="s" id="admWho"></p>
+    <div class="card"><span class="lab">관리자 명단</span><div id="admList"></div>
+      <div class="addrow" style="margin-top:8px"><select id="admPick" aria-label="관리자로 추가할 원우"></select><button type="button" id="admAdd">추가</button></div></div>
+    <div class="card stack"><span class="lab">관리자 비밀번호 바꾸기</span>
+      <label class="fld">새 비밀번호 (6자 이상)<input type="password" class="pwin" id="aNew" maxlength="40" autocomplete="new-password"></label>
+      <label class="fld">한 번 더<input type="password" class="pwin" id="aNew2" maxlength="40" autocomplete="new-password"></label>
+      <p class="aerr" id="aNewErr" role="alert"></p>
+      <button type="button" class="btn" id="aChg">비밀번호 바꾸기</button>
+      <small class="s">바꾸면 다른 관리자 폰은 로그아웃되고, 새 비밀번호로 다시 들어와야 해요.</small></div>
+    <div class="btns"><button type="button" class="btn warn" id="aOut">로그아웃</button><button type="button" class="btn pri" data-close="admSheet">닫기</button></div>
+  </div>
 </div></div>
 
 <!-- 아이폰 설치 -->
@@ -555,11 +611,12 @@ details.art .bd ol{padding-left:22px}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.09-3";
+const APP_VER = "2026.12.10-1";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
 const APP_URL = "https://btypenine.github.io/smarthub25/";
+const ADMIN0 = ["m02"];                           // 기본 관리자: 구성민 사무국장 (앱의 관리자 화면에서 더하고 뺄 수 있음)
 // 캐치프레이즈·임원·일정·원우 명단·회칙·회비 자료·퀴즈는 data.js 에 있음 (앱에서 고친 값이 항상 우선)
 // ===============================================================
 
@@ -583,7 +640,7 @@ function toast(t){ const T = $("#toast"); T.textContent = t; T.classList.add("on
 function armed(btn, label, armLabel, fn){ btn.onclick = () => { if (btn.dataset.arm) { fn(); return; } btn.dataset.arm = 1; btn.textContent = armLabel; setTimeout(() => { delete btn.dataset.arm; btn.textContent = label; }, 2500); }; }
 
 // ---------- 공유 저장소 (합치기만 함: 데이터는 절대 지워지지 않고, 삭제는 del 표시) ----------
-const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {} });
+const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {} });   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
 const newer = (a,b) => !a ? b : !b ? a : ((b.at||0) > (a.at||0) ? b : a);
 const mm = (x,y) => { const o = {}; new Set([...Object.keys(x||{}), ...Object.keys(y||{})]).forEach(k => o[k] = newer((x||{})[k], (y||{})[k])); return o; };
 const kindsOf = (...ds) => [...new Set(ds.flatMap(d => Object.keys(d || {}).filter(k => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))))];
@@ -986,14 +1043,15 @@ document.querySelectorAll("#nKind button").forEach(b => b.onclick = () => { nKin
 $("#nCopy").onclick = async () => { const e = evOf(nSel); if (!e) return; const t = ntcText(e, nKind);
   try { await navigator.clipboard.writeText(t); toast("복사했어요 · 단톡방에 붙여넣기"); } catch(err) { const ta = el("textarea"); ta.value = t; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("복사했어요"); } catch(e2) {} ta.remove(); } };
 $("#nEdit").onclick = () => { if (nSel) openEd(nSel); };
-$("#nPush").onclick = async () => { const e = evOf(nSel); if (!e) return; const t = ntcText(e, nKind).replace(/【[^】]*】/g, "").split("\n");
-  try { await ntfyPub({ title: t[0], message: t.slice(1).filter(Boolean).slice(0, 8).join("\n"), tags: ["loudspeaker"], click: APP_URL + "#s-next" }); toast("알림을 보냈어요"); } catch(err) { toast("알림을 못 보냈어요"); } };
+$("#nPush").onclick = async () => { const e = evOf(nSel); if (!e || !adminValid()) return; const t = ntcText(e, nKind).replace(/【[^】]*】/g, "").split("\n");
+  const msg = t.slice(1).filter(Boolean).slice(0, 8).join("\n");
+  try { await ntfyPub({ title: t[0], message: msg, tags: ["loudspeaker"], click: APP_URL + "#s-next" }); change("push", uid("p"), { t: t[0], m: msg, to: "#s-next", home: false, by: meKey, c: Date.now(), del: false }); toast("알림을 보냈어요"); } catch(err) { toast("알림을 못 보냈어요"); } };
 
 // ---------- 알림 (ntfy) ----------
 async function ntfyPub(o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, ...o }) }); if (!r.ok) throw 0; return r.json(); }
 $("#pushOpen").onclick = () => { $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC; openSheet("pushSheet"); };
 $("#topicCopy").onclick = async () => { try { await navigator.clipboard.writeText(TOPIC); $("#topicCopy").textContent = "복사됨"; } catch(e) {} };
-$("#pushTest").onclick = async () => { try { await ntfyPub({ title: "📣 25기 알림 테스트", message: `${meOk() ? memLabel(meKey) + "님, " : ""}알림이 잘 오네요!`, tags: ["tada"], click: APP_URL }); $("#pushMsg").textContent = "보냈어요. 몇 초 안에 ntfy 앱으로 알림이 와야 해요."; } catch(e) { $("#pushMsg").textContent = "보내지 못했어요. 인터넷을 확인해 주세요."; } };
+$("#pushTest").onclick = async () => { if (!adminValid()) return; try { await ntfyPub({ title: "📣 25기 알림 테스트", message: `${meOk() ? memLabel(meKey) + "님, " : ""}알림이 잘 오네요!`, tags: ["tada"], click: APP_URL }); $("#pushMsg").textContent = "보냈어요. 몇 초 안에 ntfy 앱으로 알림이 와야 해요."; } catch(e) { $("#pushMsg").textContent = "보내지 못했어요. 인터넷을 확인해 주세요."; } };
 
 // ---------- 백업 ----------
 $("#bakSave").onclick = () => { const doc = { app: "smarthub25-2027", ver: APP_VER, savedAt: new Date().toISOString(), data: state, snaps: LS.get("sh-snaps", []).map(s => ({ t: s.t, n: s.n })) };
@@ -1004,12 +1062,106 @@ $("#bakFile").onchange = async () => { const f = $("#bakFile").files[0]; $("#bak
     toast(`불러왔어요 · ${Math.max(0, countAll(state) - before)}개 되살림`); } catch(e) { toast("백업 파일을 읽지 못했어요"); } };
 
 // ---------- 운영진 모드 ----------
-function setAdmin(v){ admin = v; LS.set("sh-admin", v); $("#adminBar").hidden = !v; $("#adminTx").textContent = v ? "켜짐 · 누르면 꺼져요" : "일정·장부·명단 고치기, 공지문 만들기 (임원진용)"; renderAll(); }
-$("#adminTgl").onclick = () => { if (admin) { setAdmin(false); toast("운영진 모드를 껐어요"); return; }
-  if (!isOfficer()) { toast("임원진만 켤 수 있어요"); return; }
-  if ($("#adminTgl").dataset.arm) { delete $("#adminTgl").dataset.arm; setAdmin(true); toast("운영진 모드 켜짐"); return; }
-  $("#adminTgl").dataset.arm = 1; $("#adminTx").textContent = "임원진이면 한 번 더 누르세요"; setTimeout(() => { delete $("#adminTgl").dataset.arm; if (!admin) $("#adminTx").textContent = "일정·장부·명단 고치기, 공지문 만들기 (임원진용)"; }, 3000); };
-$("#adminOff").onclick = () => setAdmin(false);
+// 2026-12-10: 임원 누구나 켜던 운영진 모드 → 관리자 명단 + 관리자 비밀번호로 로그인
+// 비밀번호는 PBKDF2 해시만 공유 저장소(cfg.adminpw)에 둠. 저장소 자체가 열려 있으므로 화면 잠금 수준의 보호임
+const admins = () => { const o = {}; ADMIN0.forEach(k => o[k] = true); Object.entries(state.adm || {}).forEach(([k, v]) => { if (v) o[k] = !v.del; });
+  return Object.keys(o).filter(k => o[k] && memOf(k) && !memOf(k).del && memOf(k).name); };
+const isAdminMem = k => !!k && admins().includes(k);
+const pwCfg = () => { const c = (state.cfg || {}).adminpw; return c && c.h && c.salt ? c : null; };
+const adminValid = () => !!(admin && meOk() && isAdminMem(meKey) && pwCfg() && LS.get("sh-admin-h", "") === pwCfg().h);
+async function pwHash(pw, salt){ const enc = new TextEncoder(); const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode("smarthub25|" + salt), iterations: 150000 }, key, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+function setAdmin(v){ admin = v; LS.set("sh-admin", v); if (!v) LS.set("sh-admin-h", ""); renderAll(); }
+function renderAdmin(){
+  if (admin && !adminValid()) { admin = false; LS.set("sh-admin", false); LS.set("sh-admin-h", ""); }   // 명단에서 빠졌거나 비밀번호가 바뀌면 자동 로그아웃
+  $("#adminBar").hidden = !admin; if (admin) $("#adminBarTx").textContent = `🔑 관리자 로그인 중 · ${memLabel(meKey)}`;
+  $("#adminTgl").hidden = !(meOk() && isAdminMem(meKey));
+  $("#adminTglB").textContent = admin ? "관리자 (로그인 중)" : "관리자 로그인";
+  $("#adminTx").textContent = admin ? "관리자 명단 · 비밀번호 · 로그아웃" : "일정·장부·명단 고치기, 공지문·알림 보내기";
+  $("#pushTest").hidden = !admin; $("#s-push").hidden = !admin; $("#navPush").hidden = !admin;
+  renderBanner(); if (admin) renderPushAdmin();
+  if ($("#admSheet").classList.contains("on") && !$("#admSheet").contains(document.activeElement)) drawAdmSheet();
+}
+function openAdm(){
+  if (!meOk() || !isAdminMem(meKey)) { toast("관리자 명단에 있는 원우만 들어올 수 있어요"); return; }
+  ["#aPw", "#aPw2", "#aNew", "#aNew2"].forEach(i => $(i).value = ""); $("#aErr").textContent = ""; $("#aNewErr").textContent = "";
+  drawAdmSheet(); openSheet("admSheet"); if (!admin) setTimeout(() => { try { $("#aPw").focus(); } catch(e) {} }, 60);
+}
+function drawAdmSheet(){
+  $("#admLogin").hidden = admin; $("#admMgr").hidden = !admin; $("#admT").textContent = admin ? "🔑 관리자" : "🔑 관리자 로그인";
+  if (!admin) { const first = !pwCfg(); $("#aPw2Row").hidden = !first; $("#aGo").textContent = first ? "비밀번호 정하고 로그인" : "로그인";
+    $("#admLead").textContent = first ? `${memLabel(meKey)}님, 처음이라 관리자 비밀번호를 정해요. 6자 이상으로 정하면 다른 관리자도 이 비밀번호로 들어와요.` : `${memLabel(meKey)}님, 관리자 비밀번호를 넣어 주세요.`; return; }
+  $("#admWho").textContent = `${memFull(meKey)} · 이 폰은 로그아웃할 때까지 관리자로 있어요.`;
+  const L = $("#admList"), A = admins(); L.innerHTML = "";
+  A.forEach(k => { const m = memOf(k), r = el("div", "qadm"), ro = rolesOf(m.name);
+    r.append(el("span", null, memFull(k) + (ro.length ? " · " + ro.join("·") : "") + (k === meKey ? " (나)" : "")));
+    if (k !== meKey && A.length > 1) { const x = el("button", "del", "빼기"); x.type = "button"; armed(x, "빼기", "한 번 더", () => { change("adm", k, { del: true, by: meKey }); toast(`${memLabel(k)}님을 관리자에서 뺐어요`); }); r.append(x); } else r.append(el("span"));
+    L.append(r); });
+  const S = $("#admPick"); if (!S.contains(document.activeElement)) { S.innerHTML = ""; const o0 = el("option", null, "관리자로 더할 원우 고르기"); o0.value = ""; S.append(o0);
+    members().filter(([k]) => !A.includes(k)).forEach(([k, m]) => { const o = el("option", null, m.name + (m.co ? " · " + m.co : "")); o.value = k; S.append(o); }); }
+}
+$("#adminTgl").onclick = openAdm;
+$("#adminOff").onclick = () => { setAdmin(false); toast("관리자에서 로그아웃했어요"); };
+$("#aOut").onclick = () => { setAdmin(false); closeSheet("admSheet"); toast("관리자에서 로그아웃했어요"); };
+$("#aPw").addEventListener("keydown", e => { if (e.key === "Enter") $("#aGo").click(); });
+$("#aPw2").addEventListener("keydown", e => { if (e.key === "Enter") $("#aGo").click(); });
+$("#aGo").onclick = async () => { const pw = $("#aPw").value, err = $("#aErr"); err.textContent = "";
+  if (Date.now() < LS.get("sh-adm-wait", 0)) { err.textContent = "여러 번 틀려서 잠시 막혔어요. 1분 뒤에 다시 해 주세요."; return; }
+  if (!meOk() || !isAdminMem(meKey)) { err.textContent = "관리자 명단에 없어요."; return; }
+  if (!(window.crypto && crypto.subtle)) { err.textContent = "이 브라우저에서는 관리자 로그인을 할 수 없어요. 크롬·사파리로 열어 주세요."; return; }
+  const c = pwCfg();
+  if (!c) { if (online !== true) { err.textContent = "인터넷에 연결된 뒤에 비밀번호를 정할 수 있어요. 새로고침 뒤 다시 해 주세요."; return; }
+    if (pw.length < 6) { err.textContent = "6자 이상으로 정해 주세요."; return; }
+    if (pw !== $("#aPw2").value) { err.textContent = "두 번 넣은 비밀번호가 달라요."; return; }
+    const salt = uid("s"), h = await pwHash(pw, salt); change("cfg", "adminpw", { h, salt, by: meKey }); LS.set("sh-admin-h", h); setAdmin(true); closeSheet("admSheet"); toast("관리자 비밀번호를 정했어요 · 로그인됨"); return; }
+  if (!pw) { err.textContent = "비밀번호를 넣어 주세요."; return; }
+  $("#aGo").disabled = true; const h = await pwHash(pw, c.salt); $("#aGo").disabled = false;
+  if (h !== c.h) { const n = LS.get("sh-adm-fail", 0) + 1; LS.set("sh-adm-fail", n); if (n >= 5) { LS.set("sh-adm-wait", Date.now() + 60e3); LS.set("sh-adm-fail", 0); }
+    err.textContent = "비밀번호가 달라요."; $("#aPw").select(); return; }
+  LS.set("sh-adm-fail", 0); LS.set("sh-admin-h", h); setAdmin(true); closeSheet("admSheet"); toast("관리자로 로그인했어요"); };
+$("#aChg").onclick = async () => { const a = $("#aNew").value, b = $("#aNew2").value, err = $("#aNewErr"); err.textContent = ""; if (!adminValid()) return;
+  if (a.length < 6) { err.textContent = "6자 이상으로 정해 주세요."; return; } if (a !== b) { err.textContent = "두 번 넣은 비밀번호가 달라요."; return; }
+  const salt = uid("s"), h = await pwHash(a, salt); LS.set("sh-admin-h", h); change("cfg", "adminpw", { h, salt, by: meKey });
+  $("#aNew").value = ""; $("#aNew2").value = ""; toast("관리자 비밀번호를 바꿨어요"); };
+$("#admAdd").onclick = () => { const k = $("#admPick").value; if (!k || !adminValid()) return; change("adm", k, { del: false, by: meKey }); toast(`${memLabel(k)}님을 관리자로 더했어요`); };
+
+// ---------- 알림 보내기 (관리자) · 첫 화면 알림 ----------
+const pushes = () => Object.entries(state.push || {}).filter(([,p]) => p && !p.del && p.t).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.c || 0) - (a.c || 0));
+const onHome = p => p.home && Date.now() - (p.c || 0) < 7 * 864e5;
+function goTo(to){ if (!to) { scrollTo(0, 0); return; } if (to.startsWith("#rev=")) { const id = decodeURIComponent(to.slice(5)); if (evOf(id)) openBoard(id); return; } location.hash = to; }
+function renderBanner(){
+  const B = $("#bann"), p = pushes().find(onHome);
+  if (!p || LS.get("sh-bann-x", "") === p.id) { B.hidden = true; return; }
+  B.hidden = false; B.innerHTML = ""; const d = el("div");
+  d.append(el("b", null, "📢 " + p.t), el("p", null, p.m), el("small", null, `${tstr(p.c)} · ${memLabel(p.by)}${p.to ? " · 눌러서 보기" : ""}`));
+  if (p.to) { d.style.cursor = "pointer"; d.onclick = () => goTo(p.to); }
+  const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "이 알림 닫기"); x.onclick = () => { LS.set("sh-bann-x", p.id); renderBanner(); };
+  B.append(d, x);
+}
+function renderPushAdmin(){
+  const S = $("#pTo"); if (!S.contains(document.activeElement)) { const v = S.value; S.innerHTML = "";
+    const add = (val, tx) => { const o = el("option", null, tx); o.value = val; S.append(o); };
+    add("", "앱 첫 화면"); add("#s-next", "다음 모임"); add("#s-plan", "연간 일정"); add("#s-fee", "회비"); add("#s-mem", "원우");
+    evs().forEach(e => add("#rev=" + encodeURIComponent(e.id), `후기·사진 · ${md(e.d)} ${e.title}`));
+    S.value = v || ""; if (S.selectedIndex < 0) S.value = ""; }
+  const H = $("#pHist"); H.innerHTML = ""; const L = pushes().slice(0, 20);
+  if (!L.length) H.append(el("p", "s", "아직 보낸 알림이 없어요."));
+  L.forEach(p => { const r = el("div", "hrow"); r.append(el("b", null, p.t), el("p", null, p.m), el("small", null, `${tstr(p.c)} · ${memLabel(p.by)}${onHome(p) ? " · 첫 화면에 보이는 중" : ""}`));
+    if (onHome(p)) { const x = el("button", "btn sm", "첫 화면에서 내리기"); x.type = "button"; x.style.marginTop = "6px"; x.onclick = () => change("push", p.id, { home: false }); r.append(x); }
+    H.append(r); });
+}
+armed($("#pSend"), "🔔 원우 모두에게 보내기", "한 번 더 누르면 보내요", async () => {
+  const btn = $("#pSend"); delete btn.dataset.arm; btn.textContent = "🔔 원우 모두에게 보내기";
+  const title = $("#pTitle").value.trim(), msg = $("#pMsg").value.trim(), to = $("#pTo").value;
+  if (!title || !msg) { toast("제목과 내용을 넣어 주세요"); return; }
+  if (!adminValid()) { toast("관리자 로그인이 필요해요"); return; }
+  btn.disabled = true;
+  try { await ntfyPub({ title, message: msg, tags: ["loudspeaker"], click: APP_URL + to });
+    change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, by: meKey, c: Date.now(), del: false });
+    $("#pTitle").value = ""; $("#pMsg").value = ""; toast("원우 모두에게 알림을 보냈어요"); }
+  catch(e) { toast("알림을 못 보냈어요. 인터넷을 확인해 주세요"); }
+  btn.disabled = false; });
 
 // ---------- 캘린더에 넣기 ----------
 const ymd = d => d.replace(/-/g, "");
@@ -1148,7 +1300,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderMembers(); renderNext(); renderPlan(); renderBoards(); renderLedger(); renderNtc(); renderTodo(); renderFame();
+  renderAdmin(); renderMembers(); renderNext(); renderPlan(); renderBoards(); renderLedger(); renderNtc(); renderTodo(); renderFame();
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
@@ -1189,8 +1341,7 @@ setTimeout(checkVersion, 4000);
 // ---------- 시작 ----------
 $("#slogan").textContent = `「${SLOGAN}」 · ${TERM}`;
 $("#planTx").textContent = PLAN_NOTE;
-merge(); if (admin && !isOfficer()) { admin = false; LS.set("sh-admin", false); }
-$("#adminBar").hidden = !admin; if (admin) $("#adminTx").textContent = "켜짐 · 누르면 꺼져요";
+merge();
 applyBig(LS.get("sh-big", false)); renderFeeDocs(); showFeeTab(); drawQuiz();
 renderRevMode(); renderAll(); booted = true;
 if (!meOk()) showGate();
