@@ -555,7 +555,7 @@ details.art .bd ol{padding-left:22px}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.09-2";
+const APP_VER = "2026.12.09-3";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1179,7 +1179,7 @@ const busyEditing = () => { const a = document.activeElement; return (a && a.mat
 function applyUpdate(){ location.reload(); }
 async function checkVersion(force){
   try { const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return; const j = await r.json();
-    if (j.v && j.v !== APP_VER) { if (swReg) { try { await swReg.update(); } catch(e) {} } if (busyEditing() && !force) $("#upd").hidden = false; else applyUpdate(); } } catch(e) {}
+    if (j.v && j.v > APP_VER) { if (swReg) { try { await swReg.update(); } catch(e) {} } if (busyEditing() && !force) $("#upd").hidden = false; else applyUpdate(); } } catch(e) {}
 }
 $("#updBtn").onclick = applyUpdate;
 setInterval(checkVersion, 10 * 60e3);
