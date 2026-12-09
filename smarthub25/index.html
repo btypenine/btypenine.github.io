@@ -370,7 +370,8 @@ details.art .bd ol{padding-left:22px}
     <div class="sh"><h2>연간 일정</h2><small id="planNote">눌러서 자세히 · 참석 체크</small></div>
     <div class="card" id="plan"></div>
     <p class="s" id="planTx"></p>
-    <button type="button" class="btn" id="evAdd" hidden>＋ 행사 추가</button>
+    <button type="button" class="btn pri" id="evAdd" hidden>＋ 행사 추가</button>
+    <p class="s" id="evAddTip" hidden>관리자 전용: ＋ 행사 추가로 새 행사를 넣고, 목록에서 행사를 눌러 ✏️ 고치기로 바꾸거나 지울 수 있어요.</p>
   </section>
 
   <section id="s-rev">
@@ -461,7 +462,7 @@ details.art .bd ol{padding-left:22px}
     </div>
   </section>
 
-  <footer>이 앱을 연 원우는 모두 같은 일정·참석·후기·장부를 몇 초 안에 같이 봐요. '(안)' 표시는 연초 정기총회에서 확정되기 전 초안이에요.</footer>
+  <footer>이 앱을 연 원우는 모두 같은 일정·참석·후기·장부를 몇 초 안에 같이 봐요. '(안)' 표시는 아직 확정되지 않은 초안이에요.</footer>
 </div>
 
 <!-- 원우 정보 고치기 -->
@@ -611,7 +612,7 @@ details.art .bd ol{padding-left:22px}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.10-1";
+const APP_VER = "2026.12.10-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -823,7 +824,9 @@ function attBlock(e){
 }
 function renderNext(){
   const N = $("#next"); N.innerHTML = ""; const e = nextEv();
-  if (!e) { N.append(el("p", "s", "남은 행사가 없어요. 1년 동안 함께해 주셔서 감사합니다!")); $("#ddPill").textContent = "일정 마무리"; return; }
+  if (!e) { N.append(el("p", "s", "다음 행사는 아직 정해지지 않았어요. 정해지면 여기에 바로 올라와요."));
+    if (admin) { const ab = el("button", "btn pri", "＋ 행사 추가"); ab.type = "button"; ab.style.marginTop = "10px"; ab.onclick = () => openEd(null); N.append(ab); }
+    $("#ddPill").textContent = "다음 일정 준비 중"; return; }
   const dd = dDiff(e.d), ddTx = dd > 0 ? `D-${dd}` : dd === 0 ? "오늘!" : "진행 중";
   N.append(el("span", "dd" + (dd <= 0 ? " today" : ""), ddTx));
   const h = el("h3", null, wj(e.title)); if (e.draft) h.append(el("span", "draft", "(안)")); N.append(h, infoRows(e));
@@ -841,7 +844,8 @@ function renderPlan(){
     const tt = el("span", "tt"); const tb = el("b", null, wj(e.title)); if (e.draft) tb.append(el("span", "draft", "(안)")); tt.append(tb, el("small", null, [e.t, e.place].filter(Boolean).join(" · ") || "장소·시간 추후 안내"));
     const A = attOf(e.id), n = revsFor(e.id).length; const ct = el("span", "ct", (A.yes.length ? `✅${A.yes.length + A.fam}` : "") + (n ? ` 💬${n}` : ""));
     b.append(dt, tt, ct); b.onclick = () => openEv(e.id); P.append(b); });
-  $("#evAdd").hidden = !admin;
+  if (!evs().some(e => evEnd(e) >= today())) P.append(el("p", "s", "앞으로 잡힌 행사가 없어요. 정해지면 여기에 올라와요."));
+  $("#evAdd").hidden = !admin; $("#evAddTip").hidden = !admin;
 }
 let curEv = null;
 function openEv(id){ curEv = id; renderEvSheet(); openSheet("evSheet"); }
