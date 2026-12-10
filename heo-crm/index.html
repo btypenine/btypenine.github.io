@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>허정숙 고객관리</title>
+<style>
+  :root{color-scheme:light;
+    --ink:#17181b; --ink2:#55585f; --ink3:#8b8f97; --line:#e6e7ea; --bg:#f5f6f8; --card:#fff;
+    --accent:#2457d6; --accent-soft:#e8eefc; --warn:#b4540a; --warn-soft:#fdf0e3; --ok:#1d7a46; --ok-soft:#e5f4ea; --danger:#b3261e;
+    --r:14px; --nav:64px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;white-space:nowrap}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+  header.top{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+  header.top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header.top h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap}
+  header.top .meta{font-size:12px;color:#b9bcc3;white-space:nowrap}
+  .preview-flag{background:#fff3c4;color:#5c4400;font-size:12px;text-align:center;padding:6px 12px}
+  h2{font-size:16px;margin:22px 0 10px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  h2 .n{font-size:12px;background:var(--line);color:var(--ink2);border-radius:20px;padding:1px 8px;font-weight:600}
+  .muted{color:var(--ink3);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px;margin-bottom:10px}
+  .cust{display:flex;align-items:center;gap:12px;cursor:pointer}
+  .cust .av{flex:0 0 40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .cust .body{flex:1;min-width:0}
+  .cust .nm{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .cust .sub{color:var(--ink2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cust .acts{display:flex;gap:6px}
+  .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+  .ic svg{width:18px;height:18px}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;background:var(--bg);color:var(--ink2);border:1px solid var(--line);white-space:nowrap;font-weight:500}
+  .tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+  .tag.blue{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+  .tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+  .empty{text-align:center;color:var(--ink3);padding:26px 10px;font-size:14px}
+  .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:14px 0 8px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips .lab{font-size:12px;color:var(--ink3);align-self:center;white-space:nowrap;margin-right:2px;min-width:52px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:13px;white-space:nowrap}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.ghost{background:transparent}
+  .btn.danger{color:var(--danger)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.block{width:100%;padding:13px}
+  /* 앱스 스크립트 화면 안에서도 항상 보이도록 메뉴를 위쪽에 둠 */
+  nav.bottom{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+  nav.bottom .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav)}
+  nav.bottom button{background:none;border:0;border-bottom:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--ink3);position:relative}
+  nav.bottom button svg{width:22px;height:22px}
+  nav.bottom button.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+  .badge{position:absolute;top:8px;left:calc(50% + 6px);background:var(--danger);color:#fff;font-size:10.5px;border-radius:10px;padding:0 6px;font-weight:700;line-height:17px}
+  /* 패널 */
+  .panel{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .22s ease}
+  .panel.open{transform:none}
+  .panel .ph{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;align-items:center;gap:8px;z-index:2}
+  .panel .ph .t{flex:1;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .panel .pb{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+  .back{border:0;background:none;padding:6px;display:flex}
+  .back svg{width:24px;height:24px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .f label{display:block;font-size:12px;color:var(--ink3);margin-bottom:3px;white-space:nowrap}
+  .f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;min-height:40px}
+  .f textarea{min-height:90px;resize:vertical}
+  .f.wide{grid-column:1/-1}
+  .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  @media (min-width:640px){.kv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .kv .k{font-size:12px;color:var(--ink3);white-space:nowrap}
+  .kv .v{font-weight:600;min-height:22px}
+  .log{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:12px 0}
+  .log .h{font-size:12.5px;color:var(--ink3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .log .c{white-space:pre-wrap;margin-top:3px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .drop{display:block;border:2px dashed #c9ccd3;border-radius:var(--r);background:#fff;padding:26px 16px;text-align:center;cursor:pointer}
+  .drop b{display:block;font-size:16px;margin-bottom:4px}
+  .cmp{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .cmp .row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:12px;border-bottom:1px solid var(--line)}
+  .cmp .row:last-child{border-bottom:0}
+  .cmp .row input[type=checkbox]{width:22px;height:22px;margin:2px 0 0}
+  .cmp .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cmp .k{font-weight:700;white-space:nowrap}
+  .cmp .old{font-size:12.5px;color:var(--ink3)}
+  .cmp .inp{grid-column:2}
+  .cmp .inp input,.cmp .inp select{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;background:#fff;min-height:40px}
+  .cmp .ev{grid-column:2;font-size:12px;color:var(--ink3)}
+  .cmp .more{padding:10px 12px;font-size:13px;color:var(--ink3);background:#fafafb}
+  .note{font-size:13px;background:var(--warn-soft);color:#6b3a07;border-radius:10px;padding:10px 12px;margin:10px 0}
+  .toast{position:fixed;left:50%;top:136px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:24px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .loading{position:fixed;inset:0;background:rgba(255,255,255,.7);z-index:70;display:none;align-items:center;justify-content:flex-start;padding-top:180px;flex-direction:column;gap:12px;font-weight:600}
+  .loading.show{display:flex}
+  .spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .dlg{position:fixed;inset:0;z-index:80;background:rgba(15,16,20,.45);display:none;align-items:flex-start;justify-content:center;padding:120px 16px 16px}
+  .dlg.show{display:flex}
+  .dlg .box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px;margin-bottom:env(safe-area-inset-bottom)}
+  .dlg .msg{margin-bottom:16px;white-space:pre-wrap}
+  .dlg .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .map{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .map .mr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+  .map .mr:last-child{border-bottom:0}
+  .map .src{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .map .ex{grid-column:1/-1;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .map select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#fff;min-height:38px}
+  .map .ai{font-size:11px;color:var(--accent);font-weight:600;margin-left:4px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+  .stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+  .stats b{display:block;font-size:20px}
+  .stats span{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+  .radio{display:flex;flex-direction:column;gap:8px}
+  .radio label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+  .radio input{margin-top:3px;width:18px;height:18px;flex:0 0 18px}
+  .radio small{display:block;color:var(--ink3);font-size:12.5px}
+  .helpbtn{background:transparent;border:1px solid #4a4d55;color:#fff;border-radius:16px;padding:4px 10px;font-size:12.5px;font-weight:600}
+  .htabs{display:flex;gap:6px;margin:4px 0 14px}
+  .help h3{font-size:15px;margin:18px 0 8px;white-space:nowrap}
+  .help ol{margin:0;padding-left:20px}
+  .help li{margin:6px 0}
+  .help .tip{font-size:13px;background:var(--accent-soft);color:#1d3f8f;border-radius:10px;padding:10px 12px;margin:10px 0}
+  .help .warn{font-size:13px;background:var(--warn-soft);color:#6b3a07;border-radius:10px;padding:10px 12px;margin:10px 0}
+  .help b{white-space:nowrap}
+  .login{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:90px 20px 20px}
+  .login .lbox{background:#fff;border:1px solid var(--line);border-radius:18px;max-width:360px;width:100%;padding:26px 22px;text-align:center}
+  .login .lt{font-size:20px;font-weight:800;margin-bottom:8px;white-space:nowrap}
+  .login .ls{color:var(--ink2);font-size:14px;margin-bottom:16px}
+  .login input{width:100%;font-size:24px;letter-spacing:6px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+  .login input::placeholder{letter-spacing:0;font-size:17px}
+  .login .lm{min-height:20px;margin-top:10px;font-size:13.5px;color:var(--danger)}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>허정숙 고객관리</h1>
+  <div style="display:flex;align-items:center;gap:10px"><div class="meta" id="hdrMeta"></div><button class="helpbtn" id="btnHelp">사용 안내</button></div>
+</div></header>
+<nav class="bottom"><div class="in">
+  <button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>오늘</button>
+  <button data-v="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 010 8M22 21c0-3-2-5.5-4.5-6.5"/></svg>고객</button>
+  <button data-v="calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>통화 분석<span class="badge hidden" id="badgeDrafts">0</span></button>
+  <button data-v="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>새 고객</button>
+</div></nav>
+<div id="previewFlag" class="preview-flag hidden">미리보기 화면입니다 · 가명 샘플 데이터 · 통화 분석은 예시 결과로 동작</div>
+
+<main class="wrap">
+  <!-- 오늘 -->
+  <section id="v-today">
+    <h2>다음 연락일이 된 고객 <span class="n" id="nFollow">0</span></h2>
+    <div id="listFollow"></div>
+    <h2>교환 시기가 다가온 고객 <span class="n" id="nReplace">0</span></h2>
+    <div class="muted" style="margin:-4px 0 10px">교환예상시기 → 만기일 → 구매·출고 후 <span id="cycleTxt">4</span>년 순으로 계산, <span id="noticeTxt">90</span>일 전부터 표시</div>
+    <div id="listReplace"></div>
+  </section>
+
+  <!-- 고객 -->
+  <section id="v-customers" class="hidden">
+    <input class="search" id="q" placeholder="이름, 연락처, 업종, 차종, 메모 검색" autocomplete="off">
+    <div class="chips" id="fStage"></div>
+    <div class="chips" id="fModel"></div>
+    <div class="chips" id="fSource"></div>
+    <div class="bar">
+      <span class="muted" id="custCount"></span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <button class="btn" id="btnImport">데이터 가져오기</button>
+        <button class="btn" id="btnBackup">전체 백업</button>
+        <button class="btn" id="btnExport">문자 대상 내보내기</button>
+        <button class="btn dark" id="btnNew">+ 새 고객</button>
+      </span>
+    </div>
+    <div id="listCustomers"></div>
+  </section>
+
+  <!-- 통화 분석 -->
+  <section id="v-calls" class="hidden">
+    <h2>통화 녹음 올리기</h2>
+    <label class="drop" for="fileInput">
+      <b>통화 녹음 파일 선택</b>
+      <span class="muted">갤럭시: 내 파일 › 내장 저장공간 › Recordings › Call</span>
+    </label>
+    <input type="file" id="fileInput" accept="audio/*,.m4a,.mp3,.wav,.amr,.3gp" class="hidden">
+    <input type="file" id="impFile" accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
+    <div id="filePicked" class="card hidden"></div>
+    <div id="aiOff" class="note hidden">AI 키가 아직 설정되지 않아 분석을 쓸 수 없습니다. 담당자에게 문의해 주세요.</div>
+    <h2>승인 기다리는 분석 <span class="n" id="nDrafts">0</span></h2>
+    <div id="listDrafts"></div>
+  </section>
+</main>
+
+
+
+<!-- 고객 상세 -->
+<div class="panel" id="pCust">
+  <div class="ph"><button class="back" data-close="pCust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t" id="pcTitle">고객</div><button class="btn" id="btnEdit">수정</button></div>
+  <div class="pb" id="pcBody"></div>
+</div>
+
+<!-- 고객 편집 -->
+<div class="panel" id="pEdit">
+  <div class="ph"><button class="back" data-close="pEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t" id="peTitle">새 고객</div><button class="btn pri" id="btnSave">저장</button></div>
+  <div class="pb"><div class="grid" id="peForm"></div></div>
+</div>
+
+<!-- 사용 안내 -->
+<div class="panel" id="pHelp">
+  <div class="ph"><button class="back" data-close="pHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t">사용 안내</div></div>
+  <div class="pb help">
+    <div class="htabs" id="helpTabs"><button class="chip on" data-ht="galaxy">갤럭시</button><button class="chip" data-ht="iphone">아이폰</button><button class="chip" data-ht="pc">PC</button></div>
+    <div class="tip">어느 기기에서 열어도 같은 고객 장부입니다. 휴대폰에서 저장한 내용이 PC에서도 바로 보입니다. 처음 한 번만 <b>접속 코드 8자리</b>를 입력하면 그 기기에서는 다시 묻지 않습니다.</div>
+
+    <div data-hs="galaxy">
+      <h3>처음 열기</h3>
+      <ol><li>받은 주소를 누릅니다. 카톡 안에서 열려도 됩니다.</li><li><b>접속 코드 8자리</b>를 입력하고 <b>들어가기</b>.</li></ol>
+      <h3>앱처럼 쓰기</h3>
+      <ol><li>크롬으로 열고 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b>.</li><li>이후로는 홈 화면 아이콘만 누르면 됩니다.</li></ol>
+      <h3>통화 자동 녹음 켜기</h3>
+      <ol><li>전화 앱 → 오른쪽 위 <b>⋮</b> → <b>설정</b> → <b>통화 녹음</b>.</li><li><b>자동으로 통화 녹음</b>을 켭니다. 개인 통화가 섞이지 않게 녹음할 번호 범위를 고를 수 있습니다.</li></ol>
+      <h3>통화 분석 올리기</h3>
+      <ol><li><b>통화 분석</b> 탭 → <b>통화 녹음 파일 선택</b>.</li><li><b>내 파일 › 내장 저장공간 › Recordings › Call</b>에서 파일을 고릅니다. 기종에 따라 폴더 이름이 조금 다를 수 있습니다.</li><li>파일 이름에 연락처 이름이 들어 있어 고객이 자동으로 연결됩니다.</li><li><b>분석하기</b>를 누르고 창을 닫아도 됩니다. 1~2분 뒤 목록에서 확인 후 승인합니다.</li></ol>
+    </div>
+
+    <div data-hs="iphone" class="hidden">
+      <h3>처음 열기</h3>
+      <ol><li>받은 주소를 누릅니다. 카톡 안에서 열려도 됩니다.</li><li><b>접속 코드 8자리</b>를 입력하고 <b>들어가기</b>.</li></ol>
+      <h3>앱처럼 쓰기</h3>
+      <ol><li>사파리 또는 크롬으로 열고 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>.</li><li>홈 화면 아이콘으로 처음 열 때 접속 코드를 한 번 더 물을 수 있습니다.</li></ol>
+      <h3>통화 녹음하기</h3>
+      <ol><li>통화 중 화면 왼쪽 위 <b>녹음 버튼</b>을 누릅니다. 상대방에게 "통화가 녹음됩니다" 안내가 나갑니다.</li><li>녹음은 <b>메모 앱 › 통화 녹음</b> 폴더에 저장됩니다.</li></ol>
+      <h3>통화 분석 올리기</h3>
+      <ol><li>메모 앱에서 그 녹음 메모를 열고, 녹음을 길게 누르거나 <b>⋯</b> → <b>파일에 오디오 저장</b>을 누릅니다.</li>
+      <li>이 앱 <b>통화 분석</b> 탭 → <b>통화 녹음 파일 선택</b> → <b>찾아보기</b>에서 저장한 파일을 고릅니다.</li>
+      <li>아이폰 녹음 파일에는 고객 이름이 없어서, <b>어느 고객 통화인가요</b>에서 고객을 직접 골라 주세요.</li></ol>
+      <div class="tip">아이폰 메뉴 이름은 iOS 버전에 따라 조금 다를 수 있습니다.</div>
+    </div>
+
+    <div data-hs="pc" class="hidden">
+      <h3>처음 열기</h3>
+      <ol><li>크롬이나 엣지에서 받은 주소를 엽니다. 구글 계정이 여러 개여도 상관없습니다.</li><li><b>접속 코드 8자리</b>를 입력하고 <b>들어가기</b>.</li></ol>
+      <h3>바로가기 만들기</h3>
+      <ol><li>주소창 오른쪽 <b>☆</b>(즐겨찾기)를 누릅니다.</li></ol>
+      <h3>PC에서 하면 편한 일</h3>
+      <ol><li><b>고객 › 데이터 가져오기</b>: 기존 엑셀·CSV 명단 올리기</li><li><b>고객 › 전체 백업</b>: 전체 데이터 내려받기</li><li>고객 카드 내용 정리와 메모 입력</li></ol>
+      <h3>통화 분석 올리기</h3>
+      <ol><li>휴대폰의 녹음 파일을 카톡 "나와의 채팅" 등으로 PC에 옮깁니다.</li><li><b>통화 분석</b> 탭에서 그 파일을 고르면 됩니다.</li></ol>
+    </div>
+    <h3>보안</h3>
+    <ol><li>접속 코드는 다른 사람에게 알려 주지 마세요. 코드만 있으면 고객 장부를 열 수 있습니다.</li><li>남의 기기나 공용 PC에서 썼다면 아래 <b>이 기기에서 로그아웃</b>을 눌러 주세요.</li></ol>
+    <button class="btn danger block" id="btnLogout" style="margin-top:14px">이 기기에서 로그아웃</button>
+  </div>
+</div>
+
+<!-- 데이터 가져오기 -->
+<div class="panel" id="pImport">
+  <div class="ph"><button class="back" data-close="pImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t">데이터 가져오기</div></div>
+  <div class="pb" id="impBody"></div>
+</div>
+
+<!-- 분석 승인 -->
+<div class="panel" id="pDraft">
+  <div class="ph"><button class="back" data-close="pDraft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t">통화 분석 확인</div></div>
+  <div class="pb" id="pdBody"></div>
+</div>
+
+<div id="loginBox" class="login hidden">
+  <div class="lbox">
+    <div class="lt">허정숙 고객관리</div>
+    <div class="ls">받으신 접속 코드 8자리를 입력해 주세요.<br>이 기기에서는 한 번만 입력하면 됩니다.</div>
+    <input id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="접속 코드 8자리">
+    <button class="btn pri block" id="btnLogin">들어가기</button>
+    <div class="lm" id="loginMsg"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="dlg" id="dlg"><div class="box"><div class="msg" id="dlgMsg"></div><div class="btns" id="dlgBtns"></div></div></div>
+<div class="loading" id="loading"><div class="spin"></div><div id="loadingTxt">처리 중</div></div>
+
+<script>
+/* ───────── 서버 연결 (앱스 스크립트) / 미리보기용 샘플 서버 ───────── */
+var IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+// 바깥 주소(btypenine.github.io)에서 열면 앱스 스크립트를 데이터 창구로만 씀
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbwMnzUmLObU8P1ghTS160Tir_mRHDt7jk5GnqwfzdbP6bpXCJKIT6CuGobe5vrfXxkp/exec';
+var API_MODE = !IS_GAS && (/github\.io$/.test(location.hostname) || /[?&]api=1/.test(location.search));
+var TOKEN_KEY='heoCrmToken';
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return ''}}
+function setToken(t){try{if(t)localStorage.setItem(TOKEN_KEY,t);else localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+var MEM_TOKEN='';
+function call(fn){
+  var args = Array.prototype.slice.call(arguments,1);
+  if (IS_GAS) return new Promise(function(res,rej){
+    var r = google.script.run.withSuccessHandler(res).withFailureHandler(function(e){
+      if(/LOGIN_REQUIRED/.test(String(e&&e.message?e.message:e))){setToken('');MEM_TOKEN='';showLogin('다시 로그인해 주세요.')}
+      rej(e)});
+    if (typeof r.api !== 'function') { r[fn].apply(r,args); return; }
+    if (fn==='login' || fn==='logout') r.api(fn, args);
+    else r.api('withToken', [MEM_TOKEN||getToken(), fn, args]); // 접속 코드로 받은 로그인 표를 함께 보냄
+  });
+  if (API_MODE) {
+    var body = JSON.stringify({ fn: fn, args: args, token: (fn==='login'||fn==='logout') ? '' : (MEM_TOKEN||getToken()) });
+    return fetch(EXEC_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: body, credentials:'omit', redirect:'follow' })
+      .then(function(r){ if(!r.ok) throw new Error('서버 연결 오류 ('+r.status+')'); return r.json(); })
+      .catch(function(e){ if(e instanceof SyntaxError) throw new Error('서버 응답을 읽지 못했습니다. 잠시 후 다시 시도해 주세요.'); throw e; })
+      .then(function(j){
+        if (j && j.ok) return j.result;
+        var msg = (j && j.error) || '알 수 없는 오류';
+        if (/LOGIN_REQUIRED/.test(msg)) { setToken(''); MEM_TOKEN=''; showLogin('다시 로그인해 주세요.'); }
+        throw new Error(msg);
+      });
+  }
+  return new Promise(function(res,rej){
+    setTimeout(function(){ try{ res(JSON.parse(JSON.stringify(Mock[fn].apply(null,args)))) }catch(e){ rej(e) } }, fn==='analyzeCall'?1600:120);
+  });
+}
+
+/* ───────── 상태 ───────── */
+var S = { user:'', today:'', options:{}, customers:[], drafts:[], aiReady:false, view:'today',
+          filter:{stage:{},model:{},source:{}}, cur:null, editing:null };
+var FIELDS = [
+  ['name','이름','text'],['phone','연락처','tel'],['industry','업종','text'],
+  ['stage','단계','sel:stages'],['interest','관심차종','sel:models'],['source','유입경로','sel:sources'],
+  ['grade','등급','sel:grades'],['currentCar','현재 차량','text'],['purchaseDate','차량 구매 시기','month'],
+  ['replaceDate','교환 예상 시기','month'],['deliveryModel','출고 차종','text'],['deliveryDate','출고일','date'],
+  ['buyType','구매 방식','sel:buyTypes'],['maturityDate','할부·리스 만기일','date'],['nextContact','다음 연락일','date'],
+  ['smsConsent','광고 문자 동의','sel:yn'],['consentDate','동의일','date'],['memo','메모','area']
+];
+var AI_FIELDS = [['name','이름','text'],['phone','연락처','tel'],['industry','업종','text'],['currentCar','현재 차량','text'],
+  ['purchaseDate','차량 구매 시기','month'],['replaceDate','교환 예상 시기','month'],['interest','관심차종','sel:models'],
+  ['stage','단계','sel:stages'],['source','유입경로','sel:sources'],['buyType','구매 방식','sel:buyTypes']];
+
+/* ───────── 도우미 ───────── */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function digits(p){return String(p||'').replace(/[^0-9]/g,'')}
+function fmtPhone(p){var d=digits(p);if(d.length===11)return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);return d}
+function addDays(ymd,n){var d=new Date(ymd+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2400)}
+function busy(on,txt){$('loading').classList.toggle('show',!!on);$('loadingTxt').textContent=txt||'처리 중'}
+function ask(msg,okLabel,link){
+  return new Promise(function(res){
+    $('dlgMsg').textContent=msg;
+    var b=$('dlgBtns');b.innerHTML='';
+    var mk=function(label,cls,val,href){var el=document.createElement(href?'a':'button');el.className='btn '+cls;el.textContent=label;
+      if(href){el.href=href;el.target='_blank';el.rel='noopener';el.style.textDecoration='none'}
+      el.onclick=function(){$('dlg').classList.remove('show');res(val)};b.appendChild(el)};
+    if(link){mk('닫기','',false);mk(okLabel||'열기','pri',true,link)}
+    else if(okLabel){mk('취소','',false);mk(okLabel,'pri',true)}
+    else mk('확인','pri',true);
+    $('dlg').classList.add('show');
+  });
+}
+function errMsg(e){return String((e&&e.message)?e.message:e).replace(/^.*?LOGIN_REQUIRED:\s*/,'')}
+function optList(key){ if(key==='yn') return ['Y','N']; return S.options[key]||[] }
+function ymLabel(v){return v||''}
+function replaceDue(c){
+  var d=c.replaceDate||c.maturityDate;
+  if(!d){var b=c.deliveryDate||c.purchaseDate;if(!b)return '';d=(Number(b.slice(0,4))+(S.options.cycleYears||4))+b.slice(4)}
+  return d.length===7?d+'-01':d;
+}
+var IC = {
+  tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>',
+  sms:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>'
+};
+
+/* ───────── 시작 ───────── */
+function boot(){
+  if(!IS_GAS && !API_MODE) $('previewFlag').classList.remove('hidden');
+  if((IS_GAS||API_MODE) && !(MEM_TOKEN||getToken())){showLogin();return}
+  $('loginBox').classList.add('hidden');
+  busy(true,'불러오는 중');
+  call('getBoot').then(function(b){
+    S.user=b.user;S.today=b.today;S.options=b.options;S.customers=b.customers;S.drafts=b.drafts;S.aiReady=b.aiReady;
+    $('hdrMeta').textContent=S.today.replace(/-/g,'.');
+    $('cycleTxt').textContent=S.options.cycleYears;$('noticeTxt').textContent=S.options.noticeDays;
+    buildChips();renderAll();busy(false);
+  }).catch(function(e){busy(false);if(!$('loginBox').classList.contains('hidden'))return;document.querySelector('main').innerHTML='<div class="card" style="margin-top:20px">'+esc(errMsg(e))+'</div>'});
+}
+function showLogin(msg){
+  busy(false);
+  $('loginBox').classList.remove('hidden');
+  $('loginMsg').textContent=msg||'';
+  setTimeout(function(){try{$('loginCode').focus()}catch(e){}},50);
+}
+function doLogin(){
+  var code=$('loginCode').value.replace(/[^0-9]/g,'');
+  if(code.length<8){$('loginMsg').textContent='8자리 숫자를 입력해 주세요.';return}
+  $('btnLogin').disabled=true;$('loginMsg').textContent='확인 중…';
+  call('login',code).then(function(r){
+    MEM_TOKEN=r.token;setToken(r.token);$('btnLogin').disabled=false;$('loginCode').value='';boot();
+  }).catch(function(e){$('btnLogin').disabled=false;$('loginMsg').textContent=errMsg(e)});
+}
+function doLogout(){
+  ask('이 기기에서 로그아웃할까요?\n다음에 열 때 접속 코드를 다시 입력합니다.','로그아웃').then(function(ok){if(!ok)return;
+    var t=MEM_TOKEN||getToken();setToken('');MEM_TOKEN='';closePanel('pHelp');
+    call('logout',t).catch(function(){});showLogin('로그아웃했습니다.')});
+}
+function renderAll(){renderToday();renderCustomers();renderDrafts()}
+
+/* ───────── 오늘 ───────── */
+function custRow(c,extra){
+  var tags=[];
+  if(c.stage)tags.push('<span class="tag blue">'+esc(c.stage)+'</span>');
+  if(extra)tags.push(extra);
+  var sub=[c.interest||c.currentCar,c.industry,c.source].filter(Boolean).join(' · ');
+  var ph=digits(c.phone);
+  return '<div class="card cust" data-cid="'+esc(c.id)+'">'+
+    '<div class="av">'+esc((c.name||'?').slice(0,1))+'</div>'+
+    '<div class="body"><div class="nm">'+esc(c.name)+' '+tags.join(' ')+'</div><div class="sub">'+esc(sub||fmtPhone(c.phone)||'-')+'</div></div>'+
+    (ph?'<div class="acts"><a class="ic" href="tel:'+ph+'" data-stop="1" aria-label="전화">'+IC.tel+'</a><a class="ic" href="sms:'+ph+'" data-stop="1" aria-label="문자">'+IC.sms+'</a></div>':'')+
+  '</div>';
+}
+function renderToday(){
+  var t=S.today, limit=addDays(t,S.options.noticeDays||90), m30=addDays(t,-30);
+  var follow=S.customers.filter(function(c){return c.nextContact&&c.nextContact<=t}).sort(function(a,b){return a.nextContact<b.nextContact?-1:1});
+  var rep=[];
+  S.customers.forEach(function(c){var d=replaceDue(c);if(!d||d>limit)return;if(c.lastContact&&c.lastContact>=m30)return;if(c.nextContact&&c.nextContact>t)return;rep.push({c:c,d:d})});
+  rep.sort(function(a,b){return a.d<b.d?-1:1});
+  $('nFollow').textContent=follow.length;$('nReplace').textContent=rep.length;
+  $('listFollow').innerHTML=follow.length?follow.map(function(c){
+    var late=c.nextContact<t;return custRow(c,'<span class="tag '+(late?'warn':'')+'">'+(late?'지남 ':'오늘 ')+esc(c.nextContact.slice(5).replace('-','/'))+'</span>')
+  }).join(''):'<div class="empty">오늘 연락할 고객이 없습니다</div>';
+  $('listReplace').innerHTML=rep.length?rep.map(function(x){
+    return custRow(x.c,'<span class="tag warn">교환 '+esc(x.d.slice(0,7).replace('-','.'))+'</span>')
+  }).join(''):'<div class="empty">교환 시기가 다가온 고객이 없습니다</div>';
+}
+
+/* ───────── 고객 목록 ───────── */
+function buildChips(){
+  var mk=function(el,label,key,list){
+    $(el).innerHTML='<span class="lab">'+label+'</span>'+list.map(function(v){return '<button class="chip" data-fk="'+key+'" data-fv="'+esc(v)+'">'+esc(v)+'</button>'}).join('');
+  };
+  mk('fStage','단계','stage',S.options.stages||[]);
+  mk('fModel','관심차종','model',S.options.models||[]);
+  mk('fSource','유입경로','source',S.options.sources||[]);
+}
+function filtered(){
+  var q=$('q').value.trim().toLowerCase(), f=S.filter;
+  var has=function(o){return Object.keys(o).length>0};
+  return S.customers.filter(function(c){
+    if(has(f.stage)&&!f.stage[c.stage])return false;
+    if(has(f.model)&&!f.model[c.interest])return false;
+    if(has(f.source)&&!f.source[c.source])return false;
+    if(q){var hay=[c.name,c.phone,digits(c.phone),c.industry,c.interest,c.currentCar,c.memo,c.deliveryModel].join(' ').toLowerCase();if(hay.indexOf(q)<0&&hay.indexOf(digits(q)||'@@')<0)return false}
+    return true;
+  }).sort(function(a,b){return (b.updatedAt||'')>(a.updatedAt||'')?1:-1});
+}
+function renderCustomers(){
+  var list=filtered();
+  var consent=list.filter(function(c){return c.smsConsent==='Y'}).length;
+  $('custCount').textContent=list.length+'명 · 광고문자 동의 '+consent+'명';
+  $('listCustomers').innerHTML=list.length?list.map(function(c){return custRow(c,c.smsConsent==='Y'?'<span class="tag ok">문자동의</span>':'')}).join(''):'<div class="empty">조건에 맞는 고객이 없습니다</div>';
+}
+
+/* ───────── 고객 상세 ───────── */
+function openPanel(id){$(id).classList.add('open');$(id).scrollTop=0;
+  if(id==='pHelp'){var ua=navigator.userAgent,k=/iPhone|iPad/.test(ua)?'iphone':(/Android/.test(ua)?'galaxy':'pc');var b=document.querySelector('[data-ht="'+k+'"]');if(b)b.click()}}
+function closePanel(id){$(id).classList.remove('open')}
+function openCustomer(id){
+  var c=S.customers.filter(function(x){return x.id===id})[0];if(!c)return;
+  S.cur=c;$('pcTitle').textContent=c.name;renderCustomerBody(c,null);openPanel('pCust');
+  call('getCustomerLogs',id).then(function(logs){if(S.cur&&S.cur.id===id)renderCustomerBody(c,logs)}).catch(function(e){toast(errMsg(e))});
+}
+function renderCustomerBody(c,logs){
+  var ph=digits(c.phone);
+  var kv=FIELDS.filter(function(f){return f[0]!=='name'&&f[0]!=='memo'}).map(function(f){
+    var v=c[f[0]];if(f[0]==='phone')v=fmtPhone(v);if(f[0]==='smsConsent')v=v==='Y'?'동의':(v==='N'?'미동의':'');
+    return '<div><div class="k">'+f[1]+'</div><div class="v">'+esc(v||'-')+'</div></div>';
+  }).join('');
+  var due=replaceDue(c);
+  var types=(S.options.logTypes||['통화','방문','문자','견적','메모']);
+  var html=
+    '<div class="card"><div class="bar" style="margin:0 0 10px">'+
+      '<div><div style="font-size:20px;font-weight:800">'+esc(c.name)+'</div><div class="muted">'+esc(fmtPhone(c.phone))+' · 연락 '+(Number(c.contactCount)||0)+'회 · 마지막 '+esc(c.lastContact||'-')+'</div></div>'+
+      (ph?'<div class="acts" style="display:flex;gap:6px"><a class="ic" href="tel:'+ph+'">'+IC.tel+'</a><a class="ic" href="sms:'+ph+'">'+IC.sms+'</a></div>':'')+
+    '</div>'+(due?'<div class="muted" style="margin-bottom:8px">교환 기준일 '+esc(due)+'</div>':'')+
+    '<div class="kv">'+kv+'</div>'+(c.memo?'<div style="margin-top:10px;white-space:pre-wrap"><span class="k muted">메모</span><br>'+esc(c.memo)+'</div>':'')+'</div>'+
+    '<h2>기록 추가</h2><div class="card">'+
+      '<div class="seg" id="lgType">'+types.map(function(t,i){return '<button class="chip'+(i===0?' on':'')+'" data-lt="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>'+
+      '<div class="f" style="margin-top:10px"><textarea id="lgText" placeholder="상담 내용, 고객 요청, 견적 금액 등"></textarea></div>'+
+      '<div class="muted" style="margin:10px 0 6px">다음 연락</div>'+
+      '<div class="seg" id="lgNext">'+
+        [['','없음'],['3','3일 후'],['7','1주 후'],['30','1달 후'],['d','날짜 선택']].map(function(x,i){return '<button class="chip'+(i===0?' on':'')+'" data-nx="'+x[0]+'">'+x[1]+'</button>'}).join('')+
+      '</div><div class="f hidden" id="lgDateWrap" style="margin-top:8px"><input type="date" id="lgDate"></div>'+
+      '<button class="btn pri block" style="margin-top:12px" id="btnAddLog">기록 저장</button>'+
+    '</div>'+
+    '<h2>상담 기록 <span class="n">'+(logs?logs.length:'…')+'</span></h2>'+
+    (logs==null?'<div class="empty">불러오는 중</div>':(logs.length?logs.map(function(l){
+      return '<div class="log"><div class="h"><span class="tag">'+esc(l.type)+'</span>'+esc(l.date)+(l.nextContact?' · 다음 연락 '+esc(l.nextContact):'')+(l.fileUrl?' · <a href="'+esc(l.fileUrl)+'" target="_blank">녹음</a>':'')+'</div><div class="c">'+esc(l.content)+'</div></div>'
+    }).join(''):'<div class="empty">아직 기록이 없습니다</div>'));
+  $('pcBody').innerHTML=html;
+}
+
+/* ───────── 고객 편집 ───────── */
+function fieldInput(f,val,idp){
+  var key=f[0],type=f[2],id=(idp||'fe_')+key,v=val==null?'':val;
+  if(type.indexOf('sel:')===0){
+    var list=optList(type.slice(4));
+    if(v&&list.indexOf(v)<0)list=list.concat([v]);
+    var lab=function(o){return type==='sel:yn'?(o==='Y'?'동의':'미동의'):o};
+    return '<select id="'+id+'"><option value="">선택 안 함</option>'+list.map(function(o){return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(lab(o))+'</option>'}).join('')+'</select>';
+  }
+  if(type==='area')return '<textarea id="'+id+'">'+esc(v)+'</textarea>';
+  if(type==='month')v=String(v).slice(0,7);
+  if(type==='tel')v=fmtPhone(v);
+  return '<input id="'+id+'" type="'+(type==='tel'?'tel':type)+'" value="'+esc(v)+'"'+(type==='tel'?' inputmode="tel"':'')+'>';
+}
+function openEdit(c){
+  S.editing=c?JSON.parse(JSON.stringify(c)):{stage:'가망'};
+  $('peTitle').textContent=c?c.name+' 수정':'새 고객';
+  $('peForm').innerHTML=FIELDS.map(function(f){
+    return '<div class="f'+(f[2]==='area'?' wide':'')+'"><label for="fe_'+f[0]+'">'+f[1]+(f[0]==='name'?' *':'')+'</label>'+fieldInput(f,S.editing[f[0]])+'</div>';
+  }).join('')+'<div class="f wide muted">광고 문자는 동의한 고객에게만 보낼 수 있습니다. 동의를 받은 날짜를 함께 적어 주세요.</div>';
+  openPanel('pEdit');
+}
+function saveEdit(){
+  var c=S.editing;
+  FIELDS.forEach(function(f){var el=$('fe_'+f[0]);if(el)c[f[0]]=el.value.trim()});
+  c.phone=digits(c.phone);
+  if(!c.name){toast('이름을 입력해 주세요');return}
+  if(c.smsConsent==='Y'&&!c.consentDate)c.consentDate=S.today;
+  busy(true,'저장 중');
+  call('saveCustomer',c).then(function(saved){
+    upsertLocal(saved);busy(false);closePanel('pEdit');toast('저장했습니다');renderAll();
+    if(S.cur&&S.cur.id===saved.id){S.cur=saved;$('pcTitle').textContent=saved.name;openCustomer(saved.id)}
+  }).catch(function(e){busy(false);toast(errMsg(e))});
+}
+function upsertLocal(c){var i=S.customers.findIndex(function(x){return x.id===c.id});if(i>=0)S.customers[i]=c;else S.customers.unshift(c)}
+
+/* ───────── 기록 추가 ───────── */
+function addLogNow(){
+  var on=document.querySelector('#lgType .chip.on');
+  var type=on?on.getAttribute('data-lt'):'메모';
+  var text=$('lgText').value.trim();
+  var nx=document.querySelector('#lgNext .chip.on').getAttribute('data-nx');
+  var next='';
+  if(nx==='d')next=$('lgDate').value;else if(nx)next=addDays(S.today,Number(nx));
+  if(!text&&!next){toast('내용이나 다음 연락일을 입력해 주세요');return}
+  // 연락(통화·방문·문자·견적)을 기록하면서 '없음'을 고르면 다음 연락일을 비움. 메모는 기존 값 유지
+  var contact=['통화','방문','문자','견적'].indexOf(type)>=0;
+  var nextArg=(nx===''&&!contact)?undefined:next;
+  busy(true,'저장 중');
+  call('addLog',S.cur.id,{type:type,content:text,nextContact:nextArg}).then(function(c){
+    upsertLocal(c);S.cur=c;busy(false);toast('기록했습니다');renderAll();openCustomer(c.id);
+  }).catch(function(e){busy(false);toast(errMsg(e))});
+}
+
+/* ───────── 통화 분석 ───────── */
+var picked=null;
+function onFile(e){
+  var f=e.target.files[0];if(!f)return;
+  if(f.size>15*1024*1024){toast('15MB 이하 파일만 분석할 수 있습니다');e.target.value='';return}
+  picked=f;
+  var opts='<option value="">파일 이름으로 자동 연결 (없으면 새 고객)</option>'+S.customers.slice().sort(function(a,b){return a.name<b.name?-1:1}).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+' '+esc(fmtPhone(c.phone))+'</option>'}).join('');
+  $('filePicked').innerHTML='<div style="font-weight:700">'+esc(f.name)+'</div><div class="muted">'+(f.size/1024/1024).toFixed(1)+'MB</div>'+
+    '<div class="f" style="margin-top:10px"><label>어느 고객 통화인가요</label><select id="pickCust">'+opts+'</select></div>'+
+    '<div class="muted" style="margin-top:8px">고객 이름·번호가 AI 분석 서비스로 전달됩니다. 분석 결과는 승인 전까지 고객 카드에 반영되지 않습니다.</div>'+
+    '<button class="btn pri block" style="margin-top:12px" id="btnAnalyze"'+(S.aiReady?'':' disabled')+'>분석하기</button>';
+  $('filePicked').classList.remove('hidden');
+}
+function analyze(){
+  if(!picked)return;
+  var f=picked, cid=$('pickCust').value;
+  busy(true,'파일 올리는 중');
+  var rd=new FileReader();
+  rd.onload=function(){
+    var b64=String(rd.result).split(',')[1];
+    var input={fileName:f.name,mimeType:f.type,base64:b64,customerId:cid};
+    var done=function(d){busy(false);S.drafts=S.drafts.filter(function(x){return x.id!==d.id});S.drafts.unshift(d);picked=null;$('fileInput').value='';$('filePicked').classList.add('hidden');renderDrafts();};
+    call('queueCall',input).then(function(d){
+      done(d);
+      ask('통화 파일을 올렸습니다.\n분석은 서버에서 계속되니 창을 닫아도 됩니다.\n보통 1~2분 뒤 아래 목록에 결과가 들어옵니다.');
+      startPolling();
+    }).catch(function(e){
+      if(/queueCall/.test(errMsg(e))){ // 서버 코드가 아직 예전 버전일 때
+        busy(true,'통화 분석 중 · 창을 닫지 마세요');
+        call('analyzeCall',input).then(function(d){d.status='대기';done(d);openDraft(d.id)}).catch(function(e2){busy(false);toast(errMsg(e2))});
+      } else {busy(false);toast(errMsg(e))}
+    });
+  };
+  rd.onerror=function(){busy(false);toast('파일을 읽지 못했습니다')};
+  rd.readAsDataURL(f);
+}
+function renderDrafts(){
+  var ready=S.drafts.filter(function(d){return (d.status||'대기')==='대기'}).length;
+  $('nDrafts').textContent=S.drafts.length;
+  var b=$('badgeDrafts');b.textContent=ready;b.classList.toggle('hidden',!ready);
+  $('aiOff').classList.toggle('hidden',S.aiReady);
+  $('listDrafts').innerHTML=S.drafts.length?S.drafts.map(function(d){
+    var st=d.status||'대기';
+    var c=d.customerId&&S.customers.filter(function(x){return x.id===d.customerId})[0];
+    var who=c?c.name:((d.result.customer||{}).name||(d.result.fileHint||{}).name||'새 고객');
+    var time='<span class="tag">'+esc(String(d.createdAt).slice(5,16))+'</span>';
+    if(st==='분석중')return '<div class="card cust"><div class="av"><div class="spin" style="width:22px;height:22px;border-width:2px"></div></div><div class="body"><div class="nm">'+esc(who)+' <span class="tag blue">분석 중</span></div><div class="sub">보통 1~2분 걸립니다 · 창을 닫아도 됩니다</div></div>'+time+'</div>';
+    if(st==='실패')return '<div class="card"><div class="cust" style="cursor:default"><div class="av">!</div><div class="body"><div class="nm">'+esc(who)+' <span class="tag warn">분석 실패</span></div><div class="sub" style="white-space:normal">'+esc(d.result.error||'다시 시도해 주세요')+'</div></div>'+time+'</div>'+
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn ghost danger" data-discard="'+esc(d.id)+'">버리기</button><button class="btn pri" data-retry="'+esc(d.id)+'">다시 분석</button></div></div>';
+    return '<div class="card cust" data-did="'+esc(d.id)+'"><div class="av">'+esc(who.slice(0,1))+'</div><div class="body"><div class="nm">'+esc(who)+' '+(c?'':'<span class="tag warn">새 고객</span>')+' <span class="tag ok">확인 필요</span></div><div class="sub">'+esc(d.result.summary||d.fileName)+'</div></div>'+time+'</div>';
+  }).join(''):'<div class="empty">승인 기다리는 분석이 없습니다</div>';
+  if(S.drafts.some(function(d){return d.status==='분석중'}))startPolling();
+}
+var pollH=null;
+function startPolling(){ if(pollH)return; pollH=setInterval(refreshDrafts,20000); }
+function refreshDrafts(){
+  call('listDrafts').then(function(list){
+    var before={};S.drafts.forEach(function(d){before[d.id]=d.status});
+    S.drafts=list;
+    list.forEach(function(d){if(before[d.id]==='분석중'&&d.status==='대기')toast('통화 분석이 끝났습니다 · 확인해 주세요');if(before[d.id]==='분석중'&&d.status==='실패')toast('통화 분석에 실패했습니다')});
+    if(!list.some(function(d){return d.status==='분석중'})){clearInterval(pollH);pollH=null}
+    renderDrafts();
+  }).catch(function(){});
+}
+function retryDraft(id){
+  busy(true,'다시 올리는 중');
+  call('retryDraft',id).then(function(list){busy(false);S.drafts=list;renderDrafts();toast('다시 분석을 시작했습니다')}).catch(function(e){busy(false);toast(errMsg(e))});
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.today)refreshDrafts()});
+function openDraft(id){
+  var d=S.drafts.filter(function(x){return x.id===id})[0];if(!d)return;
+  var r=d.result||{},ai=r.customer||{},ev=r.evidence||{};
+  var c=d.customerId?S.customers.filter(function(x){return x.id===d.customerId})[0]:null;
+  var hint=r.fileHint||{};
+  if(!ai.name&&hint.name&&!c)ai.name=hint.name;
+  if(!ai.phone&&hint.phone&&!c)ai.phone=hint.phone;
+  var opts='<option value="">새 고객으로 등록</option>'+S.customers.slice().sort(function(a,b){return a.name<b.name?-1:1}).map(function(x){return '<option value="'+esc(x.id)+'"'+(c&&x.id===c.id?' selected':'')+'>'+esc(x.name)+' '+esc(fmtPhone(x.phone))+'</option>'}).join('');
+  var hiddenN=0;
+  var rows=AI_FIELDS.map(function(f){
+    var old=c?c[f[0]]:'',sug=ai[f[0]];
+    if(sug==null)sug='';sug=String(sug);
+    if(f[2]==='month')sug=sug.slice(0,7);
+    var must=!c&&(f[0]==='name'||f[0]==='phone');
+    var same=sug!==''&&sug===String(old||'').slice(0,sug.length);
+    var show=must||sug!=='';
+    if(!show)hiddenN++;
+    var useIt=sug!==''&&!same;
+    var oldShow=f[0]==='phone'?fmtPhone(old):old;
+    return '<div class="row'+(show?'':' hidden')+'"><input type="checkbox" id="ck_'+f[0]+'"'+(useIt||(must&&sug)?' checked':'')+' aria-label="'+f[1]+' 반영">'+
+      '<div class="hd"><span class="k">'+f[1]+'</span>'+(same?'<span class="tag ok">지금과 같음</span>':'')+(c?'<span class="old">지금: '+esc(oldShow||'-')+'</span>':'')+'</div>'+
+      '<div class="inp">'+fieldInput(f,sug,'ai_')+'</div>'+(ev[f[0]]?'<div class="ev">근거: '+esc(ev[f[0]])+'</div>':'')+'</div>';
+  }).join('')+(hiddenN?'<div class="more">AI가 찾지 못한 항목 '+hiddenN+'개는 숨겼습니다</div>':'');
+  var q=r.quote||{};var qline=(q.model||q.amount||q.note)?['견적',q.model,q.amount,q.note].filter(Boolean).join(' · '):'';
+  var summary=(r.summary||'')+((r.keyPoints&&r.keyPoints.length)?'\n\n핵심\n- '+r.keyPoints.join('\n- '):'')+(qline?'\n\n'+qline:'')+(r.nextAction?'\n\n다음 할 일: '+r.nextAction:'');
+  $('pdBody').innerHTML=
+    '<div class="muted">'+esc(d.fileName)+' · 통화일 '+esc(r.callDate||hint.date||'-')+'</div>'+
+    '<div class="f" style="margin:12px 0"><label>반영할 고객</label><select id="dCust">'+opts+'</select></div>'+
+    '<h2>고객 정보</h2><div class="muted" style="margin:-4px 0 8px">체크한 항목만 고객 카드에 반영합니다. 값은 바로 고칠 수 있습니다.</div>'+
+    '<div class="cmp">'+rows+'</div>'+
+    '<h2>상담 기록으로 남길 내용</h2><div class="f"><textarea id="dSummary" style="min-height:160px">'+esc(summary)+'</textarea></div>'+
+    '<div class="grid" style="margin-top:12px"><div class="f"><label>통화일</label><input type="date" id="dCallDate" value="'+esc(r.callDate||hint.date||S.today)+'"></div>'+
+    '<div class="f"><label>다음 연락일</label><input type="date" id="dNext" value="'+esc(r.nextContactDate||'')+'"></div></div>'+
+    '<div class="note">AI가 잘못 들었을 수 있습니다. 이름, 날짜, 금액은 한 번 더 확인해 주세요.</div>'+
+    '<button class="btn pri block" id="btnApprove" data-did="'+esc(d.id)+'">확인했습니다 · 반영하기</button>'+
+    '<button class="btn ghost danger block" style="margin-top:8px" id="btnDiscard" data-did="'+esc(d.id)+'">반영하지 않고 버리기</button>';
+  openPanel('pDraft');
+}
+function approve(id){
+  var fields={};
+  if(!$('dCust').value&&$('ai_name').value.trim())$('ck_name').checked=true;
+  AI_FIELDS.forEach(function(f){if($('ck_'+f[0]).checked){var v=$('ai_'+f[0]).value.trim();if(f[0]==='phone')v=digits(v);fields[f[0]]=v}});
+  var payload={customerId:$('dCust').value,fields:fields,summary:$('dSummary').value.trim(),callDate:$('dCallDate').value,nextContact:$('dNext').value};
+  if(!payload.customerId&&!fields.name){toast('새 고객은 이름을 입력해 주세요');return}
+  busy(true,'반영 중');
+  call('approveDraft',id,payload).then(function(c){
+    upsertLocal(c);S.drafts=S.drafts.filter(function(x){return x.id!==id});busy(false);closePanel('pDraft');renderAll();toast(c.name+' 님 카드에 반영했습니다');
+  }).catch(function(e){busy(false);toast(errMsg(e))});
+}
+function discard(id){
+  ask('이 분석 결과를 버릴까요?\n고객 카드에는 아무것도 바뀌지 않습니다.','버리기').then(function(ok){if(!ok)return;
+  call('discardDraft',id).then(function(){S.drafts=S.drafts.filter(function(x){return x.id!==id});closePanel('pDraft');renderDrafts();toast('버렸습니다')}).catch(function(e){toast(errMsg(e))});
+  });
+}
+
+/* ───────── 내보내기 ───────── */
+function exportSms(){
+  var list=filtered().filter(function(c){return c.smsConsent==='Y'&&digits(c.phone)});
+  if(!list.length){toast('지금 목록에 광고 문자 동의 고객이 없습니다');return}
+  ask('지금 목록 중 광고 문자 동의 고객 '+list.length+'명을\n뿌리오 주소록 업로드용 파일로 만듭니다.','만들기').then(function(ok){if(!ok)return;
+  busy(true,'파일 만드는 중');
+  call('exportForSms',list.map(function(c){return c.id})).then(function(r){
+    busy(false);
+    if(r.base64){saveFile(r);ask(r.count+'명 파일을 내려받았습니다.\n'+r.name+'\n\n뿌리오 주소록 올리기에서 이 파일을 고르면 됩니다.')}
+    else ask('미리보기에서는 파일을 만들지 않습니다.\n실제 화면에서는 '+r.count+'명 파일을 내려받습니다.');
+  }).catch(function(e){busy(false);toast(errMsg(e))});
+  });
+}
+
+/* ───────── 파일 내려받기 ───────── */
+function saveFile(r){
+  try{
+    var bin=atob(r.base64),arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([arr],{type:r.mime||'application/octet-stream'}));
+    var a=document.createElement('a');a.href=url;a.download=r.name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);a.remove()},4000);
+  }catch(e){toast('파일을 내려받지 못했습니다')}
+}
+
+/* ───────── 전체 백업 ───────── */
+function backupNow(){
+  ask('고객 '+S.customers.length+'명과 상담 기록 전체를 백업 파일로 만듭니다.\n\n· 고객·상담기록 CSV: 엑셀, 구글시트, 다른 고객관리 프로그램에 올릴 수 있는 형식입니다\n· 전체 엑셀 파일 1개\n\n세 파일을 zip 하나로 묶어 드립니다.','백업 만들기').then(function(ok){if(!ok)return;
+    busy(true,'백업 파일 만드는 중');
+    call('exportBackup').then(function(r){
+      busy(false);
+      if(r.base64){saveFile(r);ask('백업 파일을 내려받았습니다.\n'+r.name+'\n고객 '+r.customers+'명 · 상담 기록 '+r.logs+'건'+(r.hasXlsx?'':'\n(엑셀 변환은 실패해 CSV만 들어 있습니다)')+'\n\n관리자 구글 드라이브에도 같은 백업이 보관됩니다.')}
+      else ask('미리보기에서는 파일을 만들지 않습니다.\n실제 화면에서는 고객 '+r.customers+'명 · 상담 기록 '+r.logs+'건이 담긴 zip 파일을 내려받습니다.');
+    }).catch(function(e){busy(false);toast(errMsg(e))});
+  });
+}
+
+/* ───────── 기존 데이터 가져오기 (엑셀·CSV) ───────── */
+var IMP_FIELDS=FIELDS.filter(function(f){return f[0]!=='smsConsent'||true}).concat([['lastContact','마지막 연락일','date']]);
+var IMP_RULES=[ // 구체적인 것부터
+  ['deliveryModel',['출고차종','계약차종','구매차종','출고모델']],['deliveryDate',['출고일','인도일','출고날짜','계약일']],
+  ['interest',['관심차종','희망차종','문의차종','관심모델','관심차','희망모델']],['currentCar',['현재차량','보유차량','현재차','기존차량','타는차','현차량']],
+  ['purchaseDate',['구매시기','구입시기','구매일','구입일','차량구매','구매년']],['replaceDate',['교환예상','교체예상','교환시기','교체시기','교환예정','교체예정']],
+  ['maturityDate',['만기']],['buyType',['구매방식','결제방식','금융','할부리스','구매형태']],
+  ['nextContact',['다음연락','다음상담','연락예정','예정일']],['lastContact',['최근연락','마지막연락','최종연락','최근상담','최종상담']],
+  ['consentDate',['동의일']],['smsConsent',['수신동의','마케팅동의','광고동의','문자동의','sms동의','수신여부']],
+  ['phone',['휴대폰','핸드폰','휴대전화','연락처','전화번호','전화','phone','mobile','tel','hp','h.p']],
+  ['name',['고객명','성명','이름','성함','name','고객']],['industry',['업종','직업','직종','회사','업체','소속','직장','job','company']],
+  ['stage',['단계','진행상태','상태','status']],['source',['유입경로','유입','경로','출처','source']],['grade',['등급','grade']],
+  ['memo',['메모','비고','특이사항','상담내용','내용','memo','note']]
+];
+var IMP={};
+function loadXlsx(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  return new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    sc.onload=function(){res(window.XLSX)};sc.onerror=function(){rej(new Error('엑셀 읽기 도구를 불러오지 못했습니다. CSV로 저장해서 올려 주세요.'))};document.head.appendChild(sc)});
+}
+function parseCsv(text){
+  var rows=[],row=[],cur='',q=false,i,c;
+  text=text.replace(/^\uFEFF/,'');
+  var sep=(text.split('\n')[0].split('\t').length>text.split('\n')[0].split(',').length)?'\t':',';
+  for(i=0;i<text.length;i++){c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(cur);cur=''}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!=='\r')cur+=c}
+  if(cur!==''||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+function decodeText(buf){
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){}
+  try{return new TextDecoder('euc-kr').decode(buf)}catch(e){return new TextDecoder().decode(buf)}
+}
+function onImpFile(e){
+  var f=e.target.files[0];e.target.value='';if(!f)return;
+  busy(true,'파일 읽는 중');
+  var rd=new FileReader();
+  rd.onload=function(){
+    var buf=rd.result,isCsv=/\.csv$/i.test(f.name)||/csv/.test(f.type);
+    var go=function(sheets){busy(false);IMP={fileName:f.name,sheets:sheets,sheet:0,mode:'fill',extraToMemo:true};
+      var best=0;sheets.forEach(function(s,i){if(s.rows.length>sheets[best].rows.length)best=i});IMP.sheet=best;prepSheet();openPanel('pImport');aiMap()};
+    if(isCsv){go([{name:f.name,rows:parseCsv(decodeText(buf))}]);return}
+    loadXlsx().then(function(X){
+      var wb=X.read(new Uint8Array(buf),{type:'array',cellDates:true});
+      go(wb.SheetNames.map(function(n){return{name:n,rows:X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''})}}));
+    }).catch(function(err){busy(false);toast(errMsg(err))});
+  };
+  rd.onerror=function(){busy(false);toast('파일을 읽지 못했습니다')};
+  rd.readAsArrayBuffer(f);
+}
+function prepSheet(){
+  var rows=(IMP.sheets[IMP.sheet].rows||[]).filter(function(r){return r.some(function(v){return String(v).trim()!==''})});
+  var maxc=0;rows.slice(0,10).forEach(function(r){var n=r.filter(function(v){return String(v).trim()!==''}).length;if(n>maxc)maxc=n});
+  var h=0;for(var i=0;i<Math.min(rows.length,10);i++){var n=rows[i].filter(function(v){return String(v).trim()!==''}).length;if(n>=Math.max(2,Math.ceil(maxc*0.6))){h=i;break}}
+  IMP.headers=(rows[h]||[]).map(function(v,i){return String(v).trim()||('열 '+(i+1))});
+  IMP.data=rows.slice(h+1);
+  IMP.map={};IMP.aiCols={};var used={};
+  IMP.headers.forEach(function(hd,i){
+    var k=hd.toLowerCase().replace(/[\s_\-·./()]/g,'');
+    for(var r=0;r<IMP_RULES.length;r++){var key=IMP_RULES[r][0];
+      if(used[key])continue;
+      if(IMP_RULES[r][1].some(function(w){return k.indexOf(w.replace(/[\s.]/g,''))>=0})){IMP.map[i]=key;used[key]=1;return}}
+    IMP.map[i]='_memo';
+  });
+  renderImport();
+}
+function aiMap(){
+  if(!S.aiReady)return;
+  var unk=IMP.headers.map(function(h,i){return IMP.map[i]==='_memo'?i:-1}).filter(function(i){return i>=0});
+  if(!unk.length)return;
+  call('mapColumns',IMP.headers).then(function(m){
+    var used={};Object.keys(IMP.map).forEach(function(i){if(IMP.map[i][0]!=='_')used[IMP.map[i]]=1});
+    var n=0;unk.forEach(function(i){var k=m[i]||m[String(i)];if(k&&!used[k]){IMP.map[i]=k;used[k]=1;IMP.aiCols[i]=1;n++}});
+    if(n){renderImport();toast('AI가 '+n+'개 열을 더 짝지었습니다')}
+  }).catch(function(){});
+}
+function pad2(n){return String(n).padStart(2,'0')}
+function normDate(v,month){
+  if(v==null||v==='')return '';
+  var y,m,d;
+  if(v instanceof Date&&!isNaN(v)){y=v.getFullYear();m=v.getMonth()+1;d=v.getDate()}
+  else if(typeof v==='number'&&v>20000&&v<80000){var dt=new Date(Math.round((v-25569)*86400000));y=dt.getUTCFullYear();m=dt.getUTCMonth()+1;d=dt.getUTCDate()}
+  else{var t=String(v).trim(),x;
+    if((x=t.match(/^(\d{2,4})\s*[.\-\/년]\s*(\d{1,2})(?:\s*[.\-\/월]\s*(\d{1,2}))?/))){y=+x[1];m=+x[2];d=x[3]?+x[3]:0}
+    else if((x=t.match(/^(\d{4})(\d{2})(\d{2})$/))){y=+x[1];m=+x[2];d=+x[3]}
+    else if((x=t.match(/^(\d{4})(\d{2})$/))){y=+x[1];m=+x[2];d=0}
+    else return t;
+    if(y<100)y+=2000;}
+  if(!m||m>12)return String(v);
+  if(month||!d)return y+'-'+pad2(m);
+  return y+'-'+pad2(m)+'-'+pad2(d);
+}
+function matchOpt(list,v){
+  var t=String(v).trim();if(!t)return '';
+  var low=t.toLowerCase().replace(/\s/g,'');
+  for(var i=0;i<list.length;i++)if(list[i].toLowerCase().replace(/\s/g,'')===low)return list[i];
+  for(i=0;i<list.length;i++){var o=list[i].toLowerCase().replace(/\s/g,'');if(low.indexOf(o)>=0||o.indexOf(low)>=0)return list[i]}
+  return t;
+}
+function matchModel(v){
+  var t=String(v).trim();if(!t)return '';
+  var u=t.toUpperCase().replace(/\s/g,'');
+  var pre=['GLA','GLB','GLC','GLE','GLS','CLA','CLE','AMG','EQ'];
+  for(var i=0;i<pre.length;i++)if(u.indexOf(pre[i])===0)return matchOpt(S.options.models||[],pre[i]);
+  var m=u.match(/^([ACESG])(\d|클래스|CLASS)/);if(m)return matchOpt(S.options.models||[],m[1]+'클래스');
+  return matchOpt(S.options.models||[],t);
+}
+function normVal(key,v){
+  if(v==null)return '';
+  if(key==='phone'){var d=String(v).replace(/[^0-9]/g,'');if(d.length===10&&d.indexOf('10')===0)d='0'+d;return d}
+  if(['purchaseDate','replaceDate'].indexOf(key)>=0)return normDate(v,true);
+  if(['deliveryDate','maturityDate','nextContact','lastContact','consentDate'].indexOf(key)>=0)return normDate(v,false);
+  if(v instanceof Date)return normDate(v,false);
+  var t=String(v).trim();
+  if(key==='interest')return matchModel(t);
+  if(key==='stage')return matchOpt(S.options.stages||[],t);
+  if(key==='source')return matchOpt(S.options.sources||[],t);
+  if(key==='grade')return matchOpt(S.options.grades||[],t);
+  if(key==='buyType')return matchOpt(S.options.buyTypes||[],t);
+  if(key==='smsConsent'){if(/^(y|yes|o|예|동의|true|1|○|v|ㅇ)$/i.test(t))return 'Y';if(/^(n|no|x|아니오|미동의|거부|false|0)$/i.test(t))return 'N';return ''}
+  return t;
+}
+function buildImportRows(){
+  return IMP.data.map(function(r){
+    var o={},extra=[];
+    IMP.headers.forEach(function(h,i){
+      var k=IMP.map[i],v=r[i];if(v==null||String(v).trim()==='')return;
+      if(k==='_skip')return;
+      if(k==='_memo'){if(IMP.extraToMemo)extra.push(h+': '+(v instanceof Date?normDate(v):String(v).trim()));return}
+      var nv=normVal(k,v);if(nv==='')return;
+      if(k==='memo')o.memo=o.memo?o.memo+' / '+nv:nv;else o[k]=nv;
+    });
+    if(extra.length)o.memo=(o.memo?o.memo+'\n':'')+'[가져온 정보] '+extra.join(' / ');
+    return o;
+  });
+}
+function importStats(rows){
+  var byP={},byN={};S.customers.forEach(function(c){var p=digits(c.phone);if(p)byP[p]=1;byN[c.name]=(byN[c.name]||0)+1});
+  var st={total:rows.length,add:0,dup:0,noName:0},seen={};
+  rows.forEach(function(o){
+    if(!o.name){st.noName++;return}
+    var key=o.phone||('n:'+o.name);
+    if((o.phone&&byP[o.phone])||(!o.phone&&byN[o.name]===1)||seen[key])st.dup++;else st.add++;
+    seen[key]=1;
+  });
+  return st;
+}
+function renderImport(){
+  var rows=buildImportRows(),st=importStats(rows);
+  var opt=function(sel){
+    return '<option value="_memo"'+(sel==='_memo'?' selected':'')+'>메모에 붙이기</option><option value="_skip"'+(sel==='_skip'?' selected':'')+'>가져오지 않음</option>'+
+      IMP_FIELDS.filter(function(f,i,a){return a.findIndex(function(x){return x[0]===f[0]})===i}).map(function(f){return '<option value="'+f[0]+'"'+(sel===f[0]?' selected':'')+'>'+f[1]+'</option>'}).join('');
+  };
+  var ex=function(i){var vals=[];for(var r=0;r<IMP.data.length&&vals.length<3;r++){var v=IMP.data[r][i];if(v!=null&&String(v).trim()!=='')vals.push(v instanceof Date?normDate(v):String(v).trim())}return vals.join(' / ')};
+  var hasName=Object.keys(IMP.map).some(function(i){return IMP.map[i]==='name'});
+  $('impBody').innerHTML=
+    '<div class="muted">'+esc(IMP.fileName)+(IMP.sheets.length>1?'':'')+'</div>'+
+    (IMP.sheets.length>1?'<div class="f" style="margin-top:10px"><label>시트 선택</label><select id="impSheet">'+IMP.sheets.map(function(s,i){return '<option value="'+i+'"'+(i===IMP.sheet?' selected':'')+'>'+esc(s.name)+' ('+s.rows.length+'줄)</option>'}).join('')+'</select></div>':'')+
+    '<div class="stats"><div><b>'+st.total+'</b><span>전체 줄</span></div><div><b>'+st.add+'</b><span>새 고객</span></div><div><b>'+st.dup+'</b><span>기존과 겹침</span></div><div><b>'+st.noName+'</b><span>이름 없어 제외</span></div></div>'+
+    (hasName?'':'<div class="note">이름 열이 짝지어지지 않았습니다. 아래에서 이름에 해당하는 열을 "이름"으로 골라 주세요.</div>')+
+    '<h2>열 짝짓기</h2><div class="muted" style="margin:-4px 0 8px">왼쪽은 올린 파일의 열, 오른쪽은 우리 고객 카드 항목입니다. 틀린 것만 바꿔 주세요.</div>'+
+    '<div class="map">'+IMP.headers.map(function(h,i){return '<div class="mr"><div class="src">'+esc(h)+(IMP.aiCols[i]?'<span class="ai">AI</span>':'')+'</div><select data-imap="'+i+'">'+opt(IMP.map[i])+'</select><div class="ex">예: '+esc(ex(i)||'(비어 있음)')+'</div></div>'}).join('')+'</div>'+
+    '<label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input type="checkbox" id="impExtra"'+(IMP.extraToMemo?' checked':'')+' style="width:18px;height:18px">짝이 없는 열의 내용은 메모에 붙여서 버리지 않습니다</label>'+
+    '<h2>기존 고객과 겹칠 때</h2><div class="radio">'+
+      [['fill','빈 칸만 채우기','지금 카드에 적힌 내용은 그대로 두고, 비어 있는 항목만 채웁니다 (추천)'],['overwrite','올린 파일 내용으로 바꾸기','파일에 값이 있으면 카드 내용을 바꿉니다'],['skip','건너뛰기','겹치는 고객은 가져오지 않습니다']].map(function(x){
+        return '<label><input type="radio" name="impMode" value="'+x[0]+'"'+(IMP.mode===x[0]?' checked':'')+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>'}).join('')+
+    '</div><div class="note" style="background:var(--accent-soft);color:#1d3f8f">겹침은 연락처로 찾습니다. 연락처가 없으면 이름이 같은 고객이 1명일 때만 같은 고객으로 봅니다. 가져오기 직전에 지금 데이터를 자동으로 백업합니다.</div>'+
+    '<button class="btn pri block" id="btnDoImport"'+(st.add+st.dup?'':' disabled')+'>확인했습니다 · '+(st.add+st.dup)+'명 가져오기</button>';
+}
+function doImport(){
+  var rows=buildImportRows().filter(function(o){return o.name});
+  if(!rows.length){toast('가져올 고객이 없습니다');return}
+  var chunks=[];for(var i=0;i<rows.length;i+=300)chunks.push(rows.slice(i,i+300));
+  var tot={added:0,updated:0,skipped:0,noName:0},k=0,backupName='';
+  busy(true,'가져오는 중 (1/'+chunks.length+')');
+  var next=function(){
+    if(k>=chunks.length){
+      call('getBoot').then(function(b){S.customers=b.customers;busy(false);closePanel('pImport');renderAll();
+        ask('가져오기를 마쳤습니다.\n새 고객 '+tot.added+'명 · 기존 고객 보완 '+tot.updated+'명 · 변경 없음/건너뜀 '+tot.skipped+'명'+(backupName?'\n\n가져오기 전 백업: '+backupName:''));
+      }).catch(function(e){busy(false);toast(errMsg(e))});return}
+    $('loadingTxt').textContent='가져오는 중 ('+(k+1)+'/'+chunks.length+')';
+    call('importCustomers',chunks[k],IMP.mode,{backup:k===0,chunk:k+1}).then(function(r){
+      ['added','updated','skipped','noName'].forEach(function(x){tot[x]+=r[x]||0});if(r.backupName)backupName=r.backupName;k++;next();
+    }).catch(function(e){busy(false);ask('가져오는 중에 멈췄습니다.\n'+errMsg(e)+'\n\n'+k+'번째 묶음까지는 저장됐습니다. 다시 올리면 겹치는 고객은 자동으로 합쳐집니다.')});
+  };
+  next();
+}
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='impFile'){onImpFile(e);return}
+  if(t.hasAttribute&&t.hasAttribute('data-imap')){IMP.map[t.getAttribute('data-imap')]=t.value;delete IMP.aiCols[t.getAttribute('data-imap')];renderImport();return}
+  if(t.id==='impExtra'){IMP.extraToMemo=t.checked;renderImport();return}
+  if(t.name==='impMode'){IMP.mode=t.value;return}
+  if(t.id==='impSheet'){IMP.sheet=+t.value;prepSheet();aiMap();return}
+});
+
+/* ───────── 이벤트 ───────── */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('[data-stop]'))return;
+  var nb=t.closest('nav.bottom button');
+  if(nb){var v=nb.getAttribute('data-v');if(v==='new'){openEdit(null);return}
+    S.view=v;document.querySelectorAll('nav.bottom button').forEach(function(b){b.classList.toggle('on',b===nb)});
+    ['today','customers','calls'].forEach(function(x){$('v-'+x).classList.toggle('hidden',x!==v)});window.scrollTo(0,0);return}
+  var cl=t.closest('[data-close]');if(cl){closePanel(cl.getAttribute('data-close'));return}
+  var cc=t.closest('[data-cid]');if(cc){openCustomer(cc.getAttribute('data-cid'));return}
+  var dd=t.closest('[data-did].cust');if(dd){openDraft(dd.getAttribute('data-did'));return}
+  var ch=t.closest('.chip[data-fk]');if(ch){var k=ch.getAttribute('data-fk'),v2=ch.getAttribute('data-fv');
+    if(S.filter[k][v2])delete S.filter[k][v2];else S.filter[k][v2]=1;ch.classList.toggle('on');renderCustomers();return}
+  var lt=t.closest('#lgType .chip');if(lt){document.querySelectorAll('#lgType .chip').forEach(function(b){b.classList.toggle('on',b===lt)});return}
+  var nx=t.closest('#lgNext .chip');if(nx){document.querySelectorAll('#lgNext .chip').forEach(function(b){b.classList.toggle('on',b===nx)});$('lgDateWrap').classList.toggle('hidden',nx.getAttribute('data-nx')!=='d');return}
+  if(t.closest('#btnAddLog')){addLogNow();return}
+  if(t.closest('#btnEdit')){openEdit(S.cur);return}
+  if(t.closest('#btnSave')){saveEdit();return}
+  if(t.closest('#btnNew')){openEdit(null);return}
+  if(t.closest('#btnExport')){exportSms();return}
+  if(t.closest('#btnBackup')){backupNow();return}
+  if(t.closest('#btnImport')){$('impFile').click();return}
+  if(t.closest('#btnHelp')){openPanel('pHelp');return}
+  if(t.closest('#btnLogin')){doLogin();return}
+  if(t.closest('#btnLogout')){doLogout();return}
+  var ht=t.closest('[data-ht]');if(ht){var k=ht.getAttribute('data-ht');document.querySelectorAll('#helpTabs .chip').forEach(function(b){b.classList.toggle('on',b===ht)});document.querySelectorAll('[data-hs]').forEach(function(d){d.classList.toggle('hidden',d.getAttribute('data-hs')!==k)});return}
+  if(t.closest('#btnDoImport')){doImport();return}
+  if(t.closest('#btnAnalyze')){analyze();return}
+  var rt=t.closest('[data-retry]');if(rt){retryDraft(rt.getAttribute('data-retry'));return}
+  var dc=t.closest('[data-discard]');if(dc){discard(dc.getAttribute('data-discard'));return}
+  var ap=t.closest('#btnApprove');if(ap){approve(ap.getAttribute('data-did'));return}
+  var ds=t.closest('#btnDiscard');if(ds){discard(ds.getAttribute('data-did'));return}
+});
+$('q').addEventListener('input',renderCustomers);
+$('loginCode').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+$('fileInput').addEventListener('change',onFile);
+document.addEventListener('change',function(e){
+  // 승인 화면에서 '새 고객으로 등록'을 고르면 이름·연락처 칸을 보이게 함
+  if(e.target.id==='dCust'&&!e.target.value){['ai_name','ai_phone'].forEach(function(id){var el=$(id);if(el)el.closest('.row').classList.remove('hidden')})}
+});
+
+/* ───────── 미리보기용 샘플 서버 (실제 배포에서는 쓰이지 않음) ───────── */
+var Mock=(function(){
+  var KEY='heo-crm-preview-v1';
+  function td(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function ym(yAgo,m){var d=new Date();return (d.getFullYear()-yAgo)+'-'+String(m).padStart(2,'0')}
+  var seed={
+    customers:[
+      {id:'C1',name:'김도윤',phone:'01023456781',industry:'치과 원장',stage:'가망',interest:'E클래스',source:'유튜브',grade:'A',currentCar:'제네시스 G80',purchaseDate:ym(4,2),replaceDate:'',nextContact:td(0),lastContact:td(-6),contactCount:'2',smsConsent:'Y',consentDate:td(-30),memo:'주말 시승 원함',updatedAt:td(-1)},
+      {id:'C2',name:'이서연',phone:'01034567892',industry:'카페 3곳 운영',stage:'상담',interest:'GLC',source:'전시장 방문',grade:'B',currentCar:'BMW X3',purchaseDate:ym(3,9),replaceDate:'',nextContact:td(-2),lastContact:td(-9),contactCount:'3',smsConsent:'Y',consentDate:td(-40),memo:'',updatedAt:td(-2)},
+      {id:'C3',name:'박준호',phone:'01045678903',industry:'건설업 대표',stage:'보유',interest:'S클래스',source:'기존 고객',grade:'A',currentCar:'S클래스',deliveryModel:'S 500 4MATIC',deliveryDate:td(-4*365+40),buyType:'리스',maturityDate:'',lastContact:td(-120),contactCount:'6',smsConsent:'Y',consentDate:td(-900),memo:'아들 첫 차 문의 예정',updatedAt:td(-5)},
+      {id:'C4',name:'최유나',phone:'01056789014',industry:'약사',stage:'가망',interest:'CLA',source:'유튜브',grade:'B',currentCar:'',nextContact:td(5),lastContact:td(-3),contactCount:'1',smsConsent:'N',memo:'첫 수입차, 할부 조건 중요',updatedAt:td(-3)},
+      {id:'C5',name:'정민재',phone:'01067890125',industry:'IT 회사 임원',stage:'출고',interest:'GLE',source:'소개',grade:'A',currentCar:'GLE',deliveryModel:'GLE 450',deliveryDate:td(-60),buyType:'할부',maturityDate:'',lastContact:td(-60),contactCount:'5',smsConsent:'Y',consentDate:td(-90),memo:'',updatedAt:td(-8)},
+      {id:'C6',name:'한지우',phone:'01078901236',industry:'한의원',stage:'보유',interest:'E클래스',source:'전시장 방문',grade:'B',currentCar:'E클래스',deliveryModel:'E 300',deliveryDate:td(-3*365),buyType:'리스',maturityDate:td(50),lastContact:td(-200),contactCount:'4',smsConsent:'Y',consentDate:td(-1100),memo:'리스 만기 전 재계약 상담',updatedAt:td(-12)},
+      {id:'C7',name:'오세훈',phone:'01089012347',industry:'',stage:'가망',interest:'A클래스',source:'온라인',grade:'C',currentCar:'',lastContact:td(-20),contactCount:'1',smsConsent:'N',memo:'',updatedAt:td(-20)}
+    ],
+    logs:[
+      {id:'L1',customerId:'C1',date:td(-6)+' 14:20',type:'통화',content:'유튜브 E클래스 영상 보고 연락. 현재 G80 4년째, 내년 상반기 교체 고려.\n주말 시승 희망.',nextContact:td(0)},
+      {id:'L2',customerId:'C2',date:td(-9)+' 11:05',type:'방문',content:'전시장 방문, GLC 300 시승. 견적 요청.',nextContact:''},
+      {id:'L3',customerId:'C2',date:td(-8)+' 16:40',type:'견적',content:'GLC 300 4MATIC 견적 카톡 발송. 36개월 할부 조건.',nextContact:td(-2)}
+    ],
+    drafts:[]
+  };
+  var db;
+  try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null}
+  if(!db)db=JSON.parse(JSON.stringify(seed));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+  function now(){var d=new Date();return td(0)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+  function nid(p){return p+Date.now()+Math.floor(Math.random()*90+10)}
+  function find(id){return db.customers.filter(function(c){return c.id===id})[0]}
+  function upsert(c){c.updatedAt=now();var i=db.customers.findIndex(function(x){return x.id===c.id});if(c.id&&i>=0)db.customers[i]=Object.assign({},db.customers[i],c);else{c.id=nid('C');c.createdAt=now();db.customers.unshift(c)}save();return find(c.id)}
+  return {
+    getBoot:function(){return{user:'preview@sample',today:td(0),aiReady:true,
+      options:{stages:['가망','상담','계약','출고','보유'],models:['A클래스','CLA','C클래스','E클래스','S클래스','CLE','GLA','GLB','GLC','GLE','GLS','G클래스','EQ 전기차','AMG','마이바흐'],sources:['전시장 방문','유튜브','소개','기존 고객','전화 문의','온라인'],grades:['A','B','C'],buyTypes:['일시불','할부','리스','렌트'],logTypes:['통화','방문','문자','견적','메모'],cycleYears:4,noticeDays:90},
+      customers:db.customers,drafts:db.drafts}},
+    saveCustomer:function(c){return upsert(c)},
+    getCustomerLogs:function(id){return db.logs.filter(function(l){return l.customerId===id}).sort(function(a,b){return a.date<b.date?1:-1})},
+    addLog:function(id,l){var c=find(id);db.logs.push({id:nid('L'),customerId:id,date:now(),type:l.type,content:l.content,nextContact:l.nextContact||''});
+      if(['통화','방문','문자','견적'].indexOf(l.type)>=0)c.lastContact=td(0);if(l.type==='통화'||l.type==='방문')c.contactCount=String((Number(c.contactCount)||0)+1);
+      if(l.nextContact!==undefined)c.nextContact=l.nextContact||'';return upsert(c)},
+    queueCall:function(inp){var d=Mock.analyzeCall(inp);var full=d.result;d.status='분석중';d.result={fileHint:full.fileHint};save();
+      setTimeout(function(){var x=db.drafts.filter(function(y){return y.id===d.id})[0];if(x){x.status='대기';x.result=full;save()}},5000);return d},
+    listDrafts:function(){return db.drafts},
+    retryDraft:function(id){var x=db.drafts.filter(function(y){return y.id===id})[0];if(x)x.status='분석중';save();return db.drafts},
+    analyzeCall:function(inp){
+      var m=String(inp.fileName).replace(/\.[^.]+$/,'').replace(/^(통화\s*녹음|통화|Call recording|Call)\s+/i,'').match(/^(.*)_(\d{6})_(\d{6})$/);
+      var hname=m?m[1].trim():'',hdate=m?'20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4,6):td(0);
+      var matched=inp.customerId?find(inp.customerId):db.customers.filter(function(c){return c.name===hname})[0];
+      var r={summary:'GLC 300 4MATIC 36개월 할부 견적 재확인 통화. 월 납입금이 부담돼 선수금 비율을 30%로 올린 조건을 다시 받고 싶어 함. 현재 BMW X3는 2023년 9월 구매, 내년 3월쯤 처분 예정. 다음 주 수요일 오후에 다시 통화하기로 함.',
+        keyPoints:['선수금 30% 조건 재견적 요청','현재 X3 내년 3월 처분 예정','배우자와 같이 다시 방문 희망'],
+        customer:{name:matched?null:(hname||'신규 고객'),phone:null,industry:'카페 3곳 운영',currentCar:'BMW X3',purchaseDate:'2023-09',replaceDate:addDays(td(0),110).slice(0,7),interest:'GLC',stage:'상담',source:null,buyType:'할부'},
+        quote:{model:'GLC 300 4MATIC',amount:null,note:'선수금 30%, 36개월'},nextContactDate:addDays(td(0),7),nextAction:'선수금 30% 조건 재견적 카톡 발송',callDate:hdate,
+        evidence:{replaceDate:'"내년 3월쯤 지금 차 정리하려고요"',purchaseDate:'"X3 23년 9월에 뽑았어요"',industry:'"가게가 세 군데라서"'},
+        fileHint:{name:hname,phone:'',date:hdate,time:m?m[3].slice(0,2)+':'+m[3].slice(2,4):''},fileUrl:''};
+      var d={id:nid('D'),createdAt:now(),fileName:inp.fileName,customerId:matched?matched.id:'',result:r};
+      db.drafts.unshift(d);save();return d},
+    approveDraft:function(id,p){var d=db.drafts.filter(function(x){return x.id===id})[0];var c=p.customerId?Object.assign({},find(p.customerId)):{stage:'가망',contactCount:'0'};
+      Object.keys(p.fields).forEach(function(k){if(p.fields[k])c[k]=p.fields[k]});if(!c.name)throw new Error('새 고객은 이름이 있어야 합니다.');
+      if(!c.lastContact||p.callDate>c.lastContact)c.lastContact=p.callDate;c.nextContact=p.nextContact||'';c.contactCount=String((Number(c.contactCount)||0)+1);
+      var saved=upsert(c);db.logs.push({id:nid('L'),customerId:saved.id,date:p.callDate+' '+((d.result.fileHint||{}).time||''),type:'통화',content:p.summary,nextContact:p.nextContact||''});
+      db.drafts=db.drafts.filter(function(x){return x.id!==id});save();return saved},
+    login:function(c){return{token:'preview',user:'preview'}},
+    logout:function(){return true},
+    mapColumns:function(){return {}},
+    importCustomers:function(rows,mode){var r={added:0,updated:0,skipped:0,noName:0,backupName:'미리보기 백업'};
+      rows.forEach(function(o){var c=o.phone?db.customers.filter(function(x){return x.phone===o.phone})[0]:null;
+        if(!c&&!o.phone){var same=db.customers.filter(function(x){return x.name===o.name});if(same.length===1)c=same[0]}
+        if(c){if(mode==='skip'){r.skipped++;return}var ch=false;Object.keys(o).forEach(function(k){if(!o[k])return;if(mode==='overwrite'||!c[k]){if(c[k]!==o[k]){c[k]=o[k];ch=true}}});ch?r.updated++:r.skipped++}
+        else{o.id=nid('C');o.stage=o.stage||'가망';o.contactCount='0';o.updatedAt=now();db.customers.unshift(o);r.added++}});save();return r},
+    exportBackup:function(){return{url:'',customers:db.customers.length,logs:db.logs.length}},
+    discardDraft:function(id){db.drafts=db.drafts.filter(function(x){return x.id!==id});save();return true},
+    exportForSms:function(ids){var rows=db.customers.filter(function(c){return ids.indexOf(c.id)>=0&&c.smsConsent==='Y'});
+      return{url:'',count:rows.length,name:''}}
+  };
+})();
+
+boot();
+</script>
+</body>
+</html>
