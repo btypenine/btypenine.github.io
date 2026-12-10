@@ -542,6 +542,17 @@ html[data-style="clear"] .bar a{color:var(--ink);background:var(--card);border:2
 html[data-style="clear"] .bar a.on{background:var(--ink);color:var(--paper)}
 html[data-style="clear"] .hero{border-bottom:3px solid var(--ink)}
 
+/* 2026-12-11 골라서 알림 보내기 */
+.pick{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.pick .pkq{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pick .pkq select{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink);font-size:14px}
+.pick input[type=text]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px}
+.pick .pkl{max-height:280px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
+.pick .pki{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;min-width:0}
+.pick .pki input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--pine)}
+.pick .pki b{white-space:nowrap;font-size:14.5px}
+.pick .pki span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pick .pki.on{border-color:var(--pine);background:var(--pine-soft)}
 /* ===== 2026-12-11 투표 ===== */
 .pollban{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,var(--ochre-soft),var(--rose-soft));border:1px solid var(--line);cursor:pointer;box-shadow:0 8px 20px -16px rgba(0,0,0,.4)}
 .pollban .pi{font-size:26px;line-height:1}
@@ -841,14 +852,21 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
   </section>
 
   <section id="s-push" hidden>
-    <div class="sh"><h2>알림 보내기</h2><small>관리자만 · 원우 모두에게</small></div>
+    <div class="sh"><h2>알림 보내기</h2><small>관리자만</small></div>
     <div class="card stack">
       <label class="fld">제목<input type="text" id="pTitle" maxlength="40" placeholder="예: 12/21 송년회 안내"></label>
       <label class="fld">내용<textarea id="pMsg" rows="4" maxlength="300" placeholder="휴대폰 알림에 보일 내용"></textarea></label>
       <label class="fld">알림을 누르면 열 곳<select id="pTo"></select></label>
-      <label class="chkrow"><input type="checkbox" id="pHome" checked> 앱 첫 화면에도 7일 동안 띄우기</label>
+      <div class="fld">받는 사람<div class="seg" id="pWho"><button type="button" data-w="all" aria-pressed="true">👥 원우 모두</button><button type="button" data-w="sel" aria-pressed="false">☑️ 골라서 보내기</button></div></div>
+      <div class="pick" id="pPick" hidden>
+        <div class="pkq"><button type="button" class="btn sm" id="pkAll">모두</button><button type="button" class="btn sm" id="pkOff">임원</button><button type="button" class="btn sm" id="pkNone">모두 해제</button><select id="pkEv" aria-label="행사 참석자 고르기"></select></div>
+        <input type="text" id="pkFind" placeholder="이름·회사로 찾기" aria-label="원우 찾기">
+        <div class="pkl" id="pkList"></div>
+        <small class="s" id="pkCnt"></small>
+      </div>
+      <label class="chkrow"><input type="checkbox" id="pHome" checked> 앱 첫 화면에도 7일 동안 띄우기 (골라서 보내면 받는 원우에게만 보임)</label>
       <button type="button" class="btn pri" id="pSend">🔔 원우 모두에게 보내기</button>
-      <small class="s" id="pNote">휴대폰 알림은 ntfy 앱에서 25기 채널을 구독한 원우에게 가요. 구독 안내: 설정 → 알림 받기</small>
+      <small class="s" id="pNote">휴대폰 알림은 ntfy 앱에서 채널을 구독한 원우에게 가요. 골라서 보내는 알림은 각자 "내 채널"을 구독해야 휴대폰에 오고, 구독 안 한 원우도 앱 첫 화면에서는 봐요. 구독 안내: 설정 → 알림 받기</small>
     </div>
     <div class="card"><span class="lab">보낸 알림</span><div class="hist" id="pHist"></div></div>
   </section>
@@ -1019,6 +1037,10 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
     <li><b>25기 채널 구독</b> · 앱에서 <b>+</b>를 누르고 아래 이름을 붙여넣기 (서버는 기본값 ntfy.sh 그대로)
       <div class="topic"><code id="topicName"></code><button type="button" class="btn sm" id="topicCopy">복사</button></div>
       <a class="btn" id="topicLink" style="margin-top:6px;display:block">안드로이드: 눌러서 바로 구독</a></li>
+    <li><b>내 채널도 구독 (나에게만 오는 알림)</b> · 관리자가 몇 사람만 골라 보내는 알림은 이 채널로 와요. 같은 방법으로 하나 더 구독하세요
+      <div id="myTopicBox"><div class="topic"><code id="myTopicName"></code><button type="button" class="btn sm" id="myTopicCopy">복사</button></div>
+      <a class="btn" id="myTopicLink" style="margin-top:6px;display:block">안드로이드: 눌러서 바로 구독</a></div>
+      <p class="s" id="myTopicNo" hidden>본인 확인을 하면 내 채널 이름이 나와요.</p></li>
     <li><b>알림 허용</b> · 앱이 알림 권한을 물으면 '허용'</li>
   </ol>
   <p class="s">구독해 두면 관리자가 보내는 공지와 새 후기 알림이 와요.</p>
@@ -1101,7 +1123,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-2";
+const APP_VER = "2026.12.11-3";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1905,7 +1927,14 @@ $("#nPush").onclick = async () => { const e = evOf(nSel); if (!e || !adminValid(
 
 // ---------- 알림 (ntfy) ----------
 async function ntfyPub(o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, ...o }) }); if (!r.ok) throw 0; return r.json(); }
-$("#pushOpen").onclick = () => { $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC; openSheet("pushSheet"); };
+// 2026-12-11: 원우마다 "내 채널"(TOPIC-원우id). 관리자가 골라서 보내는 알림은 이 채널로 감
+const myTopic = k => TOPIC + "-" + k;
+async function ntfyTo(k, o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ ...o, topic: myTopic(k) }) }); if (!r.ok) throw 0; return r.json(); }
+$("#pushOpen").onclick = () => { $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC;
+  const ok = meOk(); $("#myTopicBox").hidden = !ok; $("#myTopicNo").hidden = ok;
+  if (ok) { $("#myTopicName").textContent = myTopic(meKey); $("#myTopicLink").href = "ntfy://ntfy.sh/" + myTopic(meKey); }
+  openSheet("pushSheet"); };
+$("#myTopicCopy").onclick = async () => { try { await navigator.clipboard.writeText(myTopic(meKey)); toast("복사했어요"); } catch(e) { toast("길게 눌러 복사해 주세요"); } };
 $("#topicCopy").onclick = async () => { try { await navigator.clipboard.writeText(TOPIC); $("#topicCopy").textContent = "복사됨"; } catch(e) {} };
 $("#pushTest").onclick = async () => { if (!adminValid()) return; try { await ntfyPub({ title: "📣 25기 알림 테스트", message: `${meOk() ? memLabel(meKey) + "님, " : ""}알림이 잘 오네요!`, tags: ["tada"], click: APP_URL }); $("#pushMsg").textContent = "보냈어요. 몇 초 안에 ntfy 앱으로 알림이 와야 해요."; } catch(e) { $("#pushMsg").textContent = "보내지 못했어요. 인터넷을 확인해 주세요."; } };
 
@@ -2099,7 +2128,7 @@ applyTheme();
 
 // ---------- 알림 보내기 (관리자) · 첫 화면 알림 ----------
 const pushes = () => Object.entries(state.push || {}).filter(([,p]) => p && !p.del && p.t).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.c || 0) - (a.c || 0));
-const onHome = p => p.home && Date.now() - (p.c || 0) < 7 * 864e5;
+const onHome = p => p.home && Date.now() - (p.c || 0) < 7 * 864e5 && (!p.for || (meOk() && p.for.includes(meKey)));   // for: 골라서 보낸 원우 id 목록
 function goTo(to){ if (!to) { scrollTo(0, 0); return; } if (to === "#vote") { openPolls(); return; } if (to.startsWith("#rev=")) { const id = decodeURIComponent(to.slice(5)); if (evOf(id)) openBoard(id); return; } location.hash = to; }
 function renderBanner(){
   const B = $("#bann"), p = pushes().find(onHome);
@@ -2110,7 +2139,7 @@ function renderBanner(){
   const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "이 알림 닫기"); x.onclick = () => { LS.set("sh-bann-x", p.id); renderBanner(); };
   B.append(d, x);
 }
-function renderPushAdmin(){
+function renderPushAdmin(){ if (!$("#pPick").contains(document.activeElement)) renderPick();
   const S = $("#pTo"); if (!S.contains(document.activeElement)) { const v = S.value; S.innerHTML = "";
     const add = (val, tx) => { const o = el("option", null, tx); o.value = val; S.append(o); };
     add("", "앱 첫 화면"); add("#s-next", "다음 모임"); add("#s-plan", "연간 일정"); add("#s-fee", "회비"); add("#s-mem", "원우");
@@ -2118,21 +2147,47 @@ function renderPushAdmin(){
     S.value = v || ""; if (S.selectedIndex < 0) S.value = ""; }
   const H = $("#pHist"); H.innerHTML = ""; const L = pushes().slice(0, 20);
   if (!L.length) H.append(el("p", "s", "아직 보낸 알림이 없어요."));
-  L.forEach(p => { const r = el("div", "hrow"); r.append(el("b", null, p.t), el("p", null, p.m), el("small", null, `${tstr(p.c)} · ${memLabel(p.by)}${onHome(p) ? " · 첫 화면에 보이는 중" : ""}`));
-    if (onHome(p)) { const x = el("button", "btn sm", "첫 화면에서 내리기"); x.type = "button"; x.style.marginTop = "6px"; x.onclick = () => change("push", p.id, { home: false }); r.append(x); }
+  L.forEach(p => { const r = el("div", "hrow"); r.append(el("b", null, p.t), el("p", null, p.m), el("small", null, `${tstr(p.c)} · ${memLabel(p.by)}${p.for ? ` · ☑️ ${p.for.length}명에게: ${p.for.slice(0, 5).map(memLabel).join(", ")}${p.for.length > 5 ? " 외" : ""}` : " · 모두에게"}${p.home && Date.now() - (p.c || 0) < 7 * 864e5 ? " · 첫 화면에 보이는 중" : ""}`));
+    if (p.home && Date.now() - (p.c || 0) < 7 * 864e5) { const x = el("button", "btn sm", "첫 화면에서 내리기"); x.type = "button"; x.style.marginTop = "6px"; x.onclick = () => change("push", p.id, { home: false }); r.append(x); }
     H.append(r); });
 }
-armed($("#pSend"), "🔔 원우 모두에게 보내기", "한 번 더 누르면 보내요", async () => {
-  const btn = $("#pSend"); delete btn.dataset.arm; btn.textContent = "🔔 원우 모두에게 보내기";
-  const title = $("#pTitle").value.trim(), msg = $("#pMsg").value.trim(), to = $("#pTo").value;
+// 받는 사람: 원우 모두 / 골라서 (2026-12-11)
+let pWho = "all"; const pSel = new Set();
+const pSendLabel = () => pWho === "sel" ? `🔔 고른 ${pSel.size}명에게 보내기` : "🔔 원우 모두에게 보내기";
+document.querySelectorAll("#pWho button").forEach(b => b.onclick = () => { pWho = b.dataset.w; document.querySelectorAll("#pWho button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#pPick").hidden = pWho !== "sel"; renderPick(); });
+function renderPick(){
+  $("#pSend").textContent = pSendLabel(); delete $("#pSend").dataset.arm;
+  if ($("#pPick").hidden) return;
+  const E = $("#pkEv"); if (document.activeElement !== E) { E.innerHTML = ""; const o0 = el("option", null, "행사 참석자 고르기"); o0.value = ""; E.append(o0); evs().forEach(e => { const o = el("option", null, `${md(e.d)} ${e.title} (${attOf(e.id).yes.length}명)`); o.value = e.id; E.append(o); }); }
+  const q = $("#pkFind").value.trim(), L = $("#pkList"), sc = L.scrollTop; L.innerHTML = "";
+  actMems().map(k => [k, memOf(k)]).filter(([, m]) => !q || (m.name + " " + (m.co || "")).includes(q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
+    const lb = el("label", "pki" + (pSel.has(k) ? " on" : "")), i = el("input"); i.type = "checkbox"; i.checked = pSel.has(k);
+    i.onchange = () => { if (i.checked) pSel.add(k); else pSel.delete(k); lb.classList.toggle("on", i.checked); $("#pkCnt").textContent = `${pSel.size}명 골랐어요`; $("#pSend").textContent = pSendLabel(); };
+    lb.append(i, el("b", null, m.name), el("span", null, m.co || "")); L.append(lb); });
+  L.scrollTop = sc; $("#pkCnt").textContent = `${pSel.size}명 골랐어요`;
+}
+$("#pkFind").oninput = renderPick;
+$("#pkAll").onclick = () => { actMems().forEach(k => pSel.add(k)); renderPick(); };
+$("#pkNone").onclick = () => { pSel.clear(); renderPick(); };
+$("#pkOff").onclick = () => { const N = new Set(Object.values(offs()).filter(o => o && !o.del && o.n).map(o => o.n)); actMems().forEach(k => { if (N.has(memOf(k).name)) pSel.add(k); }); renderPick(); };
+$("#pkEv").onchange = () => { const id = $("#pkEv").value; if (id) attOf(id).yes.forEach(a => pSel.add(a.m)); $("#pkEv").value = ""; renderPick(); };
+$("#pSend").onclick = async () => {
+  const btn = $("#pSend"), title = $("#pTitle").value.trim(), msg = $("#pMsg").value.trim(), to = $("#pTo").value, sel = pWho === "sel";
   if (!title || !msg) { toast("제목과 내용을 넣어 주세요"); return; }
+  if (sel && !pSel.size) { toast("받을 원우를 골라 주세요"); return; }
   if (!adminValid()) { toast("관리자 로그인이 필요해요"); return; }
-  btn.disabled = true;
-  try { await ntfyPub({ title, message: msg, tags: ["loudspeaker"], click: APP_URL + to });
-    change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, by: meKey, c: Date.now(), del: false });
-    $("#pTitle").value = ""; $("#pMsg").value = ""; toast("원우 모두에게 알림을 보냈어요"); }
-  catch(e) { toast("알림을 못 보냈어요. 인터넷을 확인해 주세요"); }
-  btn.disabled = false; });
+  if (!btn.dataset.arm) { btn.dataset.arm = 1; btn.textContent = "한 번 더 누르면 보내요"; setTimeout(() => { if (btn.dataset.arm) { delete btn.dataset.arm; btn.textContent = pSendLabel(); } }, 2500); return; }
+  delete btn.dataset.arm; btn.disabled = true;
+  const o = { title, message: msg, tags: ["loudspeaker"], click: APP_URL + to };
+  try {
+    if (!sel) { await ntfyPub(o); change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, by: meKey, c: Date.now(), del: false }); toast("원우 모두에게 알림을 보냈어요"); }
+    else { const L = [...pSel]; let ok = 0;
+      for (let i = 0; i < L.length; i++) { btn.textContent = `보내는 중 ${i + 1}/${L.length}`; try { await ntfyTo(L[i], o); ok++; } catch(e) {} }
+      change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, for: L, by: meKey, c: Date.now(), del: false });
+      toast(ok === L.length ? `${L.length}명에게 알림을 보냈어요` : `${L.length}명 중 ${ok}명에게 보냈어요 (나머지는 앱 첫 화면에만)`); }
+    $("#pTitle").value = ""; $("#pMsg").value = "";
+  } catch(e) { toast("알림을 못 보냈어요. 인터넷을 확인해 주세요"); }
+  btn.disabled = false; btn.textContent = pSendLabel(); };
 
 // ---------- 캘린더에 넣기 ----------
 const ymd = d => d.replace(/-/g, "");
