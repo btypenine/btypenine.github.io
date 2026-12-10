@@ -674,6 +674,12 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 .memtg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .memtg button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;word-break:keep-all}
 .memtg button i{font-style:normal;color:var(--muted);transition:transform .2s}
+.memtg button.wide{grid-column:1/-1}
+#ruleWrap{display:flex;flex-direction:column;gap:8px;margin-bottom:10px} #ruleWrap[hidden]{display:none}
+details.art .bd p.l1{padding-left:14px} details.art .bd p.l2{padding-left:26px;color:var(--muted)}
+details.art .bd mark,.chtitle mark{background:var(--ochre-soft);color:var(--ochre);border-radius:4px;padding:0 2px}
+details.art summary span:nth-child(2){word-break:keep-all}
+#gjRuleBody .tbl{margin-top:6px} #gjRule{margin:0 0 8px}
 .memtg button[aria-expanded="true"]{background:var(--pine-soft);border-color:var(--pine);color:var(--pine)}
 .memtg button[aria-expanded="true"] i{transform:rotate(180deg);color:var(--pine)}
 #offWrap{margin-bottom:12px}
@@ -787,7 +793,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
         <form id="addExp">
           <select id="eWho" class="full" aria-label="원우"></select>
           <input id="eName" class="full" type="text" maxlength="30" placeholder="외부 찬조자 이름 (예: ○○상사 대표)" aria-label="찬조한 분 이름">
-          <select id="eGjType" class="full" aria-label="경조사 구분"><option>결혼</option><option>자녀 결혼</option><option>부친상</option><option>모친상</option><option>빙부상</option><option>빙모상</option><option>시부상</option><option>시모상</option><option>배우자상</option><option>본인상</option><option>출산</option><option>개업·이전</option><option>수상·취임</option><option>기타</option></select>
+          <select id="eGjType" class="full" aria-label="경조사 구분"><option>결혼</option><option>자녀 결혼</option><option>부친상</option><option>모친상</option><option>빙부상</option><option>빙모상</option><option>시부상</option><option>시모상</option><option>배우자상</option><option>자녀상</option><option>본인상</option><option>자녀 돌잔치</option><option>부모 칠순·팔순·구순</option><option>출산</option><option>개업·이전</option><option>수상·취임</option><option>기타</option></select>
           <select id="eCat" class="full" aria-label="지출 분류"><option value="evt">행사비</option><option value="gj">경조사비</option><option value="gift">선물·기념품</option><option value="ops">운영비</option><option value="etc">기타</option></select>
           <input id="eAmt" class="full" type="number" inputmode="numeric" placeholder="금액 (원)" aria-label="금액">
           <input id="eGjCash" type="number" inputmode="numeric" placeholder="부조·축의금 (원)" aria-label="부조·축의금">
@@ -808,6 +814,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
     </div>
     <div class="card" id="feeGj" hidden>
       <p class="s" style="margin-top:0">원우 경조사 소식과 보낸 부조·화환이에요. 운영진이 적어요.</p>
+      <details class="paid" id="gjRule"><summary>📜 경조금 기준 보기 (회칙 제18조)</summary><div id="gjRuleBody"></div></details>
       <div id="gjList"></div>
       <button type="button" class="btn pri" id="gjAdd" hidden style="margin-top:10px">＋ 경조사 입력</button>
     </div>
@@ -818,7 +825,14 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
   <section id="s-mem">
     <div class="sh"><h2>원우</h2><small id="memCount"></small></div>
     <input class="search" type="search" id="memQ" placeholder="이름·회사·업종으로 찾기 (예: 도장, 레이저)" aria-label="원우 찾기">
-    <div class="memtg"><button type="button" id="tgMem" aria-expanded="false" aria-controls="memWrap"><span>👥 원우 전체 보기</span><i>▾</i></button><button type="button" id="tgOff" aria-expanded="false" aria-controls="offWrap"><span>🏅 운영진 구성 보기</span><i>▾</i></button></div>
+    <div class="memtg"><button type="button" id="tgMem" aria-expanded="false" aria-controls="memWrap"><span>👥 원우 전체 보기</span><i>▾</i></button><button type="button" id="tgOff" aria-expanded="false" aria-controls="offWrap"><span>🏅 운영진 구성 보기</span><i>▾</i></button><button type="button" id="tgRule" class="wide" aria-expanded="false" aria-controls="ruleWrap"><span>📜 회칙 보기</span><i>▾</i></button></div>
+    <div id="ruleWrap" hidden>
+      <p class="dnote" id="ruleIntro"></p>
+      <input class="search" type="search" id="ruleQ" placeholder="회칙에서 찾기 (예: 감사, 경조금, 총회)" aria-label="회칙에서 찾기">
+      <div class="fchips" id="ruleCh"></div>
+      <div class="stack" id="ruleList"></div>
+      <button type="button" class="btn" id="ruleEdit" hidden>✏️ 회칙 글 바꾸기 (관리자)</button>
+    </div>
     <div id="offWrap" hidden>
       <div class="sh" style="margin-top:4px"><b style="font-weight:600;font-size:14px">실무 운영진</b><small id="offNote"></small></div>
       <div class="off" id="off"></div>
@@ -913,6 +927,12 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 </div>
 
 <!-- 원우 정보 고치기 -->
+<div class="sheet" id="ruleSheet" role="dialog" aria-modal="true" aria-labelledby="ruleT"><div class="sheetin tall">
+  <div class="sh"><h2 id="ruleT">회칙 글 바꾸기</h2><button type="button" class="x" data-close="ruleSheet" aria-label="닫기">✕</button></div>
+  <p class="s">'# 제1장 ○○'은 장, '제1조(제목)'은 조문으로 보여요. 총회에서 회칙이 바뀌면 고친 전문을 붙여 넣어 주세요. 저장하면 모두에게 바뀌어요.</p>
+  <textarea id="ruleTa" rows="16" aria-label="회칙 글" style="font-size:14px"></textarea>
+  <div class="btns"><button type="button" class="btn warn" id="ruleReset">2025 확정본으로</button><button type="button" class="btn" data-close="ruleSheet">취소</button><button type="button" class="btn pri" id="ruleSave">저장</button></div>
+</div></div>
 <div class="sheet" id="memSheet" role="dialog" aria-modal="true" aria-labelledby="memT"><div class="sheetin">
   <div class="sh"><h2 id="memT">원우 정보</h2><button type="button" class="x" data-close="memSheet" aria-label="닫기">✕</button></div>
   <div class="grid2"><label class="fld">이름 (실명)<input type="text" id="mName" maxlength="10"></label><label class="fld">직함<input type="text" id="mPos" maxlength="12" placeholder="예: 대표이사"></label></div>
@@ -1123,7 +1143,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-3";
+const APP_VER = "2026.12.11-4";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1223,7 +1243,7 @@ const offs = () => { const o = {}; OFF0.forEach(x => o[x.id] = { ...x }); Object
 const rolesOf = name => [...new Set(offs().filter(o => o.n === name).map(o => o.r))];
 const isOfficer = () => meOk() && rolesOf(memOf(meKey).name).length > 0;
 let memEdit = null, mbKey = null;
-const memOpen = { mem: false, off: false };   // 원우 화면: 처음엔 접어 두고 단추로 펼침 (이 폰에서 열려 있는 동안만 기억)
+const memOpen = { mem: false, off: false, rule: false };   // 원우 화면: 처음엔 접어 두고 단추로 펼침 (이 폰에서 열려 있는 동안만 기억)
 function renderMembers(){
   const O = $("#off"); O.innerHTML = "";
   const OF = offs(), ST = OF.filter(o => o.g === "staff"), ET = OF.filter(o => o.g !== "staff");
@@ -1250,6 +1270,59 @@ function renderMembers(){
 $("#memQ").addEventListener("input", renderMembers);
 $("#tgMem").onclick = () => { memOpen.mem = !memOpen.mem; renderMembers(); };
 $("#tgOff").onclick = () => { memOpen.off = !memOpen.off; renderMembers(); };
+// ---------- 회칙 (2026-12-11-4): 기본값은 data.js의 현행 회칙, 관리자가 글을 바꾸면 모두에게 바뀜 ----------
+const rulesText = () => { const d = (state.doc || {}).rules; return d && !d.del && d.text && (d.at || 0) > RULES_AT ? d.text : RULES_MD; };
+function parseRules(md){
+  const out = { title: "", chapters: [] }; let ch = null, art = null;
+  String(md).split("\n").map(l => l.trim()).forEach(l => {
+    if (!l) return;
+    if (l.startsWith("# ")) { ch = { title: l.slice(2).trim(), arts: [] }; out.chapters.push(ch); art = null; return; }
+    const m = l.match(/^(제\s?\d+\s?조(?:의\s?\d+)?)\s?\(([^)]+)\)\s*(.*)$/);
+    if (m) { if (!ch) { ch = { title: "회칙", arts: [] }; out.chapters.push(ch); } art = { no: m[1].replace(/\s/g, ""), title: m[2], body: [] }; ch.arts.push(art); if (m[3]) art.body.push(m[3]); return; }
+    if (!ch) { if (!out.title) out.title = l; return; }
+    if (art) art.body.push(l);
+  });
+  return out;
+}
+const ruleLv = l => /^\d+\)\s/.test(l) ? 1 : /^[-–·]\s|^[①-⑳]|^\(/.test(l) ? 2 : 0;
+function ruleMark(text, term){ const f = document.createDocumentFragment(); if (!term) { f.append(text); return f; }
+  let i = 0, j; while ((j = text.indexOf(term, i)) >= 0) { if (j > i) f.append(text.slice(i, j)); f.append(el("mark", null, term)); i = j + term.length; }
+  if (i < text.length) f.append(text.slice(i)); return f; }
+let rulesShown = null, rulesR = null, rulesCh = 0;
+function ruleCard(a, open, term){
+  const det = el("details", "art"); det.open = open;
+  const sm = el("summary"), tt = el("span"); tt.append(ruleMark(a.title, term)); sm.append(el("span", "no", a.no), tt, el("span", "ar", "›")); det.append(sm);
+  const bd = el("div", "bd"); a.body.forEach(l => { const lv = ruleLv(l), p = el("p", lv ? "l" + lv : null); p.append(ruleMark(l, term)); bd.append(p); });
+  det.append(bd); return det;
+}
+function drawRules(){
+  const R = rulesR, L = $("#ruleList"); L.innerHTML = ""; if (!R) return;
+  const term = $("#ruleQ").value.trim();
+  if (!R.chapters.length) { L.append(el("p", "s", "조문이 없어요.")); return; }
+  if (term) { let n = 0;
+    R.chapters.forEach(c => c.arts.forEach(a => { if ((a.no + " " + a.title + " " + a.body.join(" ")).includes(term)) { n++; L.append(el("div", "chtitle", c.title), ruleCard(a, true, term)); } }));
+    L.prepend(el("p", "s", n ? `'${term}'이(가) 들어간 조문 ${n}개` : `'${term}'이(가) 들어간 조문이 없어요.`));
+    return; }
+  const c = R.chapters[Math.min(rulesCh, R.chapters.length - 1)];
+  c.arts.forEach((a, i) => L.append(ruleCard(a, i === 0 || c.arts.length <= 3, "")));
+}
+function renderRules(){
+  $("#ruleWrap").hidden = !memOpen.rule; $("#tgRule").setAttribute("aria-expanded", memOpen.rule);
+  $("#tgRule span").textContent = memOpen.rule ? "📜 회칙 접기" : "📜 회칙 보기";
+  $("#ruleEdit").hidden = !admin;
+  const txt = rulesText(); if (txt === rulesShown) return;
+  rulesShown = txt; rulesR = parseRules(txt); rulesCh = 0;
+  $("#ruleIntro").textContent = txt === RULES_MD ? RULES_NOTE : "관리자가 고쳐 넣은 회칙이에요.";
+  const C = $("#ruleCh"); C.innerHTML = "";
+  rulesR.chapters.forEach((c, i) => { const b = el("button", null, c.title); b.type = "button"; b.setAttribute("aria-pressed", i === rulesCh);
+    b.onclick = () => { rulesCh = i; $("#ruleQ").value = ""; C.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", j === i)); drawRules(); }; C.append(b); });
+  drawRules();
+}
+$("#tgRule").onclick = () => { memOpen.rule = !memOpen.rule; renderRules(); };
+$("#ruleQ").addEventListener("input", drawRules);
+$("#ruleEdit").onclick = () => { if (!admin) return; $("#ruleTa").value = rulesText(); openSheet("ruleSheet"); };
+$("#ruleSave").onclick = () => { if (!admin) return; const t = $("#ruleTa").value.trim(); if (!t) { $("#ruleTa").focus(); return; } change("doc", "rules", { text: t, by: meKey, del: false }); closeSheet("ruleSheet"); toast("회칙을 바꿨어요"); };
+armed($("#ruleReset"), "2025 확정본으로", "한 번 더 누르면 되돌려요", () => { if (!admin) return; change("doc", "rules", { text: "", by: meKey }); closeSheet("ruleSheet"); toast("2025 확정본으로 되돌렸어요"); });
 function vcard(m){ return ["BEGIN:VCARD", "VERSION:3.0", `N:${m.name};;;;`, `FN:${m.name}`, m.co ? `ORG:${m.co}` : "", m.pos ? `TITLE:${m.pos}` : "", m.hp ? `TEL;TYPE=CELL:${m.hp}` : "", m.tel ? `TEL;TYPE=WORK:${String(m.tel).split("~")[0]}` : "", m.fax ? `TEL;TYPE=FAX:${m.fax}` : "", `NOTE:스마트허브 25기${m.biz ? " · " + m.biz : ""}`, "END:VCARD"].filter(Boolean).join("\r\n"); }
 function saveFile(name, text, type){ const a = el("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.append(a); a.click(); a.remove(); }
 function openMb(k){
@@ -1817,7 +1890,13 @@ function ldgForm(){
   $("#eGo").textContent = { dues: "회비 입금 적기", spon: "찬조 입금 적기", out: "지출 적기", gj: "경조사 적기" }[k];
   $("#eWho").firstChild && ($("#eWho").firstChild.textContent = { dues: "낸 원우 고르기", spon: "찬조한 원우 (외부 분이면 비우기)", out: "", gj: "경조사 원우 고르기" }[k]);
   $("#ldgTip").textContent = { dues: "회비를 낸 사람 이름은 운영진만 봐요. 원우는 자기 것만 봐요.", spon: "찬조한 분 이름은 체크했을 때만 원우 모두에게 보여요.", out: "회비를 쓴 곳을 적어요. 영수증은 따로 보관해 주세요.", gj: "경조사 소식은 원우 모두에게 보여요. 부조·화환 금액을 넣으면 지출(경조사비)로도 같이 적혀요." }[k];
+  if (k === "gj") $("#ldgTip").textContent += " " + gjHint();
 }
+// 2026-12-11-4: 경조사 구분을 고르면 회칙 제18조 기준을 알려 줌 (금액은 넣어 주지 않고 안내만)
+function gjHint(){ const h = GJ_HINT[$("#eGjType").value], man = n => (n / 10000).toLocaleString("ko-KR") + "만원";
+  $("#eGjCash").placeholder = h && h[0] ? `부조 기준 ${man(h[0])}` : "부조·축의금 (원)";
+  return h ? `회칙 제18조 기준: ${h[0] ? man(h[0]) + " + " : ""}${h[1]}.` : "이 구분은 회칙 제18조에 정한 금액이 없어요. 기타 경조사는 임원회에서 정해요."; }
+$("#eGjType").addEventListener("change", () => { if (ldgK === "gj") ldgForm(); });
 document.querySelectorAll("#ldgKind button").forEach(b => b.onclick = () => { ldgK = b.dataset.k; $("#eErr").textContent = ""; ldgForm(); });
 function renderLedger(){
   const CL = canL(); $("#ldgIn").hidden = !CL; $("#gjAdd").hidden = !CL;
@@ -2207,12 +2286,13 @@ function tbl(head, rows, num){ num = num || []; const w = el("div", "tbl"), t = 
 const dcard = (label, ...kids) => { const c = el("div", "card"); c.append(el("span", "lab", label), ...kids); return c; };
 function renderFeeDocs(){
   const A = $("#feeRule"); A.innerHTML = "";
-  A.append(el("p", "dnote", "회비 운영 규정 초안이에요. ? 칸은 아직 정하지 않은 금액이고, 총회 전에 실무진과 감사가 확정해요."));
+  A.append(el("p", "dnote", "회비 운영 규정 초안이에요. ? 칸은 아직 정하지 않은 금액이고, 총회 전에 실무진과 감사가 확정해요. 경조사 금액은 현행 회칙 제18조 그대로예요."));
   A.append(dcard("돈을 맡은 사람", tbl(["직책", "담당", "역할"], DUES.roles), el("p", "s", "기록자(재무)와 확인자(감사)는 같은 사람이 맡지 않아요.")));
   const pay = el("div"); DUES.pay.forEach(([k, v]) => { const r = el("div", "krow"); r.append(el("span", "k", k), el("span", null, v)); pay.append(r); });
   A.append(dcard("회비 내는 법", pay));
   A.append(dcard("지출 승인 (1건 금액 기준)", tbl(["단계", "금액", "승인"], DUES.steps), el("p", "s", "경조사는 기준표대로 주면 금액과 관계없이 사후 보고해요.")));
-  A.append(dcard("경조사 지원", tbl(["구분", "경조금", "화환·조화"], DUES.events), el("p", "s", "단톡방 공지는 당사자가 동의한 뒤에만 해요.")));
+  A.append(dcard("경조사 지원 (회칙 제18조)", tbl(["구분", "경조금", "화환·조화"], DUES.events), el("p", "s", "회칙에 정해진 기준이에요. 단톡방 공지는 당사자가 동의한 뒤에만 해요.")));
+  const GR = $("#gjRuleBody"); GR.innerHTML = ""; GR.append(tbl(["구분", "경조금", "화환·조화"], GJ_RULE), el("p", "s", "범위는 본인, 배우자, 부모, 자녀예요(제17조). 자녀 경사는 행사를 진행할 때, 부모 경사는 칠순, 팔순, 구순 가운데 1회만이에요(최대 4회). 기타 경조사는 임원회가 정해 집행한 뒤 총회 승인을 받고, 다른 기수나 산단 경조사는 회장과 수석부회장이 정해 먼저 집행할 수 있어요. 단체 이동 버스비는 당사자가 부담해요. 본인 결혼의 '조화'는 회칙 원문 표기 그대로예요."));
   A.append(dcard("보고", tbl(["언제", "누가", "무엇을"], DUES.reports)));
   const B = BUDGET, Z = $("#feeLast"); Z.innerHTML = "";
   Z.append(el("p", "dnote", "2026 운영(사업)계획표예요. 실제 결산이 아니라 연초 계획 금액이고, 2025는 전년도 계획(비교용)이에요."));
@@ -2234,6 +2314,10 @@ function renderFeeDocs(){
     if (s.childNodes.length) r.append(s);
     L.append(r); });
   Z.append(dcard("지출 · 2026 계획 (2025 대비)", L, el("p", "s", `지출 합계 ${wonK(B.exp26)} · 2025 ${wonK(B.exp25)} → ${signK(B.exp26 - B.exp25)}`)));
+  const P = B.plan25; if (P) { const r5 = P.dues.map(x => [x[0], `${wonK(x[1])}×${x[2]}`, wonK(x[3])]);
+    r5.push({ cls: "sumr", cells: ["회비 합계", `${P.people}명`, wonK(P.duesTotal)] }); P.etc.forEach(x => r5.push([x[0], "", wonK(x[1])]));
+    r5.push({ cls: "sumr", cells: ["수입 합계", "", wonK(P.incomeTotal)] }, ["지출 합계", "", wonK(P.exp)], { cls: "sumr", cells: ["남는 금액 (다음 집행부로)", "", wonK(P.balance)] });
+    Z.append(dcard(`참고 · 2025 계획 (회비 ${P.people}명)`, tbl(["구분", "1인×인원", "금액"], r5, [1, 2]), el("p", "s", "2025년 1월 22일 2차 총회 자료의 계획 금액이에요(결산 아님). 감사는 표에 2명·150만원으로 적혀 있어 그대로 옮겼어요. 2025 지출 내역은 위 표의 '2025' 금액이에요."))); }
 }
 let feeTab = 0;
 function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; }
@@ -2327,7 +2411,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); renderMembers(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups();
+  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups();
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
