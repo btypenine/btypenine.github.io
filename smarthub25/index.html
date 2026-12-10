@@ -908,7 +908,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
     <div class="thumbs" id="bdPend"></div>
     <div class="btns">
       <button type="button" class="btn" id="bdMic">🎤 말로 쓰기</button>
-      <label class="btn" for="bdFile">📷 사진 (최대 10장)</label><input type="file" id="bdFile" accept="image/*" multiple hidden>
+      <label class="btn" for="bdFile">📷 사진 (최대 10장)</label><input type="file" id="bdFile" accept="image/*" multiple hidden><button type="button" class="btn" id="bdPaste">📋 사진 붙여넣기</button>
     </div>
     <label class="chkrow"><input type="checkbox" id="bdGroup"> 단체 사진이에요 (사진책 장 표지 후보)</label>
     <button type="button" class="btn pri" id="bdPost">후기 남기기</button>
@@ -923,7 +923,8 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
     <div class="who" id="bbsWho"></div>
     <textarea id="bbsText" rows="6" maxlength="2000" aria-label="글 내용"></textarea>
     <div class="thumbs" id="bbsPend"></div>
-    <div class="btns"><label class="btn" for="bbsFile">📷 사진 (최대 4장)</label><input type="file" id="bbsFile" accept="image/*" multiple hidden></div>
+    <div class="btns"><label class="btn" for="bbsFile">📷 사진 (최대 4장)</label><input type="file" id="bbsFile" accept="image/*" multiple hidden><button type="button" class="btn" id="bbsPaste">📋 사진 붙여넣기</button></div>
+    <small class="s">복사한 사진은 글 칸에 붙여넣기(Ctrl+V, 길게 눌러 붙여넣기)해도 들어가요.</small>
     <button type="button" class="btn pri" id="bbsPost">올리기</button>
     <small class="s" id="bbsMsg"></small>
   </div>
@@ -1021,7 +1022,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.10-9";
+const APP_VER = "2026.12.11-1";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1338,9 +1339,26 @@ function postEl(id, r, withEv){
 function renderPosts(){ const P = $("#bdPosts"); P.innerHTML = ""; const L = revsFor(curBoard);
   if (!L.length) { P.append(el("p", "s", "아직 후기가 없어요. 첫 후기를 남겨 주세요!")); return; } L.forEach(([id, r]) => P.append(postEl(id, r, false))); }
 $("#bdText").addEventListener("input", () => { if (curBoard) LS.set("sh-draft-" + curBoard, $("#bdText").value); });
-$("#bdFile").onchange = async () => { const fs = [...$("#bdFile").files].slice(0, 10 - pend.length); $("#bdMsg").textContent = fs.length ? "사진 준비 중…" : "";
-  for (const f of fs) { try { const full = await shrink(f, 1600, 0.8), th = await shrink(f, 320, 0.7); pend.push({ full: full.d, th: th.d, w: full.w, h: full.h }); } catch(e) {} }
-  $("#bdFile").value = ""; $("#bdMsg").textContent = pend.length ? `사진 ${pend.length}장 준비됨 (최대 10장)` : ""; renderCompose(); };
+// 2026-12-11: 사진 고르기·붙여넣기·끌어다 놓기가 모두 이 함수로 들어감
+async function addPhotos(files, list, max, msg, redraw){ const fs = [...files].filter(f => f && /^image\//.test(f.type || "image/")).slice(0, Math.max(0, max - list.length));
+  if (!fs.length) { if (list.length >= max) $(msg).textContent = `사진은 최대 ${max}장까지예요`; return; }
+  $(msg).textContent = "사진 준비 중…";
+  for (const f of fs) { try { const full = await shrink(f, 1600, 0.8), th = await shrink(f, 320, 0.7); list.push({ full: full.d, th: th.d, w: full.w, h: full.h }); } catch(e) {} }
+  $(msg).textContent = list.length ? `사진 ${list.length}장 준비됨 (최대 ${max}장)` : "사진을 읽지 못했어요"; redraw(); }
+const clipImgs = dt => [...((dt && dt.items) || [])].filter(i => i.kind === "file" && /^image\//.test(i.type)).map(i => i.getAsFile()).filter(Boolean);
+async function pasteBtn(list, max, msg, redraw){
+  if (!(navigator.clipboard && navigator.clipboard.read)) { $(msg).textContent = "이 브라우저는 단추로 못 읽어요. 글 칸을 길게 눌러 '붙여넣기' 하거나 Ctrl+V를 눌러 주세요."; return; }
+  try { const fs = []; for (const it of await navigator.clipboard.read()) { const t = it.types.find(x => /^image\//.test(x)); if (t) { const b = await it.getType(t); fs.push(new File([b], "clip." + (t.split("/")[1] || "png"), { type: t })); } }
+    if (!fs.length) { $(msg).textContent = "클립보드에 사진이 없어요. 사진을 '복사'한 뒤 다시 눌러 주세요."; return; }
+    await addPhotos(fs, list, max, msg, redraw);
+  } catch(e) { $(msg).textContent = "클립보드를 읽지 못했어요. 권한을 허용하거나, 글 칸을 길게 눌러 '붙여넣기' 해 주세요."; } }
+function photoDrop(sheetId, getList, max, msg, redraw){ const sh = $("#" + sheetId);
+  sh.addEventListener("paste", e => { const fs = clipImgs(e.clipboardData); if (!fs.length) return; if (![...e.clipboardData.types].includes("text/plain")) e.preventDefault(); addPhotos(fs, getList(), max, msg, redraw); });
+  sh.addEventListener("dragover", e => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+  sh.addEventListener("drop", e => { const fs = e.dataTransfer ? [...e.dataTransfer.files] : []; if (!fs.length) return; e.preventDefault(); addPhotos(fs, getList(), max, msg, redraw); }); }
+$("#bdFile").onchange = async () => { await addPhotos($("#bdFile").files, pend, 10, "#bdMsg", renderCompose); $("#bdFile").value = ""; };
+$("#bdPaste").onclick = () => pasteBtn(pend, 10, "#bdMsg", renderCompose);
+photoDrop("board", () => pend, 10, "#bdMsg", renderCompose);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 function srJoin(results){ const parts = []; const nz = x => x.replace(/\s+/g, "");
   for (let i = 0; i < results.length; i++) { const t = (results[i][0].transcript || "").trim(); if (!t) continue; const all = parts.join(" "), last = parts[parts.length - 1] || "";
@@ -1548,9 +1566,9 @@ function renderBbsCompose(){
 }
 $("#bbsNew").onclick = () => { if (needMe()) return; openBbsWrite(); };
 $("#bbsText").addEventListener("input", () => LS.set("sh-bbsdraft-" + bbsW, $("#bbsText").value));
-$("#bbsFile").onchange = async () => { const fs = [...$("#bbsFile").files].slice(0, 4 - bbsPendL.length); $("#bbsMsg").textContent = fs.length ? "사진 준비 중…" : "";
-  for (const f of fs) { try { const full = await shrink(f, 1600, 0.8), th = await shrink(f, 320, 0.7); bbsPendL.push({ full: full.d, th: th.d, w: full.w, h: full.h }); } catch(e) {} }
-  $("#bbsFile").value = ""; $("#bbsMsg").textContent = bbsPendL.length ? `사진 ${bbsPendL.length}장 준비됨 (최대 4장)` : ""; renderBbsCompose(); };
+$("#bbsFile").onchange = async () => { await addPhotos($("#bbsFile").files, bbsPendL, 4, "#bbsMsg", renderBbsCompose); $("#bbsFile").value = ""; };
+$("#bbsPaste").onclick = () => pasteBtn(bbsPendL, 4, "#bbsMsg", renderBbsCompose);
+photoDrop("bbsSheet", () => bbsPendL, 4, "#bbsMsg", renderBbsCompose);
 $("#bbsPost").onclick = async () => {
   const text = $("#bbsText").value.trim(); if (!text && !bbsPendL.length) { $("#bbsText").focus(); return; }
   if (needMe()) return;
