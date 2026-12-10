@@ -542,6 +542,46 @@ html[data-style="clear"] .bar a{color:var(--ink);background:var(--card);border:2
 html[data-style="clear"] .bar a.on{background:var(--ink);color:var(--paper)}
 html[data-style="clear"] .hero{border-bottom:3px solid var(--ink)}
 
+/* ===== 2026-12-11 투표 ===== */
+.pollban{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:16px;background:linear-gradient(135deg,var(--ochre-soft),var(--rose-soft));border:1px solid var(--line);cursor:pointer;box-shadow:0 8px 20px -16px rgba(0,0,0,.4)}
+.pollban .pi{font-size:26px;line-height:1}
+.pollban .pt{flex:1;min-width:0}
+.pollban .pt b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pollban .pt small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pollban .go{border:0;border-radius:999px;padding:8px 14px;font-weight:700;background:var(--rose);color:var(--on);white-space:nowrap}
+.pollban.done{background:var(--card);padding:9px 12px;box-shadow:none}
+.pollban.done .pi{font-size:20px}.pollban.done .go{background:var(--pine-soft);color:var(--pine)}
+.pollban .px{border:0;background:none;color:var(--muted);font-size:18px;padding:4px}
+.plist{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.poll{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:9px;background:var(--card)}
+.poll.end{opacity:.92}
+.poll .pq{font-weight:800;font-size:16.5px;line-height:1.35}
+.poll .pm{font-size:12.5px;color:var(--muted)}
+.poll .pos{display:flex;flex-direction:column;gap:6px}
+.poll .po{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.poll .po input{width:19px;height:19px;accent-color:var(--pine);flex:none;margin:0}
+.poll .po.sel{border-color:var(--pine);background:var(--pine-soft);font-weight:600}
+.poll .rs{display:flex;flex-direction:column;gap:5px}
+.poll .rb{position:relative;border-radius:10px;background:var(--paper);overflow:hidden;padding:8px 11px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.poll .rb i{position:absolute;top:0;bottom:0;left:0;background:var(--sky-soft);transition:width .5s}
+.poll .rb.win i{background:var(--ochre-soft)}
+.poll .rb.me span::after{content:" ✓";color:var(--pine);font-weight:800}
+.poll .rb span,.poll .rb b{position:relative}
+.poll .rb b{white-space:nowrap}
+.poll .rn{font-size:12px;color:var(--muted);padding:0 11px 3px}
+.poll .pa{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.poll .pa .btn{flex:none}
+.poll details{font-size:13px;color:var(--muted)}
+.poll details summary{cursor:pointer}
+.plist .more2{border:1px dashed var(--line);background:none;border-radius:12px;padding:9px;color:var(--muted)}
+.pform{display:flex;flex-direction:column;gap:8px}
+.pform .lab{margin:6px 0 0}
+.pform input[type=date]{width:100%;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:16px}
+.pnopts{display:flex;flex-direction:column;gap:6px}
+.pnopts div{display:flex;gap:6px;align-items:center}
+.pnopts button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;width:38px;height:38px}
+.pform .ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45}
+.pform .ck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--pine)}
 /* ===== 2026-12-10 추가: 밝고 화사하게 (늘 밝게) + 슬로건 스타일별 ===== */
 html[data-style="bright"]{--paper:#fff8f3;--card:#fff;--ink:#2b2433;--muted:#776d80;--line:#f2e4e6;--pine:#0e9c74;--pine-soft:#dbf6ec;--hero:#ff7a6b;--sky:#2b73f0;--sky-soft:#e4efff;--rose:#e5406a;--rose-soft:#ffe5ec;--ochre:#b86f00;--ochre-soft:#fff0c7;--on:#fff;color-scheme:light}
 html[data-style="bright"] body{background:linear-gradient(180deg,#fff3ec 0,#fffaf5 420px,#f3f9ff 100%) fixed}
@@ -642,6 +682,24 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 .bann p{margin:3px 0 0;white-space:pre-line}
 .bann small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .bann button{flex:none;border:0;background:transparent;color:var(--muted);font-size:16px;padding:0 2px}
+
+/* ===== 2026-12-11 PC 화면 ===== */
+@media (min-width:1000px){
+  .wrap{max-width:1040px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:28px;row-gap:0;align-items:start;padding:0 24px 80px}
+  .wrap>*{grid-column:2;margin-bottom:22px}
+  .wrap>.hero{grid-column:1 / -1;margin-left:0;margin-right:0;border-radius:0 0 28px 28px}
+  html .wrap>nav.bar{grid-column:1;grid-row:2 / span 60;position:sticky;top:16px;margin:0;padding:10px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:18px;background:var(--card);max-height:calc(100vh - 32px);overflow:auto}
+  html .wrap>nav.bar a,html .wrap>nav.bar button{flex-direction:row;justify-content:flex-start;gap:10px;height:44px;padding:0 14px;font-size:14.5px;letter-spacing:0}
+  html .wrap>nav.bar a i,html .wrap>nav.bar button i{font-size:19px}
+  .wrap>footer{grid-column:2}
+  .sheetin{max-width:640px}
+}
+@media (min-width:1360px){
+  .wrap{max-width:1440px;grid-template-columns:210px minmax(0,1fr) 330px}
+  html .wrap>.bento{grid-column:3;grid-row:2 / span 60;position:sticky;top:16px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(80px,auto);margin:0;max-height:calc(100vh - 32px);overflow:auto;padding:2px}
+  html .wrap>.bento .tl{grid-column:auto !important;grid-row:auto !important}
+  html .wrap>.bento .tl.dd{grid-column:1 / -1 !important}
+}
 </style>
 </head>
 <body>
@@ -665,6 +723,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
   <div class="adminbar" id="adminBar" hidden><span id="adminBarTx">🔑 관리자 로그인 중</span><button type="button" id="adminOff">로그아웃</button></div>
   <div class="kko" id="kko" hidden><div style="flex:1"><b>카카오톡 안에서 열렸어요</b><br>설치하려면 크롬·사파리에서 열어야 해요.</div><button type="button" id="kkoBtn">다른 브라우저로 열기</button></div>
 
+  <div class="pollban" id="pollBan" hidden></div>
   <div class="bann" id="bann" hidden></div>
   <div class="bento" id="bento" hidden aria-label="한눈에 보기"></div>
 
@@ -804,8 +863,9 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
         <button type="button" id="setTheme"><span>🎨</span><div><b>화면 테마</b><small id="setThemeTx">디자인 스타일 고르기</small></div><i>›</i></button>
       </div>
     </details>
-    <details class="card sgrp" name="sg" id="sgApp"><summary><span class="gi">📲</span><div><b>알림 · 설치</b><small>알림 받기, 앱으로 설치하기</small></div><i class="ar">›</i></summary>
+    <details class="card sgrp" name="sg" id="sgApp"><summary><span class="gi">📲</span><div><b>투표 · 알림 · 설치</b><small>투표, 알림 받기, 앱으로 설치하기</small></div><i class="ar">›</i></summary>
       <div class="setlist">
+        <button type="button" id="setPoll"><span>🗳️</span><div><b>투표</b><small>진행 중인 투표와 지난 결과</small></div><i>›</i></button>
         <button type="button" id="pushOpen"><span>🔔</span><div><b>알림 받기</b><small>새 후기·공지 알림 (무료 앱 ntfy)</small></div><i>›</i></button>
         <button type="button" id="setInst"><span>📲</span><div><b>앱으로 설치하기</b><small>홈 화면에 아이콘 만들기</small></div><i>›</i></button>
       </div>
@@ -917,6 +977,25 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
   <div class="posts" id="bdPosts"></div>
 </div></div>
 <!-- 게시판 글쓰기 -->
+<!-- 투표 -->
+<div class="sheet" id="pollSheet" role="dialog" aria-modal="true" aria-labelledby="pollT"><div class="sheetin tall">
+  <div class="sh"><h2 id="pollT">🗳️ 투표</h2><button type="button" class="x" data-close="pollSheet" aria-label="닫기">✕</button></div>
+  <button type="button" class="btn pri" id="pollNewBtn" hidden>＋ 새 투표 만들기</button>
+  <div id="pollList" class="plist"></div>
+</div></div>
+<div class="sheet" id="pollNew" role="dialog" aria-modal="true" aria-labelledby="pnT"><div class="sheetin tall">
+  <div class="sh"><h2 id="pnT">🗳️ 새 투표 만들기</h2><button type="button" class="x" data-close="pollNew" aria-label="닫기">✕</button></div>
+  <div class="pform">
+    <span class="lab">질문</span><input type="text" id="pnQ" maxlength="120" placeholder="예: 1월 신년회 날짜는 언제가 좋을까요?">
+    <span class="lab">선택지 (2~8개)</span><div id="pnOpts" class="pnopts"></div><button type="button" class="btn" id="pnAdd">＋ 선택지 더하기</button>
+    <span class="lab">마감일</span><input type="date" id="pnEnd">
+    <label class="ck"><input type="checkbox" id="pnMulti"><span>여러 개를 고를 수 있습니다</span></label>
+    <label class="ck"><input type="checkbox" id="pnSecret"><span>무기명 투표입니다 (누가 무엇을 골랐는지 보이지 않습니다)</span></label>
+    <label class="ck"><input type="checkbox" id="pnPush" checked><span>앱 알림도 보냅니다</span></label>
+    <button type="button" class="btn pri" id="pnGo">투표 올리기</button>
+    <small class="s" id="pnMsg"></small>
+  </div>
+</div></div>
 <div class="sheet" id="bbsSheet" role="dialog" aria-modal="true" aria-labelledby="bbsT"><div class="sheetin tall">
   <div class="sh"><h2 id="bbsT">글쓰기</h2><button type="button" class="x" data-close="bbsSheet" aria-label="닫기">✕</button></div>
   <div style="display:flex;flex-direction:column;gap:10px">
@@ -1022,7 +1101,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-1";
+const APP_VER = "2026.12.11-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1051,7 +1130,7 @@ function toast(t){ const T = $("#toast"); T.textContent = t; T.classList.add("on
 function armed(btn, label, armLabel, fn){ btn.onclick = () => { if (btn.dataset.arm) { fn(); return; } btn.dataset.arm = 1; btn.textContent = armLabel; setTimeout(() => { delete btn.dataset.arm; btn.textContent = label; }, 2500); }; }
 
 // ---------- 공유 저장소 (합치기만 함: 데이터는 절대 지워지지 않고, 삭제는 del 표시) ----------
-const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {} });   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
+const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {}, poll: {}, vote: {} });   // 2026-12-11: poll 투표, vote 표   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
 const newer = (a,b) => !a ? b : !b ? a : ((b.at||0) > (a.at||0) ? b : a);
 const mm = (x,y) => { const o = {}; new Set([...Object.keys(x||{}), ...Object.keys(y||{})]).forEach(k => o[k] = newer((x||{})[k], (y||{})[k])); return o; };
 const kindsOf = (...ds) => [...new Set(ds.flatMap(d => Object.keys(d || {}).filter(k => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))))];
@@ -1589,6 +1668,103 @@ $("#bbsPost").onclick = async () => {
 function syncSetGroups(){ $("#sgAdm").hidden = $("#adminTgl").hidden && $("#accTgl").hidden; }
 if ("MutationObserver" in window) { const mo = new MutationObserver(syncSetGroups); ["#adminTgl", "#accTgl"].forEach(q => mo.observe($(q), { attributes: true, attributeFilter: ["hidden"] })); }
 
+// ---------- PC 화면 (2026-12-11): 너비 1000px 이상은 왼쪽 메뉴, 1360px 이상은 오른쪽에 한눈에 보기 ----------
+const pcWide = matchMedia("(min-width:1360px)");
+try { pcWide.addEventListener("change", () => renderBento()); } catch(e) { try { pcWide.addListener(() => renderBento()); } catch(_) {} }
+// ---------- 투표 (2026-12-11) ----------
+// poll[투표id] = { q, opts:[{id,t}], multi 0/1, secret 0/1(무기명), end "YYYY-MM-DD", by, c, closed 0/1, closedAt, del }
+// vote["투표id|원우id"] = { o: [선택지id…] } (빈 배열 = 취소). 투표는 관리자만 만듦. 마감 전까지는 다시 고를 수 있음
+// 진행 중인 투표가 있을 때만 첫 화면 위에 띠가 보임. 마감 뒤 3일 동안은 "결과가 나왔어요" 띠(✕로 닫으면 이 폰에선 안 보임)
+const actMems = () => Object.entries(memAll()).filter(([, m]) => m && !m.del && m.name).map(([k]) => k);
+const pollsAll = () => Object.entries(state.poll || {}).filter(([, p]) => p && !p.del && p.q && p.opts).sort((a, b) => (b[1].c || 0) - (a[1].c || 0));
+const pollOpen = p => !p.closed && (!p.end || p.end >= today());
+const votesOf = pid => Object.entries(state.vote || {}).filter(([k, v]) => k.startsWith(pid + "|") && v && v.o && v.o.length).map(([k, v]) => [k.split("|")[1], v.o]);
+const myVote = pid => { const v = meOk() ? (state.vote || {})[pid + "|" + meKey] : null; return v && v.o && v.o.length ? v.o : null; };
+const endTxt = p => { if (!pollOpen(p)) return "마감됨"; if (!p.end) return "마감일 없음"; const d = dDiff(p.end); return d > 0 ? `${mdw(p.end)} 마감 · D-${d}` : "오늘 마감"; };
+const dPlus = n => new Date(Date.parse(today() + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const pollSel = {}; let pollMore = false;
+function renderPollBan(){
+  const B = $("#pollBan"), L = pollsAll(), open = L.filter(([, p]) => pollOpen(p)), todo = open.filter(([id]) => !myVote(id)), seen = LS.get("sh-pollseen", []);
+  const fresh = L.filter(([id, p]) => !pollOpen(p) && !seen.includes(id) && (p.closed ? Date.now() - (p.closedAt || 0) < 3 * 864e5 : p.end && dDiff(p.end) >= -3));
+  let ic, t1, t2, bt, done = false, x = null;
+  if (todo.length) { ic = "🗳️"; t1 = todo.length > 1 ? `투표 ${todo.length}건이 기다려요` : "투표해 주세요"; t2 = todo[0][1].q + " · " + endTxt(todo[0][1]); bt = "투표하기"; }
+  else if (open.length) { ic = "✅"; done = true; t1 = "투표 참여 완료"; t2 = open[0][1].q + " · " + endTxt(open[0][1]); bt = "결과 보기"; }
+  else if (fresh.length) { ic = "📊"; t1 = "투표 결과가 나왔어요"; t2 = fresh[0][1].q; bt = "결과 보기"; x = fresh.map(f => f[0]); }
+  else { B.hidden = true; B.innerHTML = ""; return; }
+  B.hidden = false; B.innerHTML = ""; B.className = "pollban" + (done ? " done" : "");
+  const t = el("div", "pt"); t.append(el("b", null, t1), el("small", null, t2));
+  const g = el("button", "go", bt); g.type = "button";
+  B.append(el("span", "pi", ic), t, g); B.onclick = () => openPolls();
+  if (x) { const c = el("button", "px", "✕"); c.type = "button"; c.setAttribute("aria-label", "결과 알림 닫기"); c.onclick = ev => { ev.stopPropagation(); LS.set("sh-pollseen", [...seen, ...x].slice(-200)); renderPollBan(); }; B.append(c); }
+}
+function openPolls(){ renderPollList(); openSheet("pollSheet"); }
+function renderPolls(){ renderPollBan(); if ($("#pollSheet").classList.contains("on")) renderPollList(); }
+function renderPollList(){
+  $("#pollNewBtn").hidden = !admin;
+  const P = $("#pollList"), L = pollsAll(), open = L.filter(([, p]) => pollOpen(p)), ended = L.filter(([, p]) => !pollOpen(p));
+  P.innerHTML = "";
+  if (!L.length) { P.append(el("p", "s", admin ? "아직 투표가 없어요. 위 단추로 만들 수 있어요." : "지금은 진행 중인 투표가 없어요. 투표가 생기면 첫 화면 위에 알려 드려요.")); return; }
+  if (open.length) { P.append(el("span", "lab", "진행 중")); open.forEach(([id, p]) => P.append(pollCard(id, p))); }
+  else P.append(el("p", "s", "지금 진행 중인 투표는 없어요."));
+  if (ended.length) { P.append(el("span", "lab", "지난 투표")); ended.slice(0, pollMore ? 50 : 3).forEach(([id, p]) => P.append(pollCard(id, p)));
+    if (!pollMore && ended.length > 3) { const m = el("button", "more2", `지난 투표 더 보기 (${ended.length - 3}개)`); m.type = "button"; m.onclick = () => { pollMore = true; renderPollList(); }; P.append(m); } }
+}
+function pollCard(id, p){
+  const open = pollOpen(p), d = el("div", "poll" + (open ? "" : " end")), mv = myVote(id), V = votesOf(id), tot = actMems().length;
+  d.append(el("div", "pq", p.q), el("div", "pm", [endTxt(p), p.secret ? "무기명" : "기명", p.multi ? "여러 개 선택" : "하나만 선택", `참여 ${V.length}/${tot}명`].join(" · ")));
+  if (open) {
+    const sel = pollSel[id] || (pollSel[id] = new Set(mv || [])), box = el("div", "pos");
+    p.opts.forEach(o => { const lb = el("label", "po" + (sel.has(o.id) ? " sel" : "")), i = el("input"); i.type = p.multi ? "checkbox" : "radio"; i.name = "pv-" + id; i.checked = sel.has(o.id);
+      i.onchange = () => { if (!p.multi) sel.clear(); if (i.checked) sel.add(o.id); else sel.delete(o.id); box.querySelectorAll(".po").forEach((x, j) => x.classList.toggle("sel", sel.has(p.opts[j].id))); };
+      lb.append(i, el("span", null, o.t)); box.append(lb); });
+    const pa = el("div", "pa"), go = el("button", "btn pri", mv ? "다시 투표하기" : "투표하기"); go.type = "button";
+    go.onclick = () => { if (needMe()) return; if (!sel.size) { toast("하나 이상 골라 주세요"); return; } change("vote", id + "|" + meKey, { o: [...sel] }); delete pollSel[id]; toast(mv ? "투표를 바꿨어요" : "투표했어요"); renderPolls(); };
+    pa.append(go);
+    if (mv) { const cx = el("button", "btn", "투표 취소"); cx.type = "button"; armed(cx, "투표 취소", "한 번 더 누르면 취소", () => { change("vote", id + "|" + meKey, { o: [] }); delete pollSel[id]; renderPolls(); }); pa.append(cx); }
+    d.append(box, pa);
+  }
+  if (!open || mv || admin) d.append(pollResult(p, V, mv)); else d.append(el("p", "s", "투표하면 지금까지의 결과가 보여요."));
+  if (admin) {
+    const miss = actMems().filter(k => !V.some(v => v[0] === k));
+    if (open && miss.length) { const dt = el("details"); dt.append(el("summary", null, `아직 안 한 원우 ${miss.length}명`), el("div", null, miss.map(memLabel).join(", "))); d.append(dt); }
+    const pa = el("div", "pa");
+    if (open) { const nd = el("button", "btn", "📣 참여 알림"); nd.type = "button"; nd.onclick = async () => { try { await ntfyPub({ title: "🗳️ 투표 잊지 마세요", message: `${p.q} (${endTxt(p)})`, tags: ["ballot_box_with_check"], click: APP_URL + "#vote" }); toast("알림을 보냈어요"); } catch(e) { toast("알림을 보내지 못했어요"); } }; pa.append(nd);
+      const cl = el("button", "btn", "지금 마감"); cl.type = "button"; armed(cl, "지금 마감", "한 번 더 누르면 마감", () => { change("poll", id, { closed: 1, closedAt: Date.now() }); renderPolls(); }); pa.append(cl); }
+    else { const ro = el("button", "btn", "다시 열기"); ro.type = "button"; ro.onclick = () => { const o = { closed: 0 }; if (p.end && p.end < today()) o.end = dPlus(3); change("poll", id, o); toast(o.end ? `${mdw(o.end)}까지 다시 열었어요` : "다시 열었어요"); renderPolls(); }; pa.append(ro); }
+    const dl = el("button", "del", "삭제"); dl.type = "button"; armed(dl, "삭제", "한 번 더 누르면 삭제", () => { change("poll", id, { del: true }); renderPolls(); }); pa.append(dl);
+    d.append(pa);
+  }
+  return d;
+}
+function pollResult(p, V, mv){
+  const R = el("div", "rs"), n = V.length, cnt = {}; V.forEach(([m, o]) => o.forEach(x => (cnt[x] = cnt[x] || []).push(m)));
+  const mx = Math.max(0, ...p.opts.map(o => (cnt[o.id] || []).length));
+  p.opts.forEach(o => { const c = (cnt[o.id] || []).length, pc = n ? Math.round(c * 100 / n) : 0, r = el("div", "rb" + (c && c === mx ? " win" : "") + (mv && mv.includes(o.id) ? " me" : "")), bar = el("i"); bar.style.width = pc + "%";
+    r.append(bar, el("span", null, o.t), el("b", null, `${c}표 · ${pc}%`)); R.append(r);
+    if (!p.secret && c) R.append(el("div", "rn", cnt[o.id].map(memLabel).join(", "))); });
+  if (!n) R.append(el("div", "rn", "아직 투표한 원우가 없어요."));
+  else if (p.multi) R.append(el("div", "rn", `참여 ${n}명 기준 비율이에요 (여러 개 선택).`));
+  if (p.secret) R.append(el("div", "rn", "무기명 투표라 누가 무엇을 골랐는지는 보이지 않아요."));
+  return R;
+}
+let pnO = ["", ""];
+function renderPn(){ const B = $("#pnOpts"); B.innerHTML = ""; pnO.forEach((t, i) => { const r = el("div"), inp = el("input"); inp.type = "text"; inp.maxLength = 60; inp.value = t; inp.placeholder = `선택지 ${i + 1}`; inp.oninput = () => { pnO[i] = inp.value; }; r.append(inp);
+  if (pnO.length > 2) { const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "선택지 빼기"); x.onclick = () => { pnO.splice(i, 1); renderPn(); }; r.append(x); } B.append(r); });
+  $("#pnAdd").hidden = pnO.length >= 8; }
+$("#pollNewBtn").onclick = () => { if (!admin) return; pnO = ["", ""]; $("#pnQ").value = ""; $("#pnEnd").value = dPlus(7); $("#pnEnd").min = today(); $("#pnMulti").checked = false; $("#pnSecret").checked = false; $("#pnPush").checked = true; $("#pnMsg").textContent = ""; renderPn(); closeSheet("pollSheet"); openSheet("pollNew"); };
+$("#pnAdd").onclick = () => { if (pnO.length < 8) { pnO.push(""); renderPn(); const L = $("#pnOpts").querySelectorAll("input"); L[L.length - 1].focus(); } };
+$("#pnGo").onclick = async () => {
+  if (!admin) return; const q = $("#pnQ").value.trim(), opts = pnO.map(t => t.trim()).filter(Boolean), end = $("#pnEnd").value;
+  if (!q) { $("#pnMsg").textContent = "질문을 적어 주세요"; $("#pnQ").focus(); return; }
+  if (opts.length < 2) { $("#pnMsg").textContent = "선택지를 2개 이상 적어 주세요"; return; }
+  if (new Set(opts).size !== opts.length) { $("#pnMsg").textContent = "같은 선택지가 두 번 있어요"; return; }
+  if (end && end < today()) { $("#pnMsg").textContent = "마감일은 오늘이나 그 뒤로 골라 주세요"; return; }
+  const id = uid("v"), o = { q, opts: opts.map((t, i) => ({ id: "o" + (i + 1), t })), multi: $("#pnMulti").checked ? 1 : 0, secret: $("#pnSecret").checked ? 1 : 0, end, by: meKey, c: Date.now(), closed: 0 };
+  change("poll", id, o); closeSheet("pollNew"); toast("투표를 올렸어요"); openPolls();
+  if ($("#pnPush").checked) { try { await ntfyPub({ title: "🗳️ 투표해 주세요", message: `${q}${end ? ` (${mdw(end)} 마감)` : ""}`, tags: ["ballot_box_with_check"], click: APP_URL + "#vote" }); change("push", uid("p"), { t: "🗳️ 투표해 주세요", m: q, to: "#vote", home: false, by: meKey, c: Date.now(), del: false }); } catch(e) { toast("투표는 올렸지만 알림은 못 보냈어요"); } }
+};
+$("#setPoll").onclick = () => openPolls();
+
 // ---------- 회비 장부 ----------
 const pays = () => Object.entries(state.pay || {}).filter(([,p]) => p && !p.del && p.amt).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c||0) - (a[1].c||0));
 // 2026-12-10: 장부 입력은 관리자 + "장부 입력 운영진"(기본: 회장·사무국장·재무). 운영진은 비밀번호 없이 본인 확인만으로 적고, 자기가 적은 것만 지움
@@ -1903,7 +2079,7 @@ document.addEventListener("pointermove", e => { if (!motionOn || e.pointerType !
 ["pointerup", "pointercancel"].forEach(t => document.addEventListener(t, e => { if (motionOn && e.pointerType !== "mouse") untilt(); }, { passive: true }));
 let syRaf = 0; addEventListener("scroll", () => { if (!motionOn || syRaf) return; syRaf = requestAnimationFrame(() => { syRaf = 0; document.documentElement.style.setProperty("--sy", Math.min(scrollY, 700)); }); }, { passive: true });
 // 벤토 그리드: 첫 화면 요약판
-function renderBento(){ const B = $("#bento"); B.hidden = document.documentElement.dataset.style !== "bento"; if (B.hidden) return; B.innerHTML = "";
+function renderBento(){ const B = $("#bento"); B.hidden = document.documentElement.dataset.style !== "bento" && !pcWide.matches; if (B.hidden) return; B.innerHTML = "";
   const tile = (cls, go, kids) => { const b = el("button", "tl " + cls); b.type = "button"; kids.filter(Boolean).forEach(k => b.append(k)); b.onclick = go; B.append(b); };
   const toS = id => () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: "smooth" }); };
   const e = nextEv(), dd = e ? dDiff(e.d) : 0, A = e ? attOf(e.id) : null, mine = e && meOk() ? myAtt(e.id).go : "";
@@ -1924,7 +2100,7 @@ applyTheme();
 // ---------- 알림 보내기 (관리자) · 첫 화면 알림 ----------
 const pushes = () => Object.entries(state.push || {}).filter(([,p]) => p && !p.del && p.t).map(([id, p]) => ({ id, ...p })).sort((a, b) => (b.c || 0) - (a.c || 0));
 const onHome = p => p.home && Date.now() - (p.c || 0) < 7 * 864e5;
-function goTo(to){ if (!to) { scrollTo(0, 0); return; } if (to.startsWith("#rev=")) { const id = decodeURIComponent(to.slice(5)); if (evOf(id)) openBoard(id); return; } location.hash = to; }
+function goTo(to){ if (!to) { scrollTo(0, 0); return; } if (to === "#vote") { openPolls(); return; } if (to.startsWith("#rev=")) { const id = decodeURIComponent(to.slice(5)); if (evOf(id)) openBoard(id); return; } location.hash = to; }
 function renderBanner(){
   const B = $("#bann"), p = pushes().find(onHome);
   if (!p || LS.get("sh-bann-x", "") === p.id) { B.hidden = true; return; }
@@ -2096,7 +2272,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); renderMembers(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups();
+  renderAdmin(); renderMembers(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups();
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
@@ -2108,7 +2284,7 @@ if ("IntersectionObserver" in window) { const ob = new IntersectionObserver(es =
 $("#refresh").onclick = async () => { $("#refresh").classList.add("spin"); await pull(); await checkVersion(true); $("#refresh").classList.remove("spin"); toast(online ? "최신으로 맞췄어요" : "오프라인이에요"); };
 $("#setRefresh").onclick = () => $("#refresh").click();
 $("#setVer").textContent = "앱 버전 " + APP_VER;
-function openFromHash(){ const h = decodeURIComponent(location.hash || ""); if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
+function openFromHash(){ const h = decodeURIComponent(location.hash || ""); if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
 window.addEventListener("hashchange", openFromHash);
 
 // ---------- 설치·자동 업데이트 ----------
