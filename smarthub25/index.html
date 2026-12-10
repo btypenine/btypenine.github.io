@@ -542,6 +542,12 @@ html[data-style="clear"] .bar a{color:var(--ink);background:var(--card);border:2
 html[data-style="clear"] .bar a.on{background:var(--ink);color:var(--paper)}
 html[data-style="clear"] .hero{border-bottom:3px solid var(--ink)}
 
+/* 2026-12-11 웹 푸시 */
+.wpbox{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.wpbox>b{font-size:16px}
+.ntfyalt{margin:6px 0 10px;font-size:14px}
+.ntfyalt>summary{cursor:pointer;color:var(--muted);padding:6px 0}
+.pick .pki i{font-style:normal;font-size:12px;margin-left:auto;flex:none}
 /* 2026-12-11 골라서 알림 보내기 */
 .pick{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
 .pick .pkq{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -898,7 +904,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
     <details class="card sgrp" name="sg" id="sgApp"><summary><span class="gi">📲</span><div><b>투표 · 알림 · 설치</b><small>투표, 알림 받기, 앱으로 설치하기</small></div><i class="ar">›</i></summary>
       <div class="setlist">
         <button type="button" id="setPoll"><span>🗳️</span><div><b>투표</b><small>진행 중인 투표와 지난 결과</small></div><i>›</i></button>
-        <button type="button" id="pushOpen"><span>🔔</span><div><b>알림 받기</b><small>새 후기·공지 알림 (무료 앱 ntfy)</small></div><i>›</i></button>
+        <button type="button" id="pushOpen"><span>🔔</span><div><b>알림 받기</b><small>공지·투표·후기 알림 켜기</small></div><i>›</i></button>
         <button type="button" id="setInst"><span>📲</span><div><b>앱으로 설치하기</b><small>홈 화면에 아이콘 만들기</small></div><i>›</i></button>
       </div>
     </details>
@@ -1051,6 +1057,13 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <!-- 알림 -->
 <div class="sheet" id="pushSheet" role="dialog" aria-modal="true" aria-labelledby="pushT"><div class="sheetin">
   <div class="sh"><h2 id="pushT">🔔 알림 받기</h2><button type="button" class="x" data-close="pushSheet" aria-label="닫기">✕</button></div>
+  <div class="card wpbox" id="wpBox">
+    <b>📲 이 폰에서 바로 알림 받기</b>
+    <p class="s" id="wpState"></p>
+    <div class="btns"><button type="button" class="btn pri" id="wpOn">🔔 알림 켜기</button><button type="button" class="btn" id="wpTest" hidden>나에게 시험 알림</button><button type="button" class="btn" id="wpOff" hidden>이 폰 알림 끄기</button></div>
+    <small class="s" id="wpMsg"></small>
+  </div>
+  <details class="ntfyalt" id="ntfyAlt"><summary>다른 방법: ntfy 앱으로 받기</summary>
   <p class="s">앱이 꺼져 있어도 새 후기·공지 알림이 오도록 무료 알림 앱 'ntfy'를 써요. 한 번만 설정하면 돼요.</p>
   <ol class="steps">
     <li><b>ntfy 앱 설치</b><div class="btns" style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="https://apps.apple.com/app/ntfy/id1625396347">아이폰 App Store</a><a class="btn" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy">안드로이드 Play</a></div></li>
@@ -1064,6 +1077,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
     <li><b>알림 허용</b> · 앱이 알림 권한을 물으면 '허용'</li>
   </ol>
   <p class="s">구독해 두면 관리자가 보내는 공지와 새 후기 알림이 와요.</p>
+  </details>
   <div class="btns"><button type="button" class="btn" id="pushTest" hidden>테스트 알림 보내기 (관리자)</button><button type="button" class="btn pri" data-close="pushSheet">완료</button></div>
   <small class="s" id="pushMsg"></small>
 </div></div>
@@ -1143,7 +1157,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-4";
+const APP_VER = "2026.12.11-5";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1172,7 +1186,7 @@ function toast(t){ const T = $("#toast"); T.textContent = t; T.classList.add("on
 function armed(btn, label, armLabel, fn){ btn.onclick = () => { if (btn.dataset.arm) { fn(); return; } btn.dataset.arm = 1; btn.textContent = armLabel; setTimeout(() => { delete btn.dataset.arm; btn.textContent = label; }, 2500); }; }
 
 // ---------- 공유 저장소 (합치기만 함: 데이터는 절대 지워지지 않고, 삭제는 del 표시) ----------
-const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {}, poll: {}, vote: {} });   // 2026-12-11: poll 투표, vote 표   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
+const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {}, poll: {}, vote: {}, wps: {} });   // 2026-12-11: wps 웹 푸시 구독   // 2026-12-11: poll 투표, vote 표   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
 const newer = (a,b) => !a ? b : !b ? a : ((b.at||0) > (a.at||0) ? b : a);
 const mm = (x,y) => { const o = {}; new Set([...Object.keys(x||{}), ...Object.keys(y||{})]).forEach(k => o[k] = newer((x||{})[k], (y||{})[k])); return o; };
 const kindsOf = (...ds) => [...new Set(ds.flatMap(d => Object.keys(d || {}).filter(k => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))))];
@@ -2005,11 +2019,54 @@ $("#nPush").onclick = async () => { const e = evOf(nSel); if (!e || !adminValid(
   try { await ntfyPub({ title: t[0], message: msg, tags: ["loudspeaker"], click: APP_URL + "#s-next" }); change("push", uid("p"), { t: t[0], m: msg, to: "#s-next", home: false, by: meKey, c: Date.now(), del: false }); toast("알림을 보냈어요"); } catch(err) { toast("알림을 못 보냈어요"); } };
 
 // ---------- 알림 (ntfy) ----------
-async function ntfyPub(o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, ...o }) }); if (!r.ok) throw 0; return r.json(); }
+// 2026-12-11: ntfy(구독한 원우)와 웹 푸시(앱에서 알림 켠 원우) 둘 다로 보냄. 둘 다 실패해야 오류
+async function ntfyPub(o){ let ok = false; try { const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, ...o }) }); ok = r.ok; } catch(e) {}
+  try { if ((await wpSend(o, null)) >= 0) ok = true; } catch(e) {} if (!ok) throw 0; return {}; }
+// ---------- 웹 푸시 (2026-12-11): 앱에서 "알림 켜기" → 폰에 바로 알림. 보내기는 Cloudflare Worker(PUSH_URL)가 함 ----------
+// wps["원우id|기기id"] = { m, sub(구독 정보), ua, c, del }. PUSH_URL이 비어 있으면 웹 푸시는 숨김(ntfy만)
+const PUSH_URL = "https://smarthub25-push.nines-account.workers.dev/", VAPID_PUB = "BJbm1TIYiWg6DjbFLoltQES3u-E7uNzrFVwLYKByeQ1uUlYAPgtmU5lN0f74ceAqkoEd9oLLFefXO_pfpPzTLog";
+const devId = (() => { let d = LS.get("sh-dev", ""); if (!d) { d = Math.random().toString(36).slice(2, 10); LS.set("sh-dev", d); } return d; })();
+// isIOS, isStandalone()은 아래 "설치 안내"에 있음(실행 시점에는 이미 정의됨)
+const wpCan = () => !!PUSH_URL && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const wpKey = () => meKey + "|" + devId;
+const wpMine = () => { const v = (state.wps || {})[wpKey()]; return v && !v.del && v.sub ? v : null; };
+const wpOnFor = k => Object.values(state.wps || {}).some(v => v && !v.del && v.sub && v.m === k);
+const u8 = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const t = atob(s), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return a; };
+async function wpSend(o, to){ if (!PUSH_URL) return -1; let off = 0, sent = 0;
+  for (let n = 0; n < 10; n++) { const r = await fetch(PUSH_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: o.title, body: o.message, url: o.click || APP_URL, tag: o.tag || "", to, offset: off }) });
+    if (!r.ok) throw 0; const j = await r.json(); sent += j.sent || 0; (j.gone || []).forEach(k => change("wps", k, { del: true })); if (!j.next) break; off = j.next; }
+  return sent; }
+function renderWp(){
+  const B = $("#wpBox"); B.hidden = !PUSH_URL; if (!PUSH_URL) { $("#ntfyAlt").open = true; return; }
+  const on = $("#wpOn"), off = $("#wpOff"), te = $("#wpTest"), st = $("#wpState"); let t = "", canOn = false;
+  if (!meOk()) t = "먼저 본인 확인을 해 주세요.";
+  else if (isIOS && !isStandalone()) t = "아이폰은 사파리에서 열고 [공유 → 홈 화면에 추가]로 설치한 뒤, 홈 화면의 25기 아이콘으로 열어야 알림을 켤 수 있어요. (iOS 16.4 이상)";
+  else if (!wpCan()) t = "이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬, 아이폰은 사파리로 열어 주세요.";
+  else if (Notification.permission === "denied") { t = "알림이 막혀 있어요. 휴대폰 설정 → 알림(또는 크롬 → 사이트 설정 → 알림)에서 이 앱을 허용한 뒤 다시 눌러 주세요."; canOn = true; }
+  else if (wpMine() && Notification.permission === "granted") t = "✅ 이 폰은 알림이 켜져 있어요. 공지·투표·후기 알림이 와요.";
+  else { t = "버튼을 누르고 '허용'을 고르면, 앱이 꺼져 있어도 알림이 와요. ntfy 앱은 필요 없어요."; canOn = true; }
+  st.textContent = t; const isOn = !!wpMine() && wpCan() && Notification.permission === "granted";
+  on.hidden = !canOn; te.hidden = !isOn; off.hidden = !isOn;
+}
+async function wpEnable(silent){
+  if (!wpCan() || !meOk()) return false;
+  try { const perm = silent ? Notification.permission : await Notification.requestPermission(); if (perm !== "granted") { if (!silent) $("#wpMsg").textContent = "허용해야 알림이 와요."; renderWp(); return false; }
+    const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(VAPID_PUB) });
+    const j = sub.toJSON(), cur = wpMine();
+    if (!cur || cur.sub.endpoint !== j.endpoint) change("wps", wpKey(), { m: meKey, sub: { endpoint: j.endpoint, keys: j.keys }, ua: (isIOS ? "iPhone" : /Android/.test(navigator.userAgent) ? "Android" : "PC") + (isStandalone() ? "·앱" : ""), c: Date.now(), del: false });
+    LS.set("sh-wp", 1); if (!silent) { $("#wpMsg").textContent = "알림을 켰어요."; toast("알림을 켰어요"); } renderWp(); return true;
+  } catch(e) { if (!silent) $("#wpMsg").textContent = "알림을 켜지 못했어요. 앱을 새로 고친 뒤 다시 눌러 주세요."; renderWp(); return false; } }
+$("#wpOn").onclick = () => { if (needMe()) return; wpEnable(false); };
+$("#wpOff").onclick = async () => { try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch(e) {}
+  change("wps", wpKey(), { del: true }); LS.set("sh-wp", 0); $("#wpMsg").textContent = "이 폰 알림을 껐어요."; renderWp(); };
+$("#wpTest").onclick = async () => { $("#wpMsg").textContent = "보내는 중…"; try { const n = await wpSend({ title: "📣 25기 알림 시험", message: `${memLabel(meKey)}님, 알림이 잘 와요!`, click: APP_URL }, [meKey]); $("#wpMsg").textContent = n > 0 ? "보냈어요. 몇 초 안에 알림이 와요." : "보내지 못했어요. 알림 끄기 → 켜기를 다시 해 주세요."; } catch(e) { $("#wpMsg").textContent = "보내지 못했어요. 인터넷을 확인해 주세요."; } };
+// 앱을 열 때: 전에 켜 둔 폰이면 구독이 살아 있는지 확인해서 다시 적어 둠
+setTimeout(() => { if (LS.get("sh-wp", 0) && meOk() && wpCan() && Notification.permission === "granted") wpEnable(true); }, 4000);
 // 2026-12-11: 원우마다 "내 채널"(TOPIC-원우id). 관리자가 골라서 보내는 알림은 이 채널로 감
 const myTopic = k => TOPIC + "-" + k;
 async function ntfyTo(k, o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ ...o, topic: myTopic(k) }) }); if (!r.ok) throw 0; return r.json(); }
-$("#pushOpen").onclick = () => { $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC;
+$("#pushOpen").onclick = () => { renderWp(); $("#wpMsg").textContent = ""; $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC;
   const ok = meOk(); $("#myTopicBox").hidden = !ok; $("#myTopicNo").hidden = ok;
   if (ok) { $("#myTopicName").textContent = myTopic(meKey); $("#myTopicLink").href = "ntfy://ntfy.sh/" + myTopic(meKey); }
   openSheet("pushSheet"); };
@@ -2218,7 +2275,7 @@ function renderBanner(){
   const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "이 알림 닫기"); x.onclick = () => { LS.set("sh-bann-x", p.id); renderBanner(); };
   B.append(d, x);
 }
-function renderPushAdmin(){ if (!$("#pPick").contains(document.activeElement)) renderPick();
+function renderPushAdmin(){ if (!$("#pPick").contains(document.activeElement)) renderPick(); if (PUSH_URL) $("#pNote").textContent = `앱에서 알림을 켠 원우 ${actMems().filter(wpOnFor).length}명에게는 폰으로 바로 가요(골라서 보내기 목록의 🔔 표시). ntfy를 구독한 원우에게도 가요. 둘 다 안 한 원우는 앱 첫 화면에서 봐요.`;
   const S = $("#pTo"); if (!S.contains(document.activeElement)) { const v = S.value; S.innerHTML = "";
     const add = (val, tx) => { const o = el("option", null, tx); o.value = val; S.append(o); };
     add("", "앱 첫 화면"); add("#s-next", "다음 모임"); add("#s-plan", "연간 일정"); add("#s-fee", "회비"); add("#s-mem", "원우");
@@ -2242,7 +2299,7 @@ function renderPick(){
   actMems().map(k => [k, memOf(k)]).filter(([, m]) => !q || (m.name + " " + (m.co || "")).includes(q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
     const lb = el("label", "pki" + (pSel.has(k) ? " on" : "")), i = el("input"); i.type = "checkbox"; i.checked = pSel.has(k);
     i.onchange = () => { if (i.checked) pSel.add(k); else pSel.delete(k); lb.classList.toggle("on", i.checked); $("#pkCnt").textContent = `${pSel.size}명 골랐어요`; $("#pSend").textContent = pSendLabel(); };
-    lb.append(i, el("b", null, m.name), el("span", null, m.co || "")); L.append(lb); });
+    lb.append(i, el("b", null, m.name), el("span", null, m.co || "")); if (PUSH_URL && wpOnFor(k)) { const bi = el("i", null, "🔔"); bi.title = "앱 알림 켬"; lb.append(bi); } L.append(lb); });
   L.scrollTop = sc; $("#pkCnt").textContent = `${pSel.size}명 골랐어요`;
 }
 $("#pkFind").oninput = renderPick;
@@ -2262,8 +2319,9 @@ $("#pSend").onclick = async () => {
     if (!sel) { await ntfyPub(o); change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, by: meKey, c: Date.now(), del: false }); toast("원우 모두에게 알림을 보냈어요"); }
     else { const L = [...pSel]; let ok = 0;
       for (let i = 0; i < L.length; i++) { btn.textContent = `보내는 중 ${i + 1}/${L.length}`; try { await ntfyTo(L[i], o); ok++; } catch(e) {} }
+      let wp = -1; try { wp = await wpSend(o, L); } catch(e) {}
       change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, for: L, by: meKey, c: Date.now(), del: false });
-      toast(ok === L.length ? `${L.length}명에게 알림을 보냈어요` : `${L.length}명 중 ${ok}명에게 보냈어요 (나머지는 앱 첫 화면에만)`); }
+      toast(wp >= 0 ? `${L.length}명에게 보냈어요 · 앱 알림 켠 ${L.filter(wpOnFor).length}명은 폰으로 바로 가요` : (ok === L.length ? `${L.length}명에게 알림을 보냈어요` : `${L.length}명 중 ${ok}명에게 보냈어요 (나머지는 앱 첫 화면에만)`)); }
     $("#pTitle").value = ""; $("#pMsg").value = "";
   } catch(e) { toast("알림을 못 보냈어요. 인터넷을 확인해 주세요"); }
   btn.disabled = false; btn.textContent = pSendLabel(); };
