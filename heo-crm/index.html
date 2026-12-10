@@ -127,6 +127,12 @@
   .help h3{font-size:15px;margin:18px 0 8px;white-space:nowrap}
   .help ol{margin:0;padding-left:20px}
   .help li{margin:6px 0}
+  .codebox{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .ccmsg{font-size:13px;min-height:18px;color:var(--danger);word-break:keep-all}
+  .ccmsg.ok{color:#1a7f4b}
+  .urow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .urow .em{flex:1 1 180px;min-width:0;overflow-wrap:anywhere;font-size:14px}
+  .urow .btn{white-space:nowrap}
   .help .tip{font-size:13px;background:var(--accent-soft);color:#1d3f8f;border-radius:10px;padding:10px 12px;margin:10px 0}
   .help .warn{font-size:13px;background:var(--warn-soft);color:#6b3a07;border-radius:10px;padding:10px 12px;margin:10px 0}
   .help b{white-space:nowrap}
@@ -255,6 +261,20 @@
     </div>
     <h3>보안</h3>
     <ol><li>접속 코드는 다른 사람에게 알려 주지 마세요. 코드만 있으면 고객 장부를 열 수 있습니다.</li><li>남의 기기나 공용 PC에서 썼다면 아래 <b>이 기기에서 로그아웃</b>을 눌러 주세요.</li></ol>
+    <h3>접속 코드 바꾸기</h3>
+    <div class="codebox">
+      <div class="f"><label for="ccCur">지금 쓰는 코드</label><input id="ccCur" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
+      <div class="f"><label for="ccNew">새 코드 (숫자 8자리)</label><input id="ccNew" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+      <div class="f"><label for="ccNew2">새 코드 한 번 더</label><input id="ccNew2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+      <button class="btn pri block" id="btnChangeCode">코드 바꾸기</button>
+      <div class="ccmsg" id="ccMsg"></div>
+    </div>
+    <div class="tip">바꾸면 이 기기는 그대로 쓰고, 다른 기기는 새 코드로 다시 들어가야 합니다. 바뀌었다는 알림 메일도 갑니다.</div>
+    <div id="adminCodes" class="hidden">
+      <h3>다른 사람 코드 새로 만들기 <small style="font-weight:400;color:var(--ink3)">(관리자)</small></h3>
+      <div id="adminList" class="codebox"></div>
+      <div class="tip">코드를 잊은 사람에게 새 코드를 만들어 줍니다. 그 사람의 기존 로그인은 모두 끊기니, 화면에 나온 새 코드를 직접 전해 주세요.</div>
+    </div>
     <button class="btn danger block" id="btnLogout" style="margin-top:14px">이 기기에서 로그아웃</button>
   </div>
 </div>
@@ -377,7 +397,7 @@ function boot(){
   $('loginBox').classList.add('hidden');
   busy(true,'불러오는 중');
   call('getBoot').then(function(b){
-    S.user=b.user;S.today=b.today;S.options=b.options;S.customers=b.customers;S.drafts=b.drafts;S.aiReady=b.aiReady;
+    S.user=b.user;S.isAdmin=!!b.isAdmin;S.today=b.today;S.options=b.options;S.customers=b.customers;S.drafts=b.drafts;S.aiReady=b.aiReady;
     $('hdrMeta').textContent=S.today.replace(/-/g,'.');
     $('cycleTxt').textContent=S.options.cycleYears;$('noticeTxt').textContent=S.options.noticeDays;
     buildChips();renderAll();busy(false);
@@ -401,6 +421,34 @@ function doLogout(){
   ask('이 기기에서 로그아웃할까요?\n다음에 열 때 접속 코드를 다시 입력합니다.','로그아웃').then(function(ok){if(!ok)return;
     var t=MEM_TOKEN||getToken();setToken('');MEM_TOKEN='';closePanel('pHelp');
     call('logout',t).catch(function(){});showLogin('로그아웃했습니다.')});
+}
+function changeCode(){
+  var cur=$('ccCur').value.replace(/[^0-9]/g,''),n1=$('ccNew').value.replace(/[^0-9]/g,''),n2=$('ccNew2').value.replace(/[^0-9]/g,''),m=$('ccMsg');
+  m.className='ccmsg';
+  if(cur.length!==8){m.textContent='지금 쓰는 코드 8자리를 입력해 주세요.';return}
+  if(n1.length!==8){m.textContent='새 코드는 숫자 8자리로 정해 주세요.';return}
+  if(n1!==n2){m.textContent='새 코드 두 칸이 서로 다릅니다.';return}
+  if(n1===cur){m.textContent='지금 코드와 같습니다. 다른 숫자로 정해 주세요.';return}
+  $('btnChangeCode').disabled=true;m.textContent='바꾸는 중…';
+  call('changeMyCode',cur,n1).then(function(r){
+    $('btnChangeCode').disabled=false;['ccCur','ccNew','ccNew2'].forEach(function(id){$(id).value=''});
+    m.className='ccmsg ok';m.textContent='코드를 바꿨습니다.'+(r&&r.signedOut?' 다른 기기 '+r.signedOut+'곳의 로그인을 끊었습니다.':'');toast('접속 코드를 바꿨습니다');
+  }).catch(function(e){$('btnChangeCode').disabled=false;m.textContent=errMsg(e)});
+}
+function loadAdminCodes(){
+  var box=$('adminCodes');if(!S.isAdmin){box.classList.add('hidden');return}
+  box.classList.remove('hidden');$('adminList').innerHTML='<div class="ccmsg" style="color:var(--ink3)">불러오는 중…</div>';
+  call('listCodeUsers').then(function(list){
+    $('adminList').innerHTML=list.map(function(u){return '<div class="urow"><div class="em">'+esc(u.user)+(u.me?' <small style="color:var(--ink3)">(나)</small>':'')+'</div><button class="btn" data-reset="'+esc(u.user)+'">새 코드 만들기</button></div>'}).join('');
+  }).catch(function(e){$('adminList').innerHTML='<div class="ccmsg">'+esc(errMsg(e))+'</div>'});
+}
+function resetCode(user){
+  ask(user+'\n\n이 사람의 접속 코드를 새로 만들까요?\n지금 코드와 그 사람의 기존 로그인은 모두 끊깁니다.','새 코드 만들기').then(function(ok){if(!ok)return;
+    busy(true,'코드 만드는 중');
+    call('resetUserCode',user).then(function(r){busy(false);
+      ask(r.user+'\n\n새 접속 코드: '+r.code+'\n\n이 코드를 그 사람에게 직접 전해 주세요. 이 창을 닫으면 다시 볼 수 없습니다.');
+    }).catch(function(e){busy(false);toast(errMsg(e))});
+  });
 }
 function renderAll(){renderToday();renderCustomers();renderDrafts()}
 
@@ -461,7 +509,7 @@ function renderCustomers(){
 
 /* ───────── 고객 상세 ───────── */
 function openPanel(id){$(id).classList.add('open');$(id).scrollTop=0;
-  if(id==='pHelp'){var ua=navigator.userAgent,k=/iPhone|iPad/.test(ua)?'iphone':(/Android/.test(ua)?'galaxy':'pc');var b=document.querySelector('[data-ht="'+k+'"]');if(b)b.click()}}
+  if(id==='pHelp'){$('ccMsg').textContent='';loadAdminCodes();var ua=navigator.userAgent,k=/iPhone|iPad/.test(ua)?'iphone':(/Android/.test(ua)?'galaxy':'pc');var b=document.querySelector('[data-ht="'+k+'"]');if(b)b.click()}}
 function closePanel(id){$(id).classList.remove('open')}
 function openCustomer(id){
   var c=S.customers.filter(function(x){return x.id===id})[0];if(!c)return;
@@ -935,6 +983,8 @@ document.addEventListener('click',function(e){
   if(t.closest('#btnHelp')){openPanel('pHelp');return}
   if(t.closest('#btnLogin')){doLogin();return}
   if(t.closest('#btnLogout')){doLogout();return}
+  if(t.closest('#btnChangeCode')){changeCode();return}
+  var rs=t.closest('[data-reset]');if(rs){resetCode(rs.getAttribute('data-reset'));return}
   var ht=t.closest('[data-ht]');if(ht){var k=ht.getAttribute('data-ht');document.querySelectorAll('#helpTabs .chip').forEach(function(b){b.classList.toggle('on',b===ht)});document.querySelectorAll('[data-hs]').forEach(function(d){d.classList.toggle('hidden',d.getAttribute('data-hs')!==k)});return}
   if(t.closest('#btnDoImport')){doImport();return}
   if(t.closest('#btnAnalyze')){analyze();return}
@@ -982,7 +1032,10 @@ var Mock=(function(){
   function find(id){return db.customers.filter(function(c){return c.id===id})[0]}
   function upsert(c){c.updatedAt=now();var i=db.customers.findIndex(function(x){return x.id===c.id});if(c.id&&i>=0)db.customers[i]=Object.assign({},db.customers[i],c);else{c.id=nid('C');c.createdAt=now();db.customers.unshift(c)}save();return find(c.id)}
   return {
-    getBoot:function(){return{user:'preview@sample',today:td(0),aiReady:true,
+    changeMyCode:function(cur,n){if(cur!=='12345670')throw new Error('지금 쓰는 코드가 맞지 않습니다. (미리보기 코드: 12345670)');return{ok:true,signedOut:0}},
+    listCodeUsers:function(){return[{user:'preview@sample',hasCode:true,me:true},{user:'jsukhuh13@gmail.com',hasCode:true,me:false}]},
+    resetUserCode:function(u){return{user:u,code:String(Math.floor(10000000+Math.random()*90000000))}},
+    getBoot:function(){return{user:'preview@sample',isAdmin:true,today:td(0),aiReady:true,
       options:{stages:['가망','상담','계약','출고','보유'],models:['A클래스','CLA','C클래스','E클래스','S클래스','CLE','GLA','GLB','GLC','GLE','GLS','G클래스','EQ 전기차','AMG','마이바흐'],sources:['전시장 방문','유튜브','소개','기존 고객','전화 문의','온라인'],grades:['A','B','C'],buyTypes:['일시불','할부','리스','렌트'],logTypes:['통화','방문','문자','견적','메모'],cycleYears:4,noticeDays:90},
       customers:db.customers,drafts:db.drafts}},
     saveCustomer:function(c){return upsert(c)},
