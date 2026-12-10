@@ -56,11 +56,16 @@ a{color:var(--sky)}
 .slogan .sl-s{font-size:13px;color:rgba(255,255,255,.82);margin-top:2px}
 @keyframes slup{0%{transform:translateY(.45em);opacity:0}100%{transform:translateY(0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.slogan .slp+.slp{animation:none}}
-.hero>.thbtn{position:absolute;top:14px;right:12px;z-index:6;display:flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 12px 6px 10px;font-size:13px;font-weight:700;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.hero>.thbtn:active{transform:scale(.95)}
-.hero .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:calc(100% - 96px)}
+.hero>.hbtns{position:absolute;top:14px;right:12px;z-index:6;display:flex;gap:6px;align-items:center}
+.hero .thbtn{display:flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 12px 6px 10px;font-size:13px;font-weight:700;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .thbtn:active{transform:scale(.95)}
+.hero .thbtn.rf{width:34px;height:34px;padding:0;justify-content:center;font-size:17px}
+.hero .thbtn.rf i{font-style:normal;line-height:1;display:inline-block}
+.hero .thbtn.rf.spin i{animation:spin .8s linear infinite}
+.hero .eyebrow{white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:calc(100% - 134px)}
+@media (max-width:400px){html.big .hero .eb1{display:none}}
 html.big .hero .eyebrow{letter-spacing:.05em}
-html[data-style="motion"] .hero>.thbtn{background:rgba(8,30,22,.45);border-color:rgba(255,255,255,.3)}
+html[data-style="motion"] .hero .thbtn{background:rgba(8,30,22,.45);border-color:rgba(255,255,255,.3)}
 .pills{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .pills span,.pills button{background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:4px 12px;font-size:13px;color:#fff}
 .pills b{font-family:var(--mono);font-weight:500}
@@ -180,6 +185,37 @@ button.bd:first-child{border-top:0}
 .post .tx{font-size:15px;white-space:pre-wrap;word-break:break-word}
 .post .st{color:#f2b233;letter-spacing:1px}
 .post .thumbs .th{width:96px;height:96px;cursor:zoom-in}
+.post .mine{font-size:12px;color:var(--pine);font-weight:600}
+.post .bact{display:flex;gap:6px;align-items:center}
+.post .lk{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:13px;color:var(--muted);white-space:nowrap}
+.post .lk.on{color:var(--rose);border-color:var(--rose);background:var(--rose-soft);font-weight:600}
+.post.anon .hd b{color:var(--muted)}
+.cmt b.op{color:var(--pine)}
+#bbsNew{margin:8px 0}
+details.actc{padding:0;margin-top:8px}
+details.actc summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:11px 14px}
+details.actc summary::-webkit-details-marker{display:none}
+details.actc summary>span{font-size:19px;text-align:center}
+details.actc summary b{display:block;font-weight:700;white-space:nowrap}
+details.actc summary small{display:block;color:var(--muted);font-size:12px}
+details.actc .ar{font-style:normal;color:var(--muted);font-size:20px;transition:transform .2s}
+details.actc[open] .ar{transform:rotate(90deg)}
+details.actc #actBody{padding:0 14px 12px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.actc .lab2{font-weight:700;font-size:13px;color:var(--muted);margin-bottom:2px}
+.actc .seer{display:flex;gap:6px;flex-wrap:wrap}
+.actc .seer span{border-radius:999px;padding:3px 10px;background:var(--ochre-soft);color:var(--ochre);font-weight:700;font-size:13px;white-space:nowrap}
+.actc .mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+.actc .mine div{background:var(--paper);border-radius:10px;padding:6px 8px;font-size:12.5px;color:var(--muted)}
+.actc .mine b{display:block;color:var(--ink);font-size:15px}
+.actc .rule{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px}
+.actc .actadm{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.actc .actgrid{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px;gap:6px 8px;align-items:center;font-size:13.5px}
+.actc .actgrid .h{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.actc .actgrid .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actc .actgrid input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:15px;background:var(--card);color:var(--ink);text-align:right}
+.actc .actgrid .cp{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted);white-space:nowrap}
+.actc .actgrid .na{color:var(--muted);text-align:center}
+.post .seen{font-size:12px;color:var(--ochre);font-weight:700;white-space:nowrap}
 .post .place{align-self:flex-start;border:0;background:var(--sky-soft);color:var(--sky);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:600}
 .del{align-self:flex-start;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:11px;padding:2px 8px;color:var(--muted)}
 .del[data-arm]{color:var(--rose);border-color:var(--rose)}
@@ -245,6 +281,17 @@ td.r,th.r{text-align:right;font-family:var(--mono)}
 .setlist small{display:block;color:var(--muted);font-size:12px}
 .setlist i{font-style:normal;color:var(--muted);font-size:20px}
 .setlist .adm b{color:var(--rose)}
+/* 2026-12-10: 설정 묶음 접기·펼치기 */
+details.sgrp{padding:0;margin-top:8px}
+details.sgrp summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:13px 16px}
+details.sgrp summary::-webkit-details-marker{display:none}
+details.sgrp summary .gi{font-size:20px;text-align:center}
+details.sgrp summary b{font-weight:700;display:block;font-size:15.5px;white-space:nowrap}
+details.sgrp summary small{display:block;color:var(--muted);font-size:12px}
+details.sgrp .ar{font-style:normal;color:var(--muted);font-size:20px;transition:transform .2s}
+details.sgrp[open] .ar{transform:rotate(90deg)}
+details.sgrp[open] summary{border-bottom:1px solid var(--line)}
+details.sgrp .setlist{padding:2px 16px 4px}
 .steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:14px}
 .topic{display:flex;gap:6px;align-items:center;margin-top:6px}
 .topic code{flex:1;background:var(--paper);border-radius:8px;padding:8px;font-family:var(--mono);font-size:14px;word-break:break-all}
@@ -510,7 +557,7 @@ html[data-style="bright"] .slogan .slp+.slp{background-image:linear-gradient(100
 html[data-style="bright"] .slogan .slp+.slp::after{-webkit-text-fill-color:#0e9c74}
 html[data-style="bright"] .slogan .sl-s{color:var(--muted)}
 html[data-style="bright"] .pills span,html[data-style="bright"] .pills button{background:rgba(255,255,255,.78);color:var(--ink);box-shadow:0 1px 3px rgba(200,90,110,.15)}
-html[data-style="bright"] .hero>.thbtn{background:#fff;color:#c2566d;border-color:#ffd0da;box-shadow:0 4px 12px -4px rgba(230,80,110,.35)}
+html[data-style="bright"] .hero .thbtn{background:#fff;color:#c2566d;border-color:#ffd0da;box-shadow:0 4px 12px -4px rgba(230,80,110,.35)}
 html[data-style="bright"] .bar{background:rgba(255,248,243,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html[data-style="bright"] .bar a{color:hsl(var(--h) 60% 32%);background:hsl(var(--h) 90% 95%);border-color:hsl(var(--h) 80% 88%)}
 html[data-style="bright"] .bar a.on{background:hsl(var(--h) 75% 55%);color:#fff;border-color:transparent;box-shadow:0 6px 14px -6px hsl(var(--h) 70% 50%)}
@@ -523,11 +570,11 @@ html[data-style="bright"] .bento .dd{background:linear-gradient(140deg,#ff7a6b,#
 html[data-style="brutal"] .slogan .sl-k{color:#111}
 html[data-style="brutal"] .slogan .sl-t{color:#111;background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:10px;padding:2px 12px 6px;text-shadow:none;margin-top:4px}
 html[data-style="brutal"] .slogan .sl-s{color:#111;font-weight:600;margin-top:8px}
-html[data-style="brutal"] .hero>.thbtn{background:#fff;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-style="brutal"] .hero .thbtn{background:#fff;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-style="minimal"] .slogan .sl-k,html[data-style="minimal"] .slogan .sl-s{color:var(--muted)}
 html[data-style="minimal"] .slogan .sl-t{color:var(--ink);text-shadow:none;box-shadow:inset 0 -.28em 0 #ffe066}
 html[data-style="minimal"][data-tone="dark"] .slogan .sl-t{box-shadow:inset 0 -.28em 0 #6b5a00}
-html[data-style="minimal"] .hero>.thbtn{background:transparent;color:var(--ink);border-color:var(--line)}
+html[data-style="minimal"] .hero .thbtn{background:transparent;color:var(--ink);border-color:var(--line)}
 html[data-style="clear"] .slogan .sl-t{color:#ffe14d;text-shadow:none}
 html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b5880f,0 3px 0 #9c7408,0 4px 0 #7e5d04,0 14px 24px rgba(0,0,0,.45)}
 
@@ -602,15 +649,15 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
   <header class="hero">
     <svg class="mt" viewBox="0 0 230 110" aria-hidden="true"><path d="M0 110 L60 30 L95 70 L135 10 L230 110Z" fill="#fff"/><path d="M120 30 L135 10 L150 32 L140 26 L132 34Z" fill="#1f5a43"/></svg>
     <div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <button type="button" class="thbtn" id="heroTheme" aria-label="화면 테마 바꾸기">🎨 테마</button>
-    <div class="eyebrow">SMART HUB · 25기 · 2027</div>
+    <div class="hbtns"><button type="button" class="thbtn rf" id="refresh" aria-label="새로고침" title="새로고침"><i>↻</i></button><button type="button" class="thbtn" id="heroTheme" aria-label="화면 테마 바꾸기">🎨 테마</button></div>
+    <div class="eyebrow"><span class="eb1">SMART HUB · </span>25기 · 2027</div>
     <h1>스마트허브 25기<br>2027 함께하는 1년</h1>
     <div class="slogan" id="slogan"><span class="sl-k">2027 캐치프레이즈</span><strong class="sl-t" id="slT"></strong><span class="sl-s" id="slS"></span></div>
     <div class="pills"><span id="ddPill">다음 모임 확인 중</span><button type="button" id="mePill">🙋 본인 확인</button><button type="button" id="bigPill">가 글씨 크게</button></div>
   </header>
 
   <nav class="bar" aria-label="바로가기">
-    <a href="#s-next" style="--h:150"><i>📌</i>다음 모임</a><a href="#s-plan" style="--h:210"><i>🗓️</i>연간 일정</a><a href="#s-rev" style="--h:340"><i>💬</i>후기·사진</a><a href="#s-fee" style="--h:40"><i>💰</i>회비</a><a href="#s-mem" style="--h:180"><i>👥</i>원우</a><a href="#s-quiz" style="--h:290"><i>🧠</i>퀴즈</a><a href="#s-ntc" id="navNtc" hidden style="--h:265"><i>📢</i>공지문</a><a href="#s-push" id="navPush" hidden style="--h:20"><i>🔔</i>알림</a><a href="#s-set" style="--h:0"><i>⚙️</i>설정</a><button type="button" class="refresh" id="refresh" style="--h:0"><i>↻</i>새로고침</button>
+    <a href="#s-next" style="--h:150"><i>📌</i>다음 모임</a><a href="#s-plan" style="--h:210"><i>🗓️</i>연간 일정</a><a href="#s-rev" style="--h:340"><i>💬</i>후기·사진</a><a href="#s-bbs" style="--h:20"><i>📝</i>게시판</a><a href="#s-fee" style="--h:40"><i>💰</i>회비</a><a href="#s-mem" style="--h:180"><i>👥</i>원우</a><a href="#s-quiz" style="--h:290"><i>🧠</i>퀴즈</a><a href="#s-ntc" id="navNtc" hidden style="--h:265"><i>📢</i>공지문</a><a href="#s-push" id="navPush" hidden style="--h:20"><i>🔔</i>알림</a><a href="#s-set" style="--h:0"><i>⚙️</i>설정</a>
   </nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="upd" id="upd" hidden><span>새 버전이 있어요</span><button type="button" id="updBtn">지금 적용</button></div>
@@ -647,6 +694,15 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
     <div id="revEv" class="card"><div id="boards"></div></div>
     <div id="revFeed" hidden><div class="fchips" id="fFilter"></div><div class="card"><div class="posts" id="feed"></div></div></div>
     <p class="s">올린 사진과 후기는 연말 <b>25기 1년 사진책</b>에 들어가요. 단체 사진은 꼭 한 장씩 올려 주세요!</p>
+  </section>
+
+  <section id="s-bbs">
+    <div class="sh"><h2>게시판</h2><small id="bbsCount"></small></div>
+    <div class="seg" id="bbsMode"><button type="button" data-m="free" aria-pressed="true">📝 자유게시판</button><button type="button" data-m="anon" aria-pressed="false">🎭 익명게시판</button></div>
+    <p class="s" id="bbsTip"></p>
+    <details class="card actc" id="actCard"><summary><span>🏅</span><div><b>활동점수</b><small id="actSum"></small></div><i class="ar">›</i></summary><div id="actBody"></div></details>
+    <button type="button" class="btn pri" id="bbsNew">✏️ 글쓰기</button>
+    <div class="card"><div class="posts" id="bbsList"></div></div>
   </section>
 
   <section id="s-fee">
@@ -740,20 +796,39 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 
   <section id="s-set">
     <div class="sh"><h2>설정</h2></div>
-    <div class="card setlist">
-      <button type="button" id="setMe"><span>🙋</span><div><b>내 정보</b><small id="setMeTx">휴대폰 뒷자리로 본인 확인</small></div><i>›</i></button>
-      <button type="button" id="setBig"><span>🔎</span><div><b>글씨 크게</b><small id="setBigTx">화면 글씨를 크게 봐요</small></div><i>›</i></button>
-      <button type="button" id="setTheme"><span>🎨</span><div><b>화면 테마</b><small id="setThemeTx">디자인 스타일 고르기</small></div><i>›</i></button>
-      <button type="button" id="pushOpen"><span>🔔</span><div><b>알림 받기</b><small>새 후기·공지 알림 (무료 앱 ntfy)</small></div><i>›</i></button>
-      <button type="button" id="setInst"><span>📲</span><div><b>앱으로 설치하기</b><small>홈 화면에 아이콘 만들기</small></div><i>›</i></button>
-      <a href="album.html"><span>📖</span><div><b>연말 1년 사진책</b><small>행사별 사진·후기로 책 만들기 (PC 권장)</small></div><i>›</i></a>
-      <button type="button" id="bakSave"><span>💾</span><div><b>전체 백업 저장</b><small>모든 기록을 파일 하나로 내려받기</small></div><i>›</i></button>
-      <label for="bakFile" style="all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)"><span style="font-size:20px;text-align:center">♻️</span><div><b style="font-weight:600;display:block">백업 불러오기</b><small style="display:block;color:var(--muted);font-size:12px">지운 것만 되살리고 지금 기록은 그대로 둬요</small></div><i style="font-style:normal;color:var(--muted);font-size:20px">›</i></label><input type="file" id="bakFile" accept=".json,application/json" hidden>
-      <button type="button" id="adminTgl" class="adm" hidden><span>🔑</span><div><b id="adminTglB">관리자 로그인</b><small id="adminTx">일정·장부·명단 고치기, 공지문·알림 보내기</small></div><i>›</i></button>
-      <button type="button" id="accTgl" hidden><span>🔐</span><div><b id="accTglB">운영진 장부 로그인</b><small id="accTx">회비·찬조·지출·경조사 적기</small></div><i>›</i></button>
-      <button type="button" id="setRefresh"><span>🔄</span><div><b>새로고침</b><small id="setVer"></small></div><i>›</i></button>
-      <button type="button" id="setOut"><span>🚪</span><div><b>나가기</b><small>다른 사람으로 다시 들어가기</small></div><i>›</i></button>
-    </div>
+    <p class="s">누르면 펼쳐지고, 다시 누르면 접혀요.</p>
+    <details class="card sgrp" name="sg" id="sgMe"><summary><span class="gi">🙋</span><div><b>내 정보 · 화면</b><small>내 정보, 글씨 크게, 화면 테마</small></div><i class="ar">›</i></summary>
+      <div class="setlist">
+        <button type="button" id="setMe"><span>🙋</span><div><b>내 정보</b><small id="setMeTx">휴대폰 뒷자리로 본인 확인</small></div><i>›</i></button>
+        <button type="button" id="setBig"><span>🔎</span><div><b>글씨 크게</b><small id="setBigTx">화면 글씨를 크게 봐요</small></div><i>›</i></button>
+        <button type="button" id="setTheme"><span>🎨</span><div><b>화면 테마</b><small id="setThemeTx">디자인 스타일 고르기</small></div><i>›</i></button>
+      </div>
+    </details>
+    <details class="card sgrp" name="sg" id="sgApp"><summary><span class="gi">📲</span><div><b>알림 · 설치</b><small>알림 받기, 앱으로 설치하기</small></div><i class="ar">›</i></summary>
+      <div class="setlist">
+        <button type="button" id="pushOpen"><span>🔔</span><div><b>알림 받기</b><small>새 후기·공지 알림 (무료 앱 ntfy)</small></div><i>›</i></button>
+        <button type="button" id="setInst"><span>📲</span><div><b>앱으로 설치하기</b><small>홈 화면에 아이콘 만들기</small></div><i>›</i></button>
+      </div>
+    </details>
+    <details class="card sgrp" name="sg" id="sgBak"><summary><span class="gi">📖</span><div><b>사진책 · 백업</b><small>연말 사진책, 전체 백업 저장·불러오기</small></div><i class="ar">›</i></summary>
+      <div class="setlist">
+        <a href="album.html"><span>📖</span><div><b>연말 1년 사진책</b><small>행사별 사진·후기로 책 만들기 (PC 권장)</small></div><i>›</i></a>
+        <button type="button" id="bakSave"><span>💾</span><div><b>전체 백업 저장</b><small>모든 기록을 파일 하나로 내려받기</small></div><i>›</i></button>
+        <label for="bakFile" style="all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)"><span style="font-size:20px;text-align:center">♻️</span><div><b style="font-weight:600;display:block">백업 불러오기</b><small style="display:block;color:var(--muted);font-size:12px">지운 것만 되살리고 지금 기록은 그대로 둬요</small></div><i style="font-style:normal;color:var(--muted);font-size:20px">›</i></label><input type="file" id="bakFile" accept=".json,application/json" hidden>
+      </div>
+    </details>
+    <details class="card sgrp" name="sg" id="sgAdm" hidden><summary><span class="gi">🔑</span><div><b>관리자 · 운영진</b><small>관리자 로그인, 운영진 장부 로그인</small></div><i class="ar">›</i></summary>
+      <div class="setlist">
+        <button type="button" id="adminTgl" class="adm" hidden><span>🔑</span><div><b id="adminTglB">관리자 로그인</b><small id="adminTx">일정·장부·명단 고치기, 공지문·알림 보내기</small></div><i>›</i></button>
+        <button type="button" id="accTgl" hidden><span>🔐</span><div><b id="accTglB">운영진 장부 로그인</b><small id="accTx">회비·찬조·지출·경조사 적기</small></div><i>›</i></button>
+      </div>
+    </details>
+    <details class="card sgrp" name="sg" id="sgEtc"><summary><span class="gi">🔄</span><div><b>새로고침 · 나가기</b><small>최신으로 맞추기, 다른 사람으로 들어가기</small></div><i class="ar">›</i></summary>
+      <div class="setlist">
+        <button type="button" id="setRefresh"><span>🔄</span><div><b>새로고침</b><small id="setVer"></small></div><i>›</i></button>
+        <button type="button" id="setOut"><span>🚪</span><div><b>나가기</b><small>다른 사람으로 다시 들어가기</small></div><i>›</i></button>
+      </div>
+    </details>
   </section>
 
   <footer>이 앱을 연 원우는 모두 같은 일정·참석·후기·장부를 몇 초 안에 같이 봐요. '(안)' 표시는 아직 확정되지 않은 초안이에요.</footer>
@@ -840,6 +915,18 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
     <small class="s" id="bdMsg"></small>
   </div>
   <div class="posts" id="bdPosts"></div>
+</div></div>
+<!-- 게시판 글쓰기 -->
+<div class="sheet" id="bbsSheet" role="dialog" aria-modal="true" aria-labelledby="bbsT"><div class="sheetin tall">
+  <div class="sh"><h2 id="bbsT">글쓰기</h2><button type="button" class="x" data-close="bbsSheet" aria-label="닫기">✕</button></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="who" id="bbsWho"></div>
+    <textarea id="bbsText" rows="6" maxlength="2000" aria-label="글 내용"></textarea>
+    <div class="thumbs" id="bbsPend"></div>
+    <div class="btns"><label class="btn" for="bbsFile">📷 사진 (최대 4장)</label><input type="file" id="bbsFile" accept="image/*" multiple hidden></div>
+    <button type="button" class="btn pri" id="bbsPost">올리기</button>
+    <small class="s" id="bbsMsg"></small>
+  </div>
 </div></div>
 <div class="sheet photo" id="phView" role="dialog" aria-modal="true"><img id="phImg" alt=""><button type="button" class="x" data-close="phView" aria-label="닫기">✕</button></div>
 
@@ -934,7 +1021,7 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.10-7";
+const APP_VER = "2026.12.10-9";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -963,7 +1050,7 @@ function toast(t){ const T = $("#toast"); T.textContent = t; T.classList.add("on
 function armed(btn, label, armLabel, fn){ btn.onclick = () => { if (btn.dataset.arm) { fn(); return; } btn.dataset.arm = 1; btn.textContent = armLabel; setTimeout(() => { delete btn.dataset.arm; btn.textContent = label; }, 2500); }; }
 
 // ---------- 공유 저장소 (합치기만 함: 데이터는 절대 지워지지 않고, 삭제는 del 표시) ----------
-const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {} });   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
+const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {} });   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
 const newer = (a,b) => !a ? b : !b ? a : ((b.at||0) > (a.at||0) ? b : a);
 const mm = (x,y) => { const o = {}; new Set([...Object.keys(x||{}), ...Object.keys(y||{})]).forEach(k => o[k] = newer((x||{})[k], (y||{})[k])); return o; };
 const kindsOf = (...ds) => [...new Set(ds.flatMap(d => Object.keys(d || {}).filter(k => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))))];
@@ -1326,6 +1413,163 @@ function renderFeed(){
   list.slice(0, feedN).forEach(([id, r]) => P.append(postEl(id, r, true)));
   if (list.length > feedN) { const m = el("button", "more", `더 보기 (${list.length - feedN}개 남음)`); m.type = "button"; m.onclick = () => { feedN += 20; renderFeed(); }; P.append(m); }
 }
+
+// ---------- 게시판 (2026-12-10: 자유게시판·익명게시판) ----------
+// bbs[글id] = { t: "free"|"anon", who(자유만), text, ph, pw, c, del }   bcm[댓글id] = { p: 글id, who(자유만), op(익명 글쓴이가 단 댓글이면 1), text, c, del }
+// blk["글id|원우id"] = { on: 1|0 } 공감. 익명 글·댓글에는 누가 썼는지 저장하지 않음 → 관리자도 모름.
+// 2026-12-10 고침: 익명 글·댓글은 aw(쓴 원우)를 저장함. 화면에는 "익명"으로만 보이고, 지난달 활동점수 1·2등(동점 포함)만 작성자를 봄.
+// 쓴 사람은 어느 폰에서든 자기 익명 글·댓글을 지울 수 있음(aw 기준). 관리자는 모두 지울 수 있지만 작성자는 못 봄
+// ---------- 활동점수 (한 달 단위, 한국 시간) ----------
+// 후기 10(사진 있으면 +3, 월 10개까지) · 게시글 5(월 20개까지) · 댓글 2(후기·게시판, 월 30개까지) · 공감 누르기 1(월 20번까지)
+// · 그 달 행사 참석 체크 5 · 그 달 퀴즈 최고 맞힌 수 × 3. 지운 글은 빠짐. qm["YYYY-MM|원우id"] = { best, n } 월별 퀴즈 기록
+// 기준 점수(기본값). 관리자가 활동점수 칸에서 고치면 cfg.act 에 저장되고 그 값이 우선함
+const ACT0 = { rev: 10, revPh: 3, post: 5, cmt: 2, like: 1, att: 5, quiz: 3 }, ACT_CAP0 = { rev: 10, post: 20, cmt: 30, like: 20 };
+const ACT_ROWS = [["rev", "✍️ 후기", "개", "rev"], ["revPh", "📷 후기 사진 덤", "", null], ["post", "📝 게시글", "개", "post"], ["cmt", "💬 댓글", "개", "cmt"], ["like", "❤️ 공감 누르기", "번", "like"], ["att", "🙋 행사 참석", "", null], ["quiz", "🧠 퀴즈 맞힌 수당", "", null]];
+const actCfg = () => { const c = (state.cfg || {}).act || {}, n = (v, d) => { v = Number(v); return Number.isFinite(v) && v >= 0 ? v : d; };
+  const A = {}, C = {}; Object.keys(ACT0).forEach(k => A[k] = n(c[k], ACT0[k])); Object.keys(ACT_CAP0).forEach(k => C[k] = n(c["cap_" + k], ACT_CAP0[k])); return { A, C }; };
+const ymOf = t => new Date((t || 0) + TZ*3600e3).toISOString().slice(0, 7);
+const thisYm = () => today().slice(0, 7);
+const prevYm = () => { const t = today(); let y = +t.slice(0, 4), m = +t.slice(5, 7) - 1; if (!m) { y--; m = 12; } return `${y}-${pad(m)}`; };
+const ymLabel = ym => `${+ym.slice(5, 7)}월`;
+function actScores(ym){
+  const S = {}, ok = k => { const m = memOf(k); return !!(m && !m.del && m.name); };
+  const row = k => S[k] || (S[k] = { rev: 0, revPh: 0, post: 0, cmt: 0, like: 0, att: 0, quiz: 0 });
+  Object.values(state.rev || {}).forEach(r => { if (r && !r.del && r.who && ok(r.who) && ymOf(r.c) === ym) { const o = row(r.who); o.rev++; if (r.ph && r.ph.length) o.revPh++; } });
+  Object.values(state.bbs || {}).forEach(x => { const w = x && (x.who || x.aw); if (w && !x.del && ok(w) && ymOf(x.c) === ym) row(w).post++; });
+  [state.cmt, state.bcm].forEach(K => Object.values(K || {}).forEach(c => { const w = c && (c.who || c.aw); if (w && !c.del && ok(w) && ymOf(c.c) === ym) row(w).cmt++; }));
+  Object.entries(state.blk || {}).forEach(([k, v]) => { const w = k.split("|")[1]; if (v && v.on && ok(w) && ymOf(v.at) === ym) row(w).like++; });
+  Object.entries(state.att || {}).forEach(([k, a]) => { const [eid, w] = k.split("|"); const e = evOf(eid); if (a && a.go === "y" && ok(w) && e && e.d && e.d.slice(0, 7) === ym) row(w).att++; });
+  Object.entries(state.qm || {}).forEach(([k, v]) => { const [m, w] = k.split("|"); if (v && m === ym && ok(w)) row(w).quiz = Math.max(row(w).quiz, v.best || 0); });
+  const { A: ACT, C: ACT_CAP } = actCfg();
+  const cap = (v, c) => c > 0 ? Math.min(v, c) : v;   // 한 달 최대 0 = 제한 없음
+  return Object.entries(S).map(([k, o]) => { const rv = cap(o.rev, ACT_CAP.rev);
+      const pts = rv*ACT.rev + Math.min(o.revPh, rv)*ACT.revPh + cap(o.post, ACT_CAP.post)*ACT.post + cap(o.cmt, ACT_CAP.cmt)*ACT.cmt + cap(o.like, ACT_CAP.like)*ACT.like + o.att*ACT.att + o.quiz*ACT.quiz;
+      return [k, pts, o]; }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1] || memLabel(a[0]).localeCompare(memLabel(b[0]), "ko"));
+}
+function anonSeers(){ const L = actScores(prevYm()); if (!L.length) return []; const cut = (L[1] || L[0])[1]; return L.filter(x => x[1] >= cut).map(x => x[0]); }
+let anonSee = false;
+function renderAct(){
+  const seers = anonSeers(); anonSee = meOk() && seers.includes(meKey);
+  const cur = actScores(thisYm()), myI = cur.findIndex(x => x[0] === meKey), my = myI >= 0 ? cur[myI] : null;
+  $("#actSum").textContent = (meOk() ? `${ymLabel(thisYm())} 내 점수 ${my ? my[1] : 0}점` + (my ? ` · ${myI + 1}등` : "") : `${ymLabel(thisYm())} 순위`) + (anonSee ? " · 👁 익명 작성자 보기 중" : "");
+  if (!$("#actCard").open) return;
+  const B = $("#actBody"), act = document.activeElement; if (act && B.contains(act) && act.tagName === "INPUT") return;
+  B.innerHTML = "";
+  const g1 = el("div"); g1.append(el("div", "lab2", `👁 익명 작성자를 볼 수 있는 원우 (${ymLabel(prevYm())} 1·2등)`));
+  const sr = el("div", "seer"); if (seers.length) seers.forEach(k => sr.append(el("span", null, memLabel(k)))); else sr.append(el("p", "s", `${ymLabel(prevYm())} 기록이 없어 이번 달은 아무도 볼 수 없어요.`)); g1.append(sr); B.append(g1);
+  if (my) { const g2 = el("div"); g2.append(el("div", "lab2", `${ymLabel(thisYm())} 내 점수`)); const o = my[2], M = el("div", "mine");
+    [["✍️ 후기", o.rev], ["📝 게시글", o.post], ["💬 댓글", o.cmt], ["❤️ 공감", o.like], ["🙋 참석", o.att], ["🧠 퀴즈", o.quiz]].forEach(([t, v]) => { const d = el("div", null, t); d.append(el("b", null, String(v))); M.append(d); });
+    g2.append(M); B.append(g2); }
+  const g3 = el("div"); g3.append(el("div", "lab2", `${ymLabel(thisYm())} 순위 (지금까지)`));
+  if (!cur.length) g3.append(el("p", "s", "아직 이번 달 점수가 없어요."));
+  cur.slice(0, 5).forEach(([k, v], i) => { const r = el("div", "rank"); r.append(el("i", null, String(i + 1)), el("span", null, memLabel(k)), el("b", null, v + "점")); g3.append(r); });
+  B.append(g3);
+  const { A: a, C: cp } = actCfg(), lim = (v, u) => v > 0 ? `, 한 달 ${v}${u}까지` : "";
+  const ul = el("ul", "rule"); [`후기 ${a.rev}점 (사진 있으면 +${a.revPh}${lim(cp.rev, "개")})`, `게시글 ${a.post}점 (자유·익명${lim(cp.post, "개")})`, `댓글 ${a.cmt}점 (후기·게시판${lim(cp.cmt, "개")})`, `공감 누르기 ${a.like}점${cp.like > 0 ? ` (한 달 ${cp.like}번까지)` : ""}`, `그 달 행사 참석 체크 ${a.att}점`, `그 달 퀴즈 최고 맞힌 수 × ${a.quiz}점`, "지난달 1·2등(동점이면 함께)이 이번 한 달 동안 익명 작성자를 봐요"].forEach(t => ul.append(el("li", null, t)));
+  B.append(ul);
+  if (admin) B.append(actAdminEl());
+}
+$("#actCard").addEventListener("toggle", renderAct);
+function actAdminEl(){
+  const { A, C } = actCfg(), box = el("div", "actadm"); box.append(el("div", "lab2", "🔑 점수 기준 고치기 (관리자)"));
+  const tb = el("div", "actgrid"); tb.append(el("span", "h", "항목"), el("span", "h", "점수"), el("span", "h", "한 달 최대"));
+  const inp = (v, key) => { const i = el("input"); i.type = "number"; i.inputMode = "numeric"; i.min = "0"; i.max = "999"; i.step = "1"; i.value = v; i.dataset.k = key; return i; };
+  ACT_ROWS.forEach(([k, label, unit, cap]) => { tb.append(el("span", "l", label), inp(A[k], k)); if (cap) { const w = el("label", "cp"); w.append(inp(C[cap], "cap_" + cap), document.createTextNode(unit)); tb.append(w); } else tb.append(el("span", "na", "—")); });
+  box.append(tb, el("p", "s", "한 달 최대를 0으로 두면 제한 없음. 바꾸면 지난달 순위(익명 작성자 보기 권한)도 새 기준으로 다시 계산돼요."));
+  const bt = el("div", "btns"), sv = el("button", "btn pri", "저장"), rs = el("button", "btn", "기본값으로"); sv.type = rs.type = "button";
+  sv.onclick = () => { const o = {}; let bad = false; box.querySelectorAll("input[data-k]").forEach(i => { const v = Number(i.value); if (i.value === "" || !Number.isFinite(v) || v < 0 || v > 999) bad = true; else o[i.dataset.k] = Math.round(v); });
+    if (bad) { toast("0 ~ 999 사이 숫자로 넣어 주세요"); return; } change("cfg", "act", o); toast("점수 기준을 바꿨어요"); renderAct(); };
+  armed(rs, "기본값으로", "한 번 더 누르면 기본값", () => { const o = {}; Object.keys(ACT0).forEach(k => o[k] = ACT0[k]); Object.keys(ACT_CAP0).forEach(k => o["cap_" + k] = ACT_CAP0[k]); change("cfg", "act", o); toast("기본값으로 돌렸어요"); renderAct(); });
+  bt.append(rs, sv); box.append(bt); return box;
+}
+let bbsMode = LS.get("sh-bbsmode", "free") === "anon" ? "anon" : "free", bbsN = 20, bbsPendL = [], bbsW = "free";
+const myAnon = () => LS.get("sh-myanon", []);
+const addMyAnon = id => { const a = myAnon(); a.push(id); LS.set("sh-myanon", a.slice(-1000)); };
+const bbsPosts = m => Object.entries(state.bbs || {}).filter(([,x]) => x && !x.del && x.t === m).sort((a, b) => (b[1].c||0) - (a[1].c||0));
+const bcmsFor = pid => Object.entries(state.bcm || {}).filter(([,x]) => x && !x.del && x.p === pid).sort((a, b) => (a[1].c||0) - (b[1].c||0));
+const likesOf = pid => Object.entries(state.blk || {}).filter(([k, v]) => v && v.on && k.startsWith(pid + "|")).length;
+const iLike = pid => { const v = (state.blk || {})[pid + "|" + meKey]; return !!(v && v.on); };
+const bbsMine = (id, x) => { const w = x.who || x.aw; return w ? (meOk() && w === meKey) : myAnon().includes(id); };
+document.querySelectorAll("#bbsMode button").forEach(b => b.onclick = () => { bbsMode = b.dataset.m; LS.set("sh-bbsmode", bbsMode); bbsN = 20; renderBbs(true); });
+function renderBbs(force){
+  document.querySelectorAll("#bbsMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === bbsMode));
+  const nf = bbsPosts("free").length, na = bbsPosts("anon").length;
+  $("#bbsCount").textContent = `자유 ${nf} · 익명 ${na}`;
+  renderAct();
+  $("#bbsTip").textContent = bbsMode === "anon" ? (anonSee ? "👁 지난달 활동점수 1·2등이라 이번 달은 익명 작성자가 보여요. 다른 사람에게 알리지 말아 주세요." : "이름 없이 '익명'으로 보여요. 지난달 활동점수 1·2등만 작성자를 볼 수 있어요. 서로 예의를 지켜 주세요.") : "이름이 보이는 게시판이에요. 소식·정보·사진을 편하게 나눠요.";
+  $("#bbsNew").textContent = bbsMode === "anon" ? "🎭 익명으로 글쓰기" : "✏️ 글쓰기";
+  const act = document.activeElement; if (!force && act && act.closest && act.closest("#bbsList")) return;
+  const L = bbsPosts(bbsMode), P = $("#bbsList"); P.innerHTML = "";
+  if (!L.length) { P.append(el("p", "s", bbsMode === "anon" ? "아직 익명 글이 없어요." : "아직 글이 없어요. 첫 글을 남겨 주세요!")); return; }
+  L.slice(0, bbsN).forEach(([id, x]) => P.append(bbsPostEl(id, x)));
+  if (L.length > bbsN) { const m = el("button", "more", `더 보기 (${L.length - bbsN}개 남음)`); m.type = "button"; m.onclick = () => { bbsN += 20; renderBbs(true); }; P.append(m); }
+}
+function bbsPostEl(id, x){
+  const an = x.t === "anon", d = el("div", "post" + (an ? " anon" : ""));
+  const hd = el("div", "hd"), l = el("span"); l.append(el("b", null, an ? "🎭 익명" : memLabel(x.who)));
+  if (an && bbsMine(id, x)) l.append(el("span", "mine", " · 내 글"));
+  else if (an && anonSee && x.aw) l.append(el("span", "seen", " · 👁 " + memLabel(x.aw)));
+  hd.append(l, el("span", null, tstr(x.c))); d.append(hd);
+  if (x.text) d.append(el("div", "tx", x.text));
+  if (x.ph && x.ph.length) { const th = el("div", "thumbs"); x.ph.forEach(pid => th.append(thumbEl(pid))); d.append(th); }
+  const ba = el("div", "bact"), n = likesOf(id), on = meOk() && iLike(id);
+  const lk = el("button", "lk" + (on ? " on" : ""), (on ? "❤️ 공감 " : "🤍 공감 ") + (n || "")); lk.type = "button"; lk.setAttribute("aria-pressed", on);
+  lk.onclick = () => { if (needMe()) return; change("blk", id + "|" + meKey, { on: iLike(id) ? 0 : 1 }); renderBbs(true); };
+  ba.append(lk);
+  if (bbsMine(id, x) || admin) { const del = el("button", "del", "삭제"); del.type = "button"; armed(del, "삭제", "한 번 더 누르면 삭제", () => { change("bbs", id, { del: true }); renderBbs(true); }); ba.append(del); }
+  d.append(ba, bbsCmtBlock(id, x)); return d;
+}
+const bcmDraft = {}, bcmOpen = new Set();
+function bbsCmtBlock(pid, post){
+  const an = post.t === "anon", box = el("div", "cmts");
+  bcmsFor(pid).forEach(([cid, c]) => { const row = el("div", "cmt");
+    row.append(el("b", an && c.op ? "op" : null, an ? (c.op ? "글쓴이" : "익명") + (anonSee && c.aw && c.aw !== meKey ? ` (👁 ${memLabel(c.aw)})` : "") : memLabel(c.who)), el("span", "ct", c.text), el("small", null, tstr(c.c)));
+    if (bbsMine(cid, c) || admin) { const x = el("button", "cx", "✕"); x.type = "button"; x.setAttribute("aria-label", "댓글 삭제"); armed(x, "✕", "삭제?", () => { change("bcm", cid, { del: true }); renderBbs(true); }); row.append(x); }
+    box.append(row); });
+  if (!(bcmOpen.has(pid) || bcmDraft[pid])) { const b = el("button", "cadd", "💬 댓글 달기"); b.type = "button"; b.onclick = () => { bcmOpen.add(pid); const nb = bbsCmtBlock(pid, post); box.replaceWith(nb); const i = nb.querySelector("input"); if (i) i.focus(); }; box.append(b); return box; }
+  const f = el("form", "cform"), i = el("input"); i.type = "text"; i.maxLength = 300; i.value = bcmDraft[pid] || ""; i.setAttribute("aria-label", "댓글");
+  i.placeholder = !meOk() ? "먼저 본인 확인을 해 주세요" : an ? "익명으로 댓글…" : `${memLabel(meKey)}(으)로 댓글…`;
+  i.oninput = () => { bcmDraft[pid] = i.value; }; const s2 = el("button", null, "등록"); s2.type = "submit"; f.append(i, s2);
+  f.onsubmit = ev => { ev.preventDefault(); const t = i.value.trim(); if (!t) return; if (needMe()) return;
+    const cid = uid("k"), o = { p: pid, text: t, c: Date.now() };
+    if (an) { if (bbsMine(pid, post)) o.op = 1; o.aw = meKey; addMyAnon(cid); } else o.who = meKey;
+    change("bcm", cid, o); delete bcmDraft[pid]; bcmOpen.delete(pid); i.blur(); renderBbs(true); };
+  box.append(f); return box;
+}
+function openBbsWrite(){ bbsW = bbsMode; bbsPendL = []; $("#bbsT").textContent = bbsW === "anon" ? "🎭 익명게시판 글쓰기" : "📝 자유게시판 글쓰기";
+  $("#bbsText").placeholder = bbsW === "anon" ? "이름 없이 올라가요. 하고 싶은 말, 건의, 칭찬 무엇이든" : "소식·정보·사진을 나눠 주세요";
+  $("#bbsText").value = LS.get("sh-bbsdraft-" + bbsW, ""); $("#bbsMsg").textContent = ""; renderBbsCompose(); openSheet("bbsSheet"); }
+function renderBbsCompose(){
+  const W = $("#bbsWho"); W.innerHTML = "";
+  if (!meOk()) { W.append(document.createTextNode("먼저 본인 확인을 해 주세요 ")); const b = el("button", null, "본인 확인"); b.type = "button"; b.onclick = showGate; W.append(b); }
+  else if (bbsW === "anon") W.append(el("b", null, "🎭 익명"), document.createTextNode("으로 보여요. 지난달 활동점수 1·2등만 작성자를 볼 수 있어요."));
+  else W.append(document.createTextNode("작성자 "), el("b", null, memLabel(meKey)));
+  const T = $("#bbsPend"); T.innerHTML = ""; bbsPendL.forEach((p, i) => { const d = el("div", "th"), im = el("img"); im.src = p.th; im.alt = "올릴 사진"; const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "사진 빼기"); x.onclick = () => { bbsPendL.splice(i, 1); renderBbsCompose(); }; d.append(im, x); T.append(d); });
+}
+$("#bbsNew").onclick = () => { if (needMe()) return; openBbsWrite(); };
+$("#bbsText").addEventListener("input", () => LS.set("sh-bbsdraft-" + bbsW, $("#bbsText").value));
+$("#bbsFile").onchange = async () => { const fs = [...$("#bbsFile").files].slice(0, 4 - bbsPendL.length); $("#bbsMsg").textContent = fs.length ? "사진 준비 중…" : "";
+  for (const f of fs) { try { const full = await shrink(f, 1600, 0.8), th = await shrink(f, 320, 0.7); bbsPendL.push({ full: full.d, th: th.d, w: full.w, h: full.h }); } catch(e) {} }
+  $("#bbsFile").value = ""; $("#bbsMsg").textContent = bbsPendL.length ? `사진 ${bbsPendL.length}장 준비됨 (최대 4장)` : ""; renderBbsCompose(); };
+$("#bbsPost").onclick = async () => {
+  const text = $("#bbsText").value.trim(); if (!text && !bbsPendL.length) { $("#bbsText").focus(); return; }
+  if (needMe()) return;
+  const btn = $("#bbsPost"); btn.disabled = true; btn.textContent = "올리는 중…";
+  try {
+    const ph = [], pw = [];
+    for (let i = 0; i < bbsPendL.length; i++) { $("#bbsMsg").textContent = `사진 올리는 중 ${i+1}/${bbsPendL.length}`; const pid = uid("");
+      await putText(TH(pid), bbsPendL[i].th); await putText(PH(pid), bbsPendL[i].full); phCache["t" + pid] = bbsPendL[i].th; phCache["p" + pid] = bbsPendL[i].full; ph.push(pid); pw.push([bbsPendL[i].w, bbsPendL[i].h]); }
+    const id = uid("g"), o = { t: bbsW, text, ph, pw, c: Date.now() };
+    if (bbsW === "anon") { o.aw = meKey; addMyAnon(id); } else o.who = meKey;
+    change("bbs", id, o); LS.set("sh-bbsdraft-" + bbsW, ""); $("#bbsText").value = ""; bbsPendL = [];
+    if (bbsMode !== bbsW) { bbsMode = bbsW; LS.set("sh-bbsmode", bbsMode); } bbsN = 20; renderBbs(true); closeSheet("bbsSheet"); toast("글을 올렸어요");
+    if (bbsW === "free") { try { ntfyPub({ title: "📝 자유게시판 새 글", message: `${memLabel(meKey)}: ${text ? text.slice(0, 80) : "📷 사진 " + ph.length + "장"}`, tags: ["memo"], click: APP_URL + "#s-bbs" }); } catch(err) {} }
+  } catch(e) { $("#bbsMsg").textContent = "올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. (글은 그대로 있어요)"; }
+  btn.disabled = false; btn.textContent = "올리기";
+};
+// 설정 묶음: 관리자·운영진 묶음은 안에 보이는 단추가 있을 때만
+function syncSetGroups(){ $("#sgAdm").hidden = $("#adminTgl").hidden && $("#accTgl").hidden; }
+if ("MutationObserver" in window) { const mo = new MutationObserver(syncSetGroups); ["#adminTgl", "#accTgl"].forEach(q => mo.observe($(q), { attributes: true, attributeFilter: ["hidden"] })); }
 
 // ---------- 회비 장부 ----------
 const pays = () => Object.entries(state.pay || {}).filter(([,p]) => p && !p.del && p.amt).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c||0) - (a[1].c||0));
@@ -1769,7 +2013,8 @@ function drawQuiz(){
       const last = qz.i + 1 >= items.length;
       const nx = el("button", "btn pri", last ? "결과 보기" : "다음 문제"); nx.type = "button";
       nx.onclick = () => { qz.i++; if (qz.i >= items.length) { qz.done = true; drawQuiz();
-          if (meOk()) { const prev = (state.qs || {})["all|" + meKey] || {}; change("qs", "all|" + meKey, { best: Math.max(prev.best || 0, qz.right), last: qz.right, total: items.length, n: (prev.n || 0) + 1 }); } }
+          if (meOk()) { const prev = (state.qs || {})["all|" + meKey] || {}; change("qs", "all|" + meKey, { best: Math.max(prev.best || 0, qz.right), last: qz.right, total: items.length, n: (prev.n || 0) + 1 });
+            const qk = ymOf(Date.now()) + "|" + meKey, pm = (state.qm || {})[qk] || {}; change("qm", qk, { best: Math.max(pm.best || 0, qz.right), n: (pm.n || 0) + 1 }); } }
         else drawQuiz(); };
       C.append(el("p", "s", ok ? "정답이에요." : `정답은 '${it.a}'예요.`), nx); };
     opts.append(b); });
@@ -1833,7 +2078,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); renderMembers(); renderNext(); renderPlan(); renderBoards(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento();
+  renderAdmin(); renderMembers(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups();
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
