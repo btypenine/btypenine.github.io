@@ -542,8 +542,18 @@ html[data-style="clear"] .bar a{color:var(--ink);background:var(--card);border:2
 html[data-style="clear"] .bar a.on{background:var(--ink);color:var(--paper)}
 html[data-style="clear"] .hero{border-bottom:3px solid var(--ink)}
 
+/* 2026-12-11 협회 전체 일정(보기만) */
+.assocbtn{width:100%;margin:10px 0 6px;white-space:nowrap}
+.assoc .asr{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.assoc .asr .dt{text-align:center;background:var(--paper);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:3px 0;line-height:1.15}
+.assoc .asr .dt b{display:block;font-size:16px;font-family:var(--mono);font-weight:500}
+.assoc .asr .dt small{font-size:11px}
+.assoc .asr > div:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.assoc .asr small{color:var(--muted);font-size:13px}
+.assoc .asr .amemo{color:var(--ochre)}
+.assoc .asr.past{opacity:.55}
+.assoc .mhd{font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 2px}
 /* 2026-12-11 협회 행사·공개 범위 */
-.planf{margin:0 0 8px}
 .seg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:12px}
 .seg4 button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg4 button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600}
@@ -798,10 +808,11 @@ details.art summary span:nth-child(2){word-break:keep-all}
   <section id="s-plan">
     <div class="sh"><h2>연간 일정</h2><small id="planNote">눌러서 자세히 · 참석 체크</small></div>
     <button type="button" class="remlink" id="remLink">🔔 일정 알림 받기 · 언제 받을지 고르기</button>
-    <div class="seg3 planf" id="planF"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="own" aria-pressed="false">25기 모임</button><button type="button" data-f="org" aria-pressed="false">협회 행사</button></div>
     <div class="card" id="plan"></div>
     <p class="s" id="planTx"></p>
     <button type="button" class="btn pri" id="evAdd" hidden>＋ 행사 추가</button>
+    <button type="button" class="btn assocbtn" id="assocBtn" aria-expanded="false">📋 협회 전체 일정 펼쳐 보기 (2027)</button>
+    <div class="card assoc" id="assocList" hidden></div>
     <p class="s" id="evAddTip" hidden>관리자 전용: ＋ 행사 추가로 새 행사를 넣고, 목록에서 행사를 눌러 ✏️ 고치기로 바꾸거나 지울 수 있어요.</p>
   </section>
 
@@ -1218,7 +1229,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-7";
+const APP_VER = "2026.12.11-9";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1516,15 +1527,14 @@ function renderNext(){
 }
 function renderPlan(){
   const P = $("#plan"); P.innerHTML = ""; const nx = nextEv(); let lastM = "";
-  const V = visEvs(), VF = V.filter(e => planF === "own" ? !e.org : planF === "org" ? !!e.org : true);
-  $("#planF").hidden = !V.some(e => e.org);
+  const VF = visEvs();
   VF.forEach(e => { const m = e.d.slice(0, 7); if (m !== lastM) { P.append(el("div", "mon", `${+m.slice(5)}월`)); lastM = m; }
     const b = el("button", "evr" + (evEnd(e) < today() ? " past" : "") + (nx && nx.id === e.id ? " nx" : "")); b.type = "button";
     const dt = el("span", "dt"); dt.append(el("b", null, String(+e.d.slice(8))), el("small", null, wk(e.d) + (e.d2 ? "~" : "")));
     const tt = el("span", "tt"); const tb = el("b", null, wj(e.title)); if (e.draft) tb.append(el("span", "draft", "(안)")); if (e.org) tb.append(el("span", "tagA", "협회")); if (audIds(e)) tb.append(el("span", "tagL", "🔒 " + audLabel(e))); tt.append(tb, el("small", null, [e.t, e.place].filter(Boolean).join(" · ") || "장소·시간 추후 안내"));
     const A = attOf(e.id), n = revsFor(e.id).length; const ct = el("span", "ct", (A.yes.length ? `✅${A.yes.length + A.fam}` : "") + (n ? ` 💬${n}` : ""));
     b.append(dt, tt, ct); b.onclick = () => openEv(e.id); P.append(b); });
-  if (!VF.some(e => evEnd(e) >= today())) P.append(el("p", "s", planF === "own" ? "앞으로 잡힌 25기 모임이 없어요. 정해지면 여기에 올라와요." : "앞으로 잡힌 행사가 없어요. 정해지면 여기에 올라와요."));
+  if (!VF.some(e => evEnd(e) >= today())) P.append(el("p", "s", "앞으로 잡힌 행사가 없어요. 정해지면 여기에 올라와요."));
   $("#evAdd").hidden = !admin; $("#evAddTip").hidden = !admin;
 }
 let curEv = null;
@@ -1552,8 +1562,16 @@ const audLabel = e => { const a = audOf(e); return a === "sel" ? `${audIds(e).le
 const canSee = e => { const L = audIds(e); return !L || (meOk() && (isAdminMem(meKey) || L.includes(meKey))); };
 const visEvs = () => evs().filter(canSee);
 const opsOn = e => e.ops === undefined || e.ops === "" ? !e.org : !!+e.ops;
-let planF = LS.get("sh-planf", "all");
-document.querySelectorAll("#planF button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.f === planF); b.onclick = () => { planF = b.dataset.f; LS.set("sh-planf", planF); document.querySelectorAll("#planF button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderPlan(); }; });
+// 협회 전체 일정(ASSOC27): 보기만 하는 목록. 알림·참석·후기와 안 엮임 (2026-12-11)
+function renderAssoc(){
+  const B = $("#assocList"); B.innerHTML = ""; const L = (typeof ASSOC27 !== "undefined" ? ASSOC27 : []); let lastM = "";
+  B.append(el("p", "s", "(사)스마트허브경영자협회 2027 행사 계획(협회 2026.11.6 작성)이에요. 협회 사정에 따라 바뀔 수 있고, 앱 알림은 가지 않아요."));
+  L.forEach(a => { const mo = +a.d.slice(5, 7); if (mo + "" !== lastM) { lastM = mo + ""; B.append(el("div", "mhd", mo + "월")); }
+    const r = el("div", "asr" + (( a.d2 || a.d) < today() ? " past" : "")), dt = el("div", "dt"); dt.append(el("b", null, +a.d.slice(8, 10) + (a.d2 ? "~" + +a.d2.slice(8, 10) : "")), el("small", null, "일월화수목금토"[new Date(a.d + "T00:00:00").getDay()]));
+    const tt = el("div"); tt.append(el("b", null, wj(a.title)), el("small", null, [a.t, a.place, a.host ? "주관 " + a.host : ""].filter(Boolean).join(" · ") || "시간·장소 미정")); if (a.memo) tt.append(el("small", "amemo", "※ " + a.memo));
+    r.append(dt, tt); B.append(r); });
+}
+$("#assocBtn").onclick = () => { const B = $("#assocList"), open = B.hidden; B.hidden = !open; $("#assocBtn").setAttribute("aria-expanded", open); $("#assocBtn").textContent = open ? "📋 협회 전체 일정 접기" : "📋 협회 전체 일정 펼쳐 보기 (2027)"; if (open) renderAssoc(); };
 // 고치기 창
 let fAud = "all"; const fAudSel = new Set();
 function renderAudEd(){
