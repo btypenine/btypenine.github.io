@@ -542,6 +542,39 @@ html[data-style="clear"] .bar a{color:var(--ink);background:var(--card);border:2
 html[data-style="clear"] .bar a.on{background:var(--ink);color:var(--paper)}
 html[data-style="clear"] .hero{border-bottom:3px solid var(--ink)}
 
+/* 2026-12-11 협회 행사·공개 범위 */
+.planf{margin:0 0 8px}
+.seg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.seg4 button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg4 button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600}
+@media (max-width:380px){.seg4{grid-template-columns:1fr 1fr}}
+.audbox{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:10px;margin:4px 0}
+#fAudFind{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px;background:var(--card);color:var(--ink)}
+#fAudList{max-height:200px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px;margin:6px 0}
+#fAudList label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;white-space:nowrap;overflow:hidden}
+#fAudList label.on{border-color:var(--pine);background:var(--pine-soft)}
+.tagA{display:inline-block;font-size:11px;font-weight:700;color:var(--sky,#3b6ea8);border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tagL{display:inline-block;font-size:11px;color:var(--muted);margin-left:6px;vertical-align:2px;white-space:nowrap}
+/* 2026-12-11 일정 알림 */
+.remBox{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.remBox>b{font-size:16px}
+.remchips{display:flex;flex-wrap:wrap;gap:6px}
+.remchips label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;white-space:nowrap;background:var(--card)}
+.remchips label.on{border-color:var(--pine);background:var(--pine-soft);font-weight:600}
+.remchips input{width:17px;height:17px;margin:0;accent-color:var(--pine)}
+.remlink{border:1px dashed var(--line);background:none;color:var(--muted);border-radius:12px;padding:8px 12px;font-size:13.5px;margin:0 0 8px;width:100%;text-align:left}
+.opstasks{display:flex;flex-direction:column;gap:6px}
+.opstasks .otr{display:grid;grid-template-columns:64px 88px 1fr 34px;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px}
+.opstasks .otr input[type=text]{grid-column:1 / -1;grid-row:2}
+.opstasks .otr button{grid-column:4;grid-row:1}
+#opsCard .btns .btn{white-space:nowrap}
+.opstasks input,.opstasks select{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 6px;font-size:14.5px;background:var(--card);color:var(--ink)}
+.opstasks button{border:1px solid var(--line);background:var(--card);border-radius:8px;height:34px}
+.opsto details summary,#opsCard details summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:4px 0}
+#opsToList{max-height:220px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px;margin:6px 0}
+#opsToList label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;white-space:nowrap}
+.opsnext{display:flex;flex-direction:column;gap:4px;font-size:13.5px;margin-top:6px}
+.opsnext div{border-left:3px solid var(--ochre);padding:2px 8px}
 /* 2026-12-11 웹 푸시 */
 .wpbox{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .wpbox>b{font-size:16px}
@@ -764,6 +797,8 @@ details.art summary span:nth-child(2){word-break:keep-all}
 
   <section id="s-plan">
     <div class="sh"><h2>연간 일정</h2><small id="planNote">눌러서 자세히 · 참석 체크</small></div>
+    <button type="button" class="remlink" id="remLink">🔔 일정 알림 받기 · 언제 받을지 고르기</button>
+    <div class="seg3 planf" id="planF"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="own" aria-pressed="false">25기 모임</button><button type="button" data-f="org" aria-pressed="false">협회 행사</button></div>
     <div class="card" id="plan"></div>
     <p class="s" id="planTx"></p>
     <button type="button" class="btn pri" id="evAdd" hidden>＋ 행사 추가</button>
@@ -999,6 +1034,15 @@ details.art summary span:nth-child(2){word-break:keep-all}
   <label class="fld">참석 마감일<input type="date" id="fRsvp"></label>
   <label class="fld">한 줄 메모 (공지 끝에 붙음)<input type="text" id="fMemo" maxlength="80" placeholder="예: 맥주 1병이 5병 되는 '오병이요' 기적의 산악회"></label>
   <label class="chkrow"><input type="checkbox" id="fDraft"> 아직 초안 (안) 표시</label>
+  <div class="audbox">
+    <label class="chkrow"><input type="checkbox" id="fOrg"> 협회 행사입니다 (25기가 주관하지 않음)</label>
+    <label class="fld" id="fHostL">주관<input type="text" id="fHost" maxlength="30" placeholder="예: 산단공·공동주관"></label>
+    <div class="fld">누구에게 보일까요?<div class="seg4" id="fAud"><button type="button" data-a="all">원우 모두</button><button type="button" data-a="staff">운영진 3명</button><button type="button" data-a="off">임원진</button><button type="button" data-a="sel">골라서</button></div></div>
+    <small class="s" id="fAudTx"></small>
+    <div id="fAudPick" hidden><input type="search" id="fAudFind" placeholder="이름·회사 찾기"><div class="pkl" id="fAudList"></div><div class="btns"><button type="button" class="btn sm" id="fAudOff">＋ 임원</button><button type="button" class="btn sm" id="fAudNone">모두 해제</button></div></div>
+    <label class="chkrow" id="fGrpL" hidden><input type="checkbox" id="fGrp"> <span id="fGrpTx"></span></label>
+    <label class="chkrow"><input type="checkbox" id="fOps"> 운영진 실무 알림(예약·공지 할 일)을 보냅니다</label>
+  </div>
   <div class="btns"><button type="button" class="btn warn" id="fDel" hidden>행사 삭제</button><button type="button" class="btn" data-close="edSheet">취소</button><button type="button" class="btn pri" id="fSave">저장</button></div>
 </div></div>
 
@@ -1063,6 +1107,12 @@ details.art summary span:nth-child(2){word-break:keep-all}
     <div class="btns"><button type="button" class="btn pri" id="wpOn">🔔 알림 켜기</button><button type="button" class="btn" id="wpTest" hidden>나에게 시험 알림</button><button type="button" class="btn" id="wpOff" hidden>이 폰 알림 끄기</button></div>
     <small class="s" id="wpMsg"></small>
   </div>
+  <div class="card remBox" id="remBox">
+    <b>📅 모임 일정 알림</b>
+    <small class="s">모임마다 언제 알려 드릴까요? 여러 개 고를 수 있어요. 알림은 그날 아침 8시쯤 와요. 나에게 보이는 일정(협회 행사 포함)만 알려 드려요.</small>
+    <div class="remchips" id="remChips"></div>
+    <small class="s" id="remMsg"></small>
+  </div>
   <details class="ntfyalt" id="ntfyAlt"><summary>다른 방법: ntfy 앱으로 받기</summary>
   <p class="s">앱이 꺼져 있어도 새 후기·공지 알림이 오도록 무료 알림 앱 'ntfy'를 써요. 한 번만 설정하면 돼요.</p>
   <ol class="steps">
@@ -1124,6 +1174,17 @@ details.art summary span:nth-child(2){word-break:keep-all}
       <div class="addrow" style="margin-top:8px"><select id="admPick" aria-label="관리자로 추가할 원우"></select><button type="button" id="admAdd">추가</button></div></div>
     <div class="card"><span class="lab">장부 입력 운영진</span><small class="s" style="display:block;margin:2px 0 6px">관리자 비밀번호 없이, 본인 확인만으로 회비·찬조·지출·경조사를 적을 수 있는 원우예요. 자기가 적은 것만 지울 수 있어요.</small><div id="accList"></div>
       <div class="addrow" style="margin-top:8px"><select id="accPick" aria-label="장부 입력 운영진으로 추가할 원우"></select><button type="button" id="accAdd">추가</button></div></div>
+    <div class="card stack" id="opsCard"><span class="lab">📋 운영진 실무 알림</span>
+      <small class="s">25기 모임마다 정한 날 아침 8시쯤, 받는 운영진 폰으로 할 일을 알려 줘요. 협회 행사는 기본으로 빠져요(행사 고치기에서 켤 수 있음). 앱에서 알림을 켠 폰만 받아요.</small>
+      <label class="chkrow"><input type="checkbox" id="opsOn"> 실무 알림을 보냅니다</label>
+      <div class="opsto"><b>받는 운영진</b> <span id="opsToTx"></span>
+        <details><summary>받는 사람 고르기</summary><div class="pkl" id="opsToList"></div><button type="button" class="btn sm" id="opsToDef">기본(관리자 + 장부 운영진)으로</button></details></div>
+      <b>할 일 (행사 기준 며칠 전·후)</b>
+      <div id="opsTasks" class="opstasks"></div>
+      <div class="btns"><button type="button" class="btn" id="opsAdd">＋ 할 일</button><button type="button" class="btn" id="opsReset">기본값</button><button type="button" class="btn pri" id="opsSave">저장</button></div>
+      <small class="s" id="opsMsg"></small>
+      <details><summary>다가오는 실무 알림 보기 (2주)</summary><div id="opsNext" class="opsnext"></div></details>
+    </div>
     <div class="card stack"><span class="lab">관리자 비밀번호 바꾸기</span>
       <label class="fld">새 비밀번호 (6자 이상)<input type="password" class="pwin" id="aNew" maxlength="40" autocomplete="new-password"></label>
       <label class="fld">한 번 더<input type="password" class="pwin" id="aNew2" maxlength="40" autocomplete="new-password"></label>
@@ -1157,7 +1218,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-6";
+const APP_VER = "2026.12.11-7";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1186,7 +1247,7 @@ function toast(t){ const T = $("#toast"); T.textContent = t; T.classList.add("on
 function armed(btn, label, armLabel, fn){ btn.onclick = () => { if (btn.dataset.arm) { fn(); return; } btn.dataset.arm = 1; btn.textContent = armLabel; setTimeout(() => { delete btn.dataset.arm; btn.textContent = label; }, 2500); }; }
 
 // ---------- 공유 저장소 (합치기만 함: 데이터는 절대 지워지지 않고, 삭제는 del 표시) ----------
-const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {}, poll: {}, vote: {}, wps: {} });   // 2026-12-11: wps 웹 푸시 구독   // 2026-12-11: poll 투표, vote 표   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
+const EMPTY = () => ({ ev: {}, att: {}, mem: {}, rev: {}, cmt: {}, pay: {}, off: {}, doc: {}, qz: {}, qs: {}, todo: {}, adm: {}, cfg: {}, push: {}, acc: {}, gj: {}, opw: {}, bbs: {}, bcm: {}, blk: {}, qm: {}, poll: {}, vote: {}, wps: {}, rem: {} });   // 2026-12-11: rem 원우별 일정 알림 고르기   // 2026-12-11: wps 웹 푸시 구독   // 2026-12-11: poll 투표, vote 표   // 2026-12-10: bbs 게시글, bcm 게시판 댓글, blk 공감   // adm 관리자 명단 변경분, cfg 관리자 비밀번호(해시), push 보낸 알림
 const newer = (a,b) => !a ? b : !b ? a : ((b.at||0) > (a.at||0) ? b : a);
 const mm = (x,y) => { const o = {}; new Set([...Object.keys(x||{}), ...Object.keys(y||{})]).forEach(k => o[k] = newer((x||{})[k], (y||{})[k])); return o; };
 const kindsOf = (...ds) => [...new Set(ds.flatMap(d => Object.keys(d || {}).filter(k => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))))];
@@ -1205,10 +1266,11 @@ async function readServer(){
   const t = await r.text(); if (!t.trim()) return {};
   return parse(t);                                      // 깨진 문서면 throw → 쓰지 않음
 }
+let pulledOnce = false;   // 2026-12-11: 서버를 한 번 읽은 뒤에만 일정 목록(cfg.sched)을 적음(옛 정보로 덮어쓰지 않게)
 async function pull(){
   try { const srv = await readServer();
     remote = mmAll(seen, srv); seen = remote; LS.set("sh-seen", seen); keepSnap(seen);
-    online = true; merge(); renderAll();
+    online = true; pulledOnce = true; merge(); renderAll();
     if (countAll(mmAll(EMPTY(), srv)) < countAll(seen) || pending) { pending = true; setTimeout(push, 400); }   // 서버에 빠진 게 있으면 자동 복구
   } catch(e) { online = false; syncText(); }
 }
@@ -1402,7 +1464,7 @@ const evs = () => { const o = {}; EV0.forEach(e => o[e.id] = { ...e }); Object.e
   return Object.values(o).filter(e => !e.del && e.d).sort((a, b) => a.d.localeCompare(b.d)); };
 const evOf = id => evs().find(e => e.id === id);
 const evEnd = e => e.d2 || e.d;
-const nextEv = () => evs().find(e => evEnd(e) >= today());
+const nextEv = () => visEvs().find(e => evEnd(e) >= today());
 const evDate = e => e.d2 && e.d2 !== e.d ? `${mdw(e.d)} ~ ${mdw(e.d2)}` : mdw(e.d);
 const attOf = id => { const L = Object.entries(state.att || {}).filter(([k, a]) => k.startsWith(id + "|") && a && memOf(k.split("|")[1]) && !memOf(k.split("|")[1]).del).map(([k, a]) => ({ m: k.split("|")[1], ...a }));
   // 미리 받은 명단(att0): 본인이 따로 누르기 전까지 참석으로 셈
@@ -1413,7 +1475,7 @@ const attOf = id => { const L = Object.entries(state.att || {}).filter(([k, a]) 
 const myAtt = id => (state.att || {})[id + "|" + meKey] || attOf(id).all.find(a => a.m === meKey) || {};
 function infoRows(e){
   const g = el("div", "info"); const add = (i, t) => { if (!t) return; g.append(el("i", null, i), el("span", null, t)); };
-  add("📅", evDate(e) + (e.t ? " · " + e.t : "")); add("📍", e.place); add("📝", e.plan); add("🍽️", e.meal); add("💰", e.fee ? "참가비 " + e.fee : ""); add("🚩", e.meet); add("🚗", e.park); add("🎒", e.prep);
+  add("📅", evDate(e) + (e.t ? " · " + e.t : "")); add("📍", e.place); add("📝", e.plan); add("🍽️", e.meal); add("💰", e.fee ? "참가비 " + e.fee : ""); add("🚩", e.meet); add("🚗", e.park); add("🎒", e.prep); add("🏛️", e.org ? "협회 행사" + (e.host ? " · 주관 " + e.host : "") : ""); add("🔒", audIds(e) ? "일부 공개 · " + audLabel(e) + (isAdminMem(meKey) ? ` (${audIds(e).map(memLabel).join(", ")})` : "") : "");
   (e.maps || []).forEach(mp => { const s = el("span", "mapr"); s.append(el("b", null, mp.n), el("small", null, mp.a)); const a = el("a", "maplink", "네이버 지도 열기 ›"); a.href = mp.u; a.target = "_blank"; a.rel = "noopener"; s.append(a); g.append(el("i", null, "🗺️"), s); });
   return g;
 }
@@ -1445,7 +1507,7 @@ function renderNext(){
     $("#ddPill").textContent = "다음 일정 준비 중"; return; }
   const dd = dDiff(e.d), ddTx = dd > 0 ? `D-${dd}` : dd === 0 ? "오늘!" : "진행 중";
   N.append(el("span", "dd" + (dd <= 0 ? " today" : ""), ddTx));
-  const h = el("h3", null, wj(e.title)); if (e.draft) h.append(el("span", "draft", "(안)")); N.append(h, infoRows(e));
+  const h = el("h3", null, wj(e.title)); if (e.draft) h.append(el("span", "draft", "(안)")); if (e.org) h.append(el("span", "tagA", "협회")); N.append(h, infoRows(e));
   if (e.memo) N.append(el("p", "s", e.memo));
   N.append(attBlock(e));
   const b = el("div", "btns"); b.style.marginTop = "10px"; const rb = el("button", "btn", "✍️ 후기쓰기 " + (revsFor(e.id).length || "")); rb.type = "button"; rb.onclick = () => openBoard(e.id);
@@ -1454,13 +1516,15 @@ function renderNext(){
 }
 function renderPlan(){
   const P = $("#plan"); P.innerHTML = ""; const nx = nextEv(); let lastM = "";
-  evs().forEach(e => { const m = e.d.slice(0, 7); if (m !== lastM) { P.append(el("div", "mon", `${+m.slice(5)}월`)); lastM = m; }
+  const V = visEvs(), VF = V.filter(e => planF === "own" ? !e.org : planF === "org" ? !!e.org : true);
+  $("#planF").hidden = !V.some(e => e.org);
+  VF.forEach(e => { const m = e.d.slice(0, 7); if (m !== lastM) { P.append(el("div", "mon", `${+m.slice(5)}월`)); lastM = m; }
     const b = el("button", "evr" + (evEnd(e) < today() ? " past" : "") + (nx && nx.id === e.id ? " nx" : "")); b.type = "button";
     const dt = el("span", "dt"); dt.append(el("b", null, String(+e.d.slice(8))), el("small", null, wk(e.d) + (e.d2 ? "~" : "")));
-    const tt = el("span", "tt"); const tb = el("b", null, wj(e.title)); if (e.draft) tb.append(el("span", "draft", "(안)")); tt.append(tb, el("small", null, [e.t, e.place].filter(Boolean).join(" · ") || "장소·시간 추후 안내"));
+    const tt = el("span", "tt"); const tb = el("b", null, wj(e.title)); if (e.draft) tb.append(el("span", "draft", "(안)")); if (e.org) tb.append(el("span", "tagA", "협회")); if (audIds(e)) tb.append(el("span", "tagL", "🔒 " + audLabel(e))); tt.append(tb, el("small", null, [e.t, e.place].filter(Boolean).join(" · ") || "장소·시간 추후 안내"));
     const A = attOf(e.id), n = revsFor(e.id).length; const ct = el("span", "ct", (A.yes.length ? `✅${A.yes.length + A.fam}` : "") + (n ? ` 💬${n}` : ""));
     b.append(dt, tt, ct); b.onclick = () => openEv(e.id); P.append(b); });
-  if (!evs().some(e => evEnd(e) >= today())) P.append(el("p", "s", "앞으로 잡힌 행사가 없어요. 정해지면 여기에 올라와요."));
+  if (!VF.some(e => evEnd(e) >= today())) P.append(el("p", "s", planF === "own" ? "앞으로 잡힌 25기 모임이 없어요. 정해지면 여기에 올라와요." : "앞으로 잡힌 행사가 없어요. 정해지면 여기에 올라와요."));
   $("#evAdd").hidden = !admin; $("#evAddTip").hidden = !admin;
 }
 let curEv = null;
@@ -1476,14 +1540,60 @@ function renderEvSheet(){
   const cb = el("div", "btns"); cb.style.marginTop = "6px"; const g = el("a", "btn", "📅 구글 캘린더"); g.href = gcalUrl(e); g.target = "_blank"; g.rel = "noopener";
   const ic = el("button", "btn", "🗓️ 캘린더 파일"); ic.type = "button"; ic.onclick = () => saveFile(`25기 ${e.title}.ics`, icsText(e), "text/calendar"); cb.append(g, ic); B.append(cb);
 }
+// ---------- 협회 행사·공개 범위 (2026-12-11) ----------
+// 행사 칸: org "협회"(협회 행사), host 주관, aud "all"(원우 모두) | "staff"(운영진 3명: 임원 명단의 실무 운영진) | "off"(임원진 전체) | "sel"(audm 원우id 목록), grp 같은 묶음(정기 행사), ops 0이면 운영진 실무 알림 안 감(협회 행사는 기본 0)
+// 관리자는 모든 행사를 봄. 일부 공개 행사는 화면에서만 가리는 것(저장소에는 남음)
+const GRP_NM = { golf: "경영자골프회 운동", mt: "경영자산악회", policy: "정책위원회 정책간담회", yugwan: "유관기관 정책간담회", kisu: "기수회장·사무국장 간담회", acad: "아카데미 기수 행사", forum: "조찬포럼" };
+const AUD_NM = { all: "원우 모두", staff: "운영진 3명", off: "임원진", sel: "골라서" };
+const offIds = staffOnly => { const N = new Set(Object.values(offs()).filter(o => o && !o.del && o.n && (!staffOnly || o.g === "staff")).map(o => o.n)); const L = actMems().filter(k => N.has(memOf(k).name)); return L.length ? L : (staffOnly ? [...ACC0] : []); };
+const audOf = e => e && ["staff", "off", "sel"].includes(e.aud) ? e.aud : "all";
+const audIds = e => { const a = audOf(e); return a === "all" ? null : a === "staff" ? offIds(true) : a === "off" ? offIds(false) : (Array.isArray(e.audm) ? e.audm.filter(k => memOf(k) && !memOf(k).del) : []); };
+const audLabel = e => { const a = audOf(e); return a === "sel" ? `${audIds(e).length}명만` : AUD_NM[a] + "만"; };
+const canSee = e => { const L = audIds(e); return !L || (meOk() && (isAdminMem(meKey) || L.includes(meKey))); };
+const visEvs = () => evs().filter(canSee);
+const opsOn = e => e.ops === undefined || e.ops === "" ? !e.org : !!+e.ops;
+let planF = LS.get("sh-planf", "all");
+document.querySelectorAll("#planF button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.f === planF); b.onclick = () => { planF = b.dataset.f; LS.set("sh-planf", planF); document.querySelectorAll("#planF button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderPlan(); }; });
+// 고치기 창
+let fAud = "all"; const fAudSel = new Set();
+function renderAudEd(){
+  document.querySelectorAll("#fAud button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === fAud));
+  $("#fAudPick").hidden = fAud !== "sel"; $("#fHostL").hidden = !$("#fOrg").checked;
+  const tmp = { aud: fAud, audm: [...fAudSel] }, L = audIds(tmp);
+  $("#fAudTx").textContent = !L ? "원우 모두의 연간 일정에 보이고, 알림도 모두에게 가요." : `${L.length}명에게만 보여요: ${L.slice(0, 8).map(memLabel).join(", ")}${L.length > 8 ? " 외" : ""} (관리자는 늘 봄)`;
+  if (fAud !== "sel") return;
+  const q = $("#fAudFind").value.trim(), B = $("#fAudList"), sc = B.scrollTop; B.innerHTML = "";
+  actMems().map(k => [k, memOf(k)]).filter(([, m]) => !q || (m.name + " " + (m.co || "")).includes(q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
+    const lb = el("label", fAudSel.has(k) ? "on" : ""), i = el("input"); i.type = "checkbox"; i.checked = fAudSel.has(k);
+    i.onchange = () => { if (i.checked) fAudSel.add(k); else fAudSel.delete(k); renderAudEd(); }; lb.append(i, document.createTextNode(m.name)); B.append(lb); });
+  B.scrollTop = sc;
+}
+document.querySelectorAll("#fAud button").forEach(b => b.onclick = () => { fAud = b.dataset.a; if (fAud === "sel" && !fAudSel.size) offIds(true).forEach(k => fAudSel.add(k)); renderAudEd(); });
+$("#fAudFind").oninput = renderAudEd;
+$("#fAudOff").onclick = () => { offIds(false).forEach(k => fAudSel.add(k)); renderAudEd(); };
+$("#fAudNone").onclick = () => { fAudSel.clear(); renderAudEd(); };
+$("#fOrg").onchange = () => { if (!$("#fOps").dataset.touched) $("#fOps").checked = !$("#fOrg").checked; renderAudEd(); };
+$("#fOps").onchange = () => { $("#fOps").dataset.touched = 1; };
+function fillAudEd(e){
+  fAud = audOf(e); fAudSel.clear(); (Array.isArray(e.audm) ? e.audm : []).forEach(k => fAudSel.add(k)); $("#fAudFind").value = "";
+  $("#fOrg").checked = !!e.org; $("#fHost").value = e.host || ""; $("#fOps").checked = opsOn(e); delete $("#fOps").dataset.touched;
+  const n = e.grp ? evs().filter(x => x.grp === e.grp && x.id !== e.id).length : 0;
+  $("#fGrpL").hidden = !n; $("#fGrp").checked = false; $("#fGrpTx").textContent = n ? `같은 묶음(${GRP_NM[e.grp] || e.grp}) ${n}개 행사에도 똑같이 적용합니다` : "";
+  renderAudEd();
+}
+
 let edId = null;
 const F = ["title", "d", "d2", "t", "fee", "place", "plan", "meal", "meet", "park", "prep", "rsvp", "memo"];
 const fid = k => "#f" + ({ title: "Title", d: "D", d2: "D2", t: "T", fee: "Fee", place: "Place", plan: "Plan", meal: "Meal", meet: "Meet", park: "Park", prep: "Prep", rsvp: "Rsvp", memo: "Memo" })[k];
 function openEd(id){ edId = id || null; const e = id ? evOf(id) : { draft: 0 };
-  $("#edT").textContent = id ? "행사 정보 고치기" : "새 행사 추가"; F.forEach(k => $(fid(k)).value = e[k] || ""); $("#fDraft").checked = !!e.draft; $("#fDel").hidden = !id; openSheet("edSheet"); }
+  $("#edT").textContent = id ? "행사 정보 고치기" : "새 행사 추가"; F.forEach(k => $(fid(k)).value = e[k] || ""); $("#fDraft").checked = !!e.draft; $("#fDel").hidden = !id; fillAudEd(e); openSheet("edSheet"); }
 $("#fSave").onclick = () => { const o = {}; F.forEach(k => o[k] = $(fid(k)).value.trim()); if (!o.title) { $("#fTitle").focus(); return; } if (!o.d) { $("#fD").focus(); return; }
   if (o.d2 && o.d2 <= o.d) o.d2 = ""; o.draft = $("#fDraft").checked ? 1 : 0; o.del = false;
-  change("ev", edId || uid("e"), o); closeSheet("edSheet"); toast("저장했어요"); };
+  if (fAud === "sel" && !fAudSel.size) { toast("보일 원우를 골라 주세요"); return; }
+  o.org = $("#fOrg").checked ? "협회" : ""; o.host = o.org ? $("#fHost").value.trim() : ""; o.aud = fAud; o.audm = fAud === "sel" ? [...fAudSel] : []; o.ops = $("#fOps").checked ? 1 : 0;
+  const cur = edId ? evOf(edId) : null; change("ev", edId || uid("e"), o);
+  let nG = 0; if (cur && cur.grp && $("#fGrp").checked) evs().filter(x => x.grp === cur.grp && x.id !== cur.id).forEach(x => { change("ev", x.id, { aud: o.aud, audm: o.audm }); nG++; });
+  closeSheet("edSheet"); toast(nG ? `저장했어요 · 같은 묶음 ${nG}개에도 적용` : "저장했어요"); };
 armed($("#fDel"), "행사 삭제", "한 번 더 누르면 삭제", () => { change("ev", edId, { del: true }); closeSheet("edSheet"); toast("행사를 지웠어요 (후기는 그대로 보관)"); });
 $("#evAdd").onclick = () => openEd(null);
 
@@ -1874,6 +1984,67 @@ $("#pnGo").onclick = async () => {
 };
 $("#setPoll").onclick = () => openPolls();
 
+// ---------- 일정 알림 (2026-12-11) ----------
+// 원우: rem[원우id] = { o: ["d7","d5","d3","d1","d0"] 중 고른 것 } (안 고른 원우는 기본 하루 전·당일 아침). 초안(안) 행사는 원우 알림 안 감
+// 운영진: cfg.ops = { on, to: [원우id] | null(기본 = 관리자 + 장부 운영진), tasks: [{off: 행사 기준 날(음수 = 전), t: 할 일}] }
+// 알림 서버가 매일 아침 8시쯤 cfg.sched(관리자·장부 운영진 폰이 적어 둠)를 읽고 보냄
+const REM_OPTS = [["d7", "1주 전"], ["d5", "5일 전"], ["d3", "3일 전"], ["d1", "하루 전"], ["d0", "당일 아침"]], REM_DEF = ["d1", "d0"];
+const OPS0 = [{ off: -21, t: "장소·프로그램·식사 정하고 예약하기, 앱에 행사 정보 채우기((안) 떼기)" }, { off: -14, t: "1차 안내 공지 (앱 공지문 '2주 전 안내')" }, { off: -7, t: "참석 확인 공지, 앱 참석 체크 독려" }, { off: -3, t: "최종 안내 공지, 식당·장소에 인원 알리기" }, { off: -1, t: "준비물 점검" }, { off: 1, t: "감사 인사 공지, 후기·사진 올리기 안내" }, { off: 7, t: "비용 정산, 장부 기록" }];
+const myRem = () => { const r = meOk() ? (state.rem || {})[meKey] : null; return r && !r.del && Array.isArray(r.o) ? r.o : REM_DEF; };
+function renderRem(){
+  const B = $("#remChips"); if (!B) return; B.innerHTML = ""; const cur = myRem();
+  REM_OPTS.forEach(([k, t]) => { const lb = el("label", cur.includes(k) ? "on" : ""), i = el("input"); i.type = "checkbox"; i.checked = cur.includes(k);
+    i.onchange = () => { if (needMe()) { i.checked = !i.checked; return; } const o = REM_OPTS.map(x => x[0]).filter(x => x === k ? i.checked : myRem().includes(x)); change("rem", meKey, { o, del: false }); renderRem(); $("#remMsg").textContent = o.length ? "저장했어요. " + REM_OPTS.filter(x => o.includes(x[0])).map(x => x[1]).join(", ") + "에 알려 드려요. (아침 8시쯤)" : "일정 알림을 모두 껐어요."; };
+    lb.append(i, document.createTextNode(t)); B.append(lb); });
+  if (!$("#remMsg").textContent) $("#remMsg").textContent = (PUSH_URL && !wpMine()) ? "위에서 '알림 켜기'를 해야 일정 알림이 와요." : "";
+}
+$("#remLink").onclick = () => $("#pushOpen").click();
+// 운영진 실무 알림 설정 (관리자)
+const opsCfg = () => { const c = (state.cfg || {}).ops || {}; return { on: c.on === undefined ? 1 : c.on ? 1 : 0, to: Array.isArray(c.to) ? c.to : null, tasks: Array.isArray(c.tasks) && c.tasks.length ? c.tasks : OPS0 }; };
+const opsToResolved = () => { const c = opsCfg(); return (c.to || [...new Set([...admins(), ...accs()])]).filter(k => memOf(k) && !memOf(k).del); };
+let opsDraft = null, opsToDraft = null;
+const offLab = o => +o === 0 ? "당일" : o < 0 ? `D-${-o}` : `D+${o}`;
+function renderOps(force){
+  if (!$("#opsCard")) return; const c = opsCfg(), act = document.activeElement;
+  if (!force && act && $("#opsCard").contains(act) && /INPUT|SELECT|TEXTAREA/.test(act.tagName)) return;
+  if (!opsDraft || force) opsDraft = c.tasks.map(t => ({ off: +t.off || 0, t: t.t }));
+  if (!opsToDraft || force) opsToDraft = c.to ? [...c.to] : null;
+  $("#opsOn").checked = !!c.on;
+  const to = opsToDraft || [...new Set([...admins(), ...accs()])];
+  $("#opsToTx").textContent = `${to.map(memLabel).join(", ")}${opsToDraft ? "" : " (기본)"}`;
+  const L = $("#opsToList"); L.innerHTML = ""; actMems().map(k => [k, memOf(k)]).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => { const lb = el("label"), i = el("input"); i.type = "checkbox"; i.checked = to.includes(k);
+    i.onchange = () => { const cur = opsToDraft || [...new Set([...admins(), ...accs()])]; opsToDraft = i.checked ? [...new Set([...cur, k])] : cur.filter(x => x !== k); $("#opsToTx").textContent = opsToDraft.map(memLabel).join(", ") + " (저장 전)"; };
+    lb.append(i, document.createTextNode(m.name)); if (wpOnFor(k)) lb.append(el("span", null, "🔔")); L.append(lb); });
+  const T = $("#opsTasks"); T.innerHTML = "";
+  opsDraft.forEach((t, i) => { const r = el("div", "otr"), n = el("input"), sel = el("select"), tx = el("input"), x = el("button", null, "✕");
+    n.type = "number"; n.min = "0"; n.max = "90"; n.inputMode = "numeric"; n.value = Math.abs(t.off); n.setAttribute("aria-label", "며칠");
+    [["-", "일 전"], ["0", "당일"], ["+", "일 뒤"]].forEach(([v, l]) => { const o = el("option", null, l); o.value = v; sel.append(o); }); sel.value = t.off < 0 ? "-" : t.off > 0 ? "+" : "0";
+    const upd = () => { const d = Math.max(0, Math.min(90, +n.value || 0)); opsDraft[i].off = sel.value === "0" || !d ? 0 : sel.value === "-" ? -d : d; };
+    n.oninput = upd; sel.onchange = () => { if (sel.value === "0") n.value = 0; else if (!+n.value) n.value = 1; upd(); };
+    tx.type = "text"; tx.maxLength = 80; tx.value = t.t; tx.placeholder = "할 일"; tx.oninput = () => { opsDraft[i].t = tx.value; };
+    x.type = "button"; x.setAttribute("aria-label", "할 일 빼기"); x.onclick = () => { opsDraft.splice(i, 1); renderOps(); };
+    r.append(n, sel, tx, x); T.append(r); });
+  // 다가오는 실무 알림 2주
+  const N = $("#opsNext"); N.innerHTML = ""; const rows = [];
+  evs().filter(opsOn).forEach(e => c.tasks.forEach(t => { const due = dDiff(e.d) + (+t.off || 0); if (due >= 0 && due <= 14) rows.push([due, `${due === 0 ? "오늘" : `${due}일 뒤`} 아침 · [${offLab(t.off)}] ${e.title}${e.draft ? " (안)" : ""} — ${t.t}`]); }));
+  rows.sort((a, b) => a[0] - b[0]).forEach(r => N.append(el("div", null, r[1]))); if (!rows.length) N.append(el("p", "s", "2주 안에 보낼 실무 알림이 없어요."));
+}
+$("#opsAdd").onclick = () => { opsDraft.push({ off: -1, t: "" }); renderOps(); const L = $("#opsTasks").querySelectorAll('input[type="text"]'); L[L.length - 1].focus(); };
+$("#opsReset").onclick = () => { opsDraft = OPS0.map(t => ({ ...t })); opsToDraft = null; renderOps(); $("#opsMsg").textContent = "기본값을 불러왔어요. 저장을 눌러야 바뀌어요."; };
+$("#opsToDef").onclick = () => { opsToDraft = null; renderOps(); $("#opsMsg").textContent = "받는 사람을 기본으로 돌렸어요. 저장을 눌러야 바뀌어요."; };
+$("#opsSave").onclick = () => { if (!adminValid()) { toast("관리자 로그인이 필요해요"); return; }
+  const tasks = opsDraft.map(t => ({ off: +t.off || 0, t: String(t.t || "").trim() })).filter(t => t.t).sort((a, b) => a.off - b.off);
+  change("cfg", "ops", { on: $("#opsOn").checked ? 1 : 0, to: opsToDraft, tasks }); syncSched(true); renderOps(true); $("#opsMsg").textContent = "저장했어요."; toast("실무 알림 설정을 저장했어요"); };
+$("#opsOn").onchange = () => { if (!adminValid()) return; const c = opsCfg(); change("cfg", "ops", { on: $("#opsOn").checked ? 1 : 0, to: c.to, tasks: c.tasks }); syncSched(true); $("#opsMsg").textContent = $("#opsOn").checked ? "실무 알림을 켰어요." : "실무 알림을 껐어요."; };
+// 알림 서버가 읽을 일정 목록(cfg.sched): 관리자·장부 운영진 폰이 바뀔 때마다 적어 둠
+function syncSched(force){
+  if (!pulledOnce || !meOk() || !(isAdminMem(meKey) || accs().includes(meKey))) return;
+  const cur = (state.cfg || {}).sched || {}; if (!force && cur.ver && cur.ver > APP_VER) return;
+  const c = opsCfg(), snap = { evs: evs().map(e => ({ id: e.id, title: e.title, d: e.d, t: e.t || "", place: e.place || "", draft: e.draft ? 1 : 0, to: audIds(e), ops: opsOn(e) ? 1 : 0 })), ops: { on: c.on, to: opsToResolved(), tasks: c.tasks.map(t => ({ off: +t.off || 0, t: t.t })) } };
+  if (!force && JSON.stringify({ evs: cur.evs, ops: cur.ops }) === JSON.stringify(snap)) return;
+  change("cfg", "sched", { ...snap, ver: APP_VER, by: meKey });
+}
+
 // ---------- 회비 장부 ----------
 const pays = () => Object.entries(state.pay || {}).filter(([,p]) => p && !p.del && p.amt).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c||0) - (a[1].c||0));
 // 2026-12-10: 장부 입력은 관리자 + "장부 입력 운영진"(기본: 회장·사무국장·재무). 운영진은 비밀번호 없이 본인 확인만으로 적고, 자기가 적은 것만 지움
@@ -2085,7 +2256,7 @@ setTimeout(() => { if (LS.get("sh-wp", 0) && meOk() && wpCan() && Notification.p
 // 2026-12-11: 원우마다 "내 채널"(TOPIC-원우id). 관리자가 골라서 보내는 알림은 이 채널로 감
 const myTopic = k => TOPIC + "-" + k;
 async function ntfyTo(k, o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ ...o, topic: myTopic(k) }) }); if (!r.ok) throw 0; return r.json(); }
-$("#pushOpen").onclick = () => { renderWp(); $("#wpMsg").textContent = ""; $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC;
+$("#pushOpen").onclick = () => { renderWp(); $("#wpMsg").textContent = ""; $("#remMsg").textContent = ""; renderRem(); $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC;
   const ok = meOk(); $("#myTopicBox").hidden = !ok; $("#myTopicNo").hidden = ok;
   if (ok) { $("#myTopicName").textContent = myTopic(meKey); $("#myTopicLink").href = "ntfy://ntfy.sh/" + myTopic(meKey); }
   openSheet("pushSheet"); };
@@ -2488,7 +2659,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups();
+  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
@@ -2500,7 +2671,7 @@ if ("IntersectionObserver" in window) { const ob = new IntersectionObserver(es =
 $("#refresh").onclick = async () => { $("#refresh").classList.add("spin"); await pull(); await checkVersion(true); $("#refresh").classList.remove("spin"); toast(online ? "최신으로 맞췄어요" : "오프라인이에요"); };
 $("#setRefresh").onclick = () => $("#refresh").click();
 $("#setVer").textContent = "앱 버전 " + APP_VER;
-function openFromHash(){ const h = decodeURIComponent(location.hash || ""); if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
+function openFromHash(){ const h = decodeURIComponent(location.hash || ""); if (h.startsWith("#ev=")) { const id = h.slice(4); history.replaceState(null, "", location.pathname); if (evOf(id)) openEv(id); return; } if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
 window.addEventListener("hashchange", openFromHash);
 
 // ---------- 설치·자동 업데이트 ----------
