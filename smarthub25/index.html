@@ -542,6 +542,8 @@ html[data-style="clear"] .bar a{color:var(--ink);background:var(--card);border:2
 html[data-style="clear"] .bar a.on{background:var(--ink);color:var(--paper)}
 html[data-style="clear"] .hero{border-bottom:3px solid var(--ink)}
 
+/* 2026-12-17 알림으로 찾아간 후기·글 잠깐 강조 */
+.post.hl{outline:3px solid var(--ochre);outline-offset:3px;border-radius:12px;transition:outline-color .4s}
 /* 2026-12-11 협회 전체 일정(보기만) */
 .assocbtn{width:100%;margin:10px 0 6px;white-space:nowrap}
 .assoc .asr{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -1229,7 +1231,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.11-9";
+const APP_VER = "2026.12.18-1";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1643,7 +1645,7 @@ function renderCompose(){
   const T = $("#bdPend"); T.innerHTML = ""; pend.forEach((p, i) => { const d = el("div", "th"); const im = el("img"); im.src = p.th; im.alt = "올릴 사진"; const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "사진 빼기"); x.onclick = () => { pend.splice(i, 1); renderCompose(); }; d.append(im, x); T.append(d); });
 }
 function postEl(id, r, withEv){
-  const d = el("div", "post");
+  const d = el("div", "post" + (isHl(id) ? " hl" : "")); d.dataset.rid = id;
   if (withEv) { const e = evOf(r.b); const pb = el("button", "place", "📍 " + (e ? `${md(e.d)} ${e.title}` : "행사")); pb.type = "button"; pb.onclick = () => openBoard(r.b); d.append(pb); }
   const hd = el("div", "hd"); const l = el("span"); l.append(el("b", null, memLabel(r.who))); if (r.st) l.append(el("span", "st", " " + "★".repeat(r.st)));
   hd.append(l, el("span", null, tstr(r.c) + (r.voice ? " · 🎤" : "") + (r.grp ? " · 단체사진" : ""))); d.append(hd);
@@ -1703,7 +1705,7 @@ $("#bdPost").onclick = async () => {
     const id = uid("r"), board = curBoard, e = evOf(board);
     change("rev", id, { b: board, who: meKey, text, st: stars, ph, pw, grp: $("#bdGroup").checked ? 1 : 0, voice: voiceUsed, c: Date.now() });
     $("#bdText").value = ""; LS.set("sh-draft-" + board, ""); pend = []; stars = 0; voiceUsed = false; $("#bdGroup").checked = false; $("#bdMsg").textContent = "후기를 남겼어요!"; renderCompose(); renderPosts();
-    try { ntfyPub({ title: `💬 새 후기 · ${e ? e.title : ""}`, message: `${memLabel(meKey)}: ${text ? text.slice(0, 80) : "📷 사진 " + ph.length + "장"}`, tags: ["speech_balloon"], click: APP_URL + "#rev=" + encodeURIComponent(board) }); } catch(err) {}
+    try { ntfyPub({ title: `💬 새 후기 · ${e ? e.title : ""}`, message: `${memLabel(meKey)}: ${text ? text.slice(0, 80) : "📷 사진 " + ph.length + "장"}`, tags: ["speech_balloon"], click: APP_URL + "#rv=" + encodeURIComponent(id) }); } catch(err) {}
   } catch(e) { $("#bdMsg").textContent = "올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. (글은 그대로 있어요)"; }
   btn.disabled = false; btn.textContent = "후기 남기기";
 };
@@ -1718,7 +1720,9 @@ function cmtBlock(rid){
   const f = el("form", "cform"); const i = el("input"); i.type = "text"; i.maxLength = 200; i.placeholder = meOk() ? `${memLabel(meKey)}(으)로 댓글…` : "먼저 본인 확인을 해 주세요"; i.value = cmtDraft[rid] || ""; i.setAttribute("aria-label", "댓글");
   i.oninput = () => { cmtDraft[rid] = i.value; }; const s2 = el("button", null, "등록"); s2.type = "submit"; f.append(i, s2);
   f.onsubmit = ev => { ev.preventDefault(); const t = i.value.trim(); if (!t) return; if (needMe()) return;
-    change("cmt", uid("c"), { r: rid, who: meKey, text: t, c: Date.now() }); delete cmtDraft[rid]; cmtOpen.delete(rid); i.blur(); renderFeed(); if ($("#board").classList.contains("on")) renderPosts(); };
+    change("cmt", uid("c"), { r: rid, who: meKey, text: t, c: Date.now() });
+    try { const r = (state.rev || {})[rid]; if (r) { const e = evOf(r.b); pushTo([r.who, ...cmtsFor(rid).map(([, c]) => c.who)], { title: `💬 후기 새 댓글${e ? " · " + e.title : ""}`, message: `${memLabel(meKey)}: ${t.slice(0, 80)}`, tags: ["speech_balloon"], click: APP_URL + "#rv=" + encodeURIComponent(rid), tag: "rv-" + rid }); } } catch(err) {}
+    delete cmtDraft[rid]; cmtOpen.delete(rid); i.blur(); renderFeed(); if ($("#board").classList.contains("on")) renderPosts(); };
   box.append(f); return box;
 }
 let revMode = LS.get("sh-revmode", "ev"), feedF = "all", feedN = 20;
@@ -1839,7 +1843,7 @@ function renderBbs(force){
   if (L.length > bbsN) { const m = el("button", "more", `더 보기 (${L.length - bbsN}개 남음)`); m.type = "button"; m.onclick = () => { bbsN += 20; renderBbs(true); }; P.append(m); }
 }
 function bbsPostEl(id, x){
-  const an = x.t === "anon", d = el("div", "post" + (an ? " anon" : ""));
+  const an = x.t === "anon", d = el("div", "post" + (an ? " anon" : "") + (isHl(id) ? " hl" : "")); d.dataset.pid = id;
   const hd = el("div", "hd"), l = el("span"); l.append(el("b", null, an ? "🎭 익명" : memLabel(x.who)));
   if (an && bbsMine(id, x)) l.append(el("span", "mine", " · 내 글"));
   else if (an && anonSee && x.aw) l.append(el("span", "seen", " · 👁 " + memLabel(x.aw)));
@@ -1867,7 +1871,9 @@ function bbsCmtBlock(pid, post){
   f.onsubmit = ev => { ev.preventDefault(); const t = i.value.trim(); if (!t) return; if (needMe()) return;
     const cid = uid("k"), o = { p: pid, text: t, c: Date.now() };
     if (an) { if (bbsMine(pid, post)) o.op = 1; o.aw = meKey; addMyAnon(cid); } else o.who = meKey;
-    change("bcm", cid, o); delete bcmDraft[pid]; bcmOpen.delete(pid); i.blur(); renderBbs(true); };
+    change("bcm", cid, o);
+    try { pushTo([post.who || post.aw, ...bcmsFor(pid).map(([, c]) => c.who || c.aw)], { title: an ? "🎭 익명게시판 새 댓글" : "📝 자유게시판 새 댓글", message: `${an ? (o.op ? "글쓴이" : "익명") : memLabel(meKey)}: ${t.slice(0, 80)}`, tags: ["speech_balloon"], click: APP_URL + "#bp=" + encodeURIComponent(pid), tag: "bp-" + pid }); } catch(err) {}
+    delete bcmDraft[pid]; bcmOpen.delete(pid); i.blur(); renderBbs(true); };
   box.append(f); return box;
 }
 function openBbsWrite(){ bbsW = bbsMode; bbsPendL = []; $("#bbsT").textContent = bbsW === "anon" ? "🎭 익명게시판 글쓰기" : "📝 자유게시판 글쓰기";
@@ -1897,7 +1903,7 @@ $("#bbsPost").onclick = async () => {
     if (bbsW === "anon") { o.aw = meKey; addMyAnon(id); } else o.who = meKey;
     change("bbs", id, o); LS.set("sh-bbsdraft-" + bbsW, ""); $("#bbsText").value = ""; bbsPendL = [];
     if (bbsMode !== bbsW) { bbsMode = bbsW; LS.set("sh-bbsmode", bbsMode); } bbsN = 20; renderBbs(true); closeSheet("bbsSheet"); toast("글을 올렸어요");
-    if (bbsW === "free") { try { ntfyPub({ title: "📝 자유게시판 새 글", message: `${memLabel(meKey)}: ${text ? text.slice(0, 80) : "📷 사진 " + ph.length + "장"}`, tags: ["memo"], click: APP_URL + "#s-bbs" }); } catch(err) {} }
+    if (bbsW === "free") { try { ntfyPub({ title: "📝 자유게시판 새 글", message: `${memLabel(meKey)}: ${text ? text.slice(0, 80) : "📷 사진 " + ph.length + "장"}`, tags: ["memo"], click: APP_URL + "#bp=" + encodeURIComponent(id) }); } catch(err) {} }
   } catch(e) { $("#bbsMsg").textContent = "올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. (글은 그대로 있어요)"; }
   btn.disabled = false; btn.textContent = "올리기";
 };
@@ -2209,7 +2215,7 @@ $("#nPush").onclick = async () => { const e = evOf(nSel); if (!e || !adminValid(
 
 // ---------- 알림 (ntfy) ----------
 // 2026-12-11: ntfy(구독한 원우)와 웹 푸시(앱에서 알림 켠 원우) 둘 다로 보냄. 둘 다 실패해야 오류
-async function ntfyPub(o){ let ok = false; try { const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, ...o }) }); ok = r.ok; } catch(e) {}
+async function ntfyPub(o){ let ok = false; try { const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, icon: APP_URL + "icon-192.png", ...o }) }); ok = r.ok; } catch(e) {}
   try { if ((await wpSend(o, null)) >= 0) ok = true; } catch(e) {} if (!ok) throw 0; return {}; }
 // ---------- 웹 푸시 (2026-12-11): 앱에서 "알림 켜기" → 폰에 바로 알림. 보내기는 Cloudflare Worker(PUSH_URL)가 함 ----------
 // wps["원우id|기기id"] = { m, sub(구독 정보), ua, c, del }. PUSH_URL이 비어 있으면 웹 푸시는 숨김(ntfy만)
@@ -2273,7 +2279,10 @@ $("#wpTest").onclick = async () => { $("#wpMsg").textContent = "보내는 중…
 setTimeout(() => { if (LS.get("sh-wp", 0) && meOk() && wpCan() && Notification.permission === "granted") wpEnable(true); }, 4000);
 // 2026-12-11: 원우마다 "내 채널"(TOPIC-원우id). 관리자가 골라서 보내는 알림은 이 채널로 감
 const myTopic = k => TOPIC + "-" + k;
-async function ntfyTo(k, o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ ...o, topic: myTopic(k) }) }); if (!r.ok) throw 0; return r.json(); }
+// 2026-12-17: 정해진 원우에게만 알림(댓글 알림 등). 나는 빼고, 지운 원우·중복 빼고. 실패해도 조용히 넘어감
+function pushTo(L, o){ const T = [...new Set((L || []).filter(k => k && k !== meKey && memOf(k) && !memOf(k).del))]; if (!T.length) return;
+  T.forEach(k => { ntfyTo(k, o).catch(() => {}); }); wpSend(o, T).catch(() => {}); }
+async function ntfyTo(k, o){ const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ icon: APP_URL + "icon-192.png", ...o, topic: myTopic(k) }) }); if (!r.ok) throw 0; return r.json(); }
 $("#pushOpen").onclick = () => { renderWp(); $("#wpMsg").textContent = ""; $("#remMsg").textContent = ""; renderRem(); $("#topicName").textContent = TOPIC; $("#topicLink").href = "ntfy://ntfy.sh/" + TOPIC;
   const ok = meOk(); $("#myTopicBox").hidden = !ok; $("#myTopicNo").hidden = ok;
   if (ok) { $("#myTopicName").textContent = myTopic(meKey); $("#myTopicLink").href = "ntfy://ntfy.sh/" + myTopic(meKey); }
@@ -2689,8 +2698,17 @@ if ("IntersectionObserver" in window) { const ob = new IntersectionObserver(es =
 $("#refresh").onclick = async () => { $("#refresh").classList.add("spin"); await pull(); await checkVersion(true); $("#refresh").classList.remove("spin"); toast(online ? "최신으로 맞췄어요" : "오프라인이에요"); };
 $("#setRefresh").onclick = () => $("#refresh").click();
 $("#setVer").textContent = "앱 버전 " + APP_VER;
-function openFromHash(){ const h = decodeURIComponent(location.hash || ""); if (h.startsWith("#ev=")) { const id = h.slice(4); history.replaceState(null, "", location.pathname); if (evOf(id)) openEv(id); return; } if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
+let hlId = "", hlUntil = 0; const isHl = id => id === hlId && Date.now() < hlUntil;   // 알림으로 찾아간 글: 다시 그려져도 3초간 강조
+function flashTo(box, sel, id){ hlId = id; hlUntil = Date.now() + 3000; setTimeout(() => { const x = box && box.querySelector(sel); if (!x) return; x.classList.add("hl"); x.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350); setTimeout(() => document.querySelectorAll(".post.hl").forEach(x => x.classList.remove("hl")), 3100); }
+function openFromHash(){ const h = decodeURIComponent(location.hash || "");
+  if (h.startsWith("#rv=")) { const id = h.slice(4), r = (state.rev || {})[id]; history.replaceState(null, "", location.pathname);
+    if (r && !r.del && evOf(r.b)) { openBoard(r.b); flashTo($("#bdPosts"), `[data-rid="${CSS.escape(id)}"]`, id); } else document.getElementById("s-rev").scrollIntoView(); return; }
+  if (h.startsWith("#bp=")) { const id = h.slice(4), x = (state.bbs || {})[id]; history.replaceState(null, "", location.pathname);
+    if (x && !x.del) { if (bbsMode !== x.t) { bbsMode = x.t; LS.set("sh-bbsmode", bbsMode); } const i = bbsPosts(x.t).findIndex(([k]) => k === id); if (i >= bbsN) bbsN = i + 1; bcmOpen.delete(id); renderBbs(true); document.getElementById("s-bbs").scrollIntoView(); flashTo($("#bbsList"), `[data-pid="${CSS.escape(id)}"]`, id); }
+    else document.getElementById("s-bbs").scrollIntoView(); return; }
+  if (h.startsWith("#ev=")) { const id = h.slice(4); history.replaceState(null, "", location.pathname); if (evOf(id)) openEv(id); return; } if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
 window.addEventListener("hashchange", openFromHash);
+try { navigator.serviceWorker && navigator.serviceWorker.addEventListener("message", ev => { const go = ev.data && ev.data.go; if (!go) return; let h = ""; try { h = new URL(go, location.href).hash; } catch(e) {} if (!h) { scrollTo(0, 0); return; } if (location.hash === h) openFromHash(); else location.hash = h; }); } catch(e) {}
 
 // ---------- 설치·자동 업데이트 ----------
 let swReg = null, deferredPrompt = null;
