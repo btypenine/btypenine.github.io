@@ -1231,7 +1231,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.18-1";
+const APP_VER = "2026.12.21-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2706,9 +2706,22 @@ function openFromHash(){ const h = decodeURIComponent(location.hash || "");
   if (h.startsWith("#bp=")) { const id = h.slice(4), x = (state.bbs || {})[id]; history.replaceState(null, "", location.pathname);
     if (x && !x.del) { if (bbsMode !== x.t) { bbsMode = x.t; LS.set("sh-bbsmode", bbsMode); } const i = bbsPosts(x.t).findIndex(([k]) => k === id); if (i >= bbsN) bbsN = i + 1; bcmOpen.delete(id); renderBbs(true); document.getElementById("s-bbs").scrollIntoView(); flashTo($("#bbsList"), `[data-pid="${CSS.escape(id)}"]`, id); }
     else document.getElementById("s-bbs").scrollIntoView(); return; }
-  if (h.startsWith("#ev=")) { const id = h.slice(4); history.replaceState(null, "", location.pathname); if (evOf(id)) openEv(id); return; } if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } } }
+  if (h.startsWith("#ev=")) { const id = h.slice(4); history.replaceState(null, "", location.pathname); if (evOf(id)) openEv(id); return; } if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } return; }
+  if (h.startsWith("#s-")) { const x = document.getElementById(h.slice(1)); if (x) setTimeout(() => x.scrollIntoView({ behavior: "smooth", block: "start" }), 300); } }
 window.addEventListener("hashchange", openFromHash);
-try { navigator.serviceWorker && navigator.serviceWorker.addEventListener("message", ev => { const go = ev.data && ev.data.go; if (!go) return; let h = ""; try { h = new URL(go, location.href).hash; } catch(e) {} if (!h) { scrollTo(0, 0); return; } if (location.hash === h) openFromHash(); else location.hash = h; }); } catch(e) {}
+// 2026-12-21: 폰에서 알림을 누르면 해당 화면으로 — 서비스워커가 열린 앱에 메시지를 보내고, 같은 주소를 우편함(캐시 sh25-go)에도 넣어 둠.
+// 메시지를 놓쳐도(앱이 잠들어 있던 경우 등) 앱이 다시 보일 때 우편함을 확인해 이동. 서버 데이터를 처음 받기 전이면 받은 뒤 이동
+const GO_KEY = new URL("__go", location.href.split("#")[0].replace(/[^/]*$/, "")).href;
+let pendingGo = "";
+function goHash(go){ let h = ""; try { h = new URL(go, location.href).hash; } catch(e) {} if (!h) { scrollTo(0, 0); return; }
+  if (!pulledOnce) { pendingGo = h; return; } closeAllSheets(); if (location.hash === h) openFromHash(); else location.hash = h; }
+async function takeGo(){ try { if (!("caches" in window)) return; const c = await caches.open("sh25-go"), r = await c.match(GO_KEY); if (!r) return; await c.delete(GO_KEY); const o = await r.json(); if (o && o.url && Date.now() - (o.t || 0) < 180e3) goHash(o.url); } catch(e) {} }
+async function dropGo(){ try { if ("caches" in window) await (await caches.open("sh25-go")).delete(GO_KEY); } catch(e) {} }
+function closeAllSheets(){ try { document.querySelectorAll(".sheet.on").forEach(x => closeSheet(x.id)); } catch(e) {} }
+try { if (navigator.serviceWorker) { navigator.serviceWorker.addEventListener("message", ev => { const go = ev.data && ev.data.go; if (!go) return; dropGo(); goHash(go); }); navigator.serviceWorker.startMessages && navigator.serviceWorker.startMessages(); } } catch(e) {}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") takeGo(); });
+window.addEventListener("focus", () => takeGo());
+if (location.hash) dropGo();   // 주소에 갈 곳이 이미 있으면(알림으로 새로 열린 경우) 우편함은 비움
 
 // ---------- 설치·자동 업데이트 ----------
 let swReg = null, deferredPrompt = null;
@@ -2740,7 +2753,7 @@ merge();
 applyBig(LS.get("sh-big", false)); renderFeeDocs(); showFeeTab(); drawQuiz();
 renderRevMode(); renderAll(); booted = true;
 if (!meOk()) showGate();
-pull().then(() => { if (!meOk()) showGate(); openFromHash(); });
+pull().then(() => { if (!meOk()) showGate(); if (pendingGo) { const h = pendingGo; pendingGo = ""; if (location.hash === h) openFromHash(); else location.hash = h; } else openFromHash(); takeGo(); });
 setInterval(() => { if (document.visibilityState === "visible" && !pushing) pull(); }, 20e3);
 window.addEventListener("online", () => pull());
 </script>
