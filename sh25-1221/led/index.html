@@ -1200,5 +1200,22 @@ const Dice = (() => {
   frame();
 })();
 </script>
+
+<!-- 이전 · 다음 버튼 (12/21 현장 요청): 마우스를 움직이면 나타나고 잠시 뒤 숨음 -->
+<style>
+#navB{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:space-between;padding:0 18px;z-index:9999;pointer-events:none;transition:opacity .3s}
+#navB button{pointer-events:auto;font:800 22px/1 "Pretendard","Malgun Gothic",sans-serif;color:#fff;background:rgba(20,24,40,.72);border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:16px 26px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#navB button:hover{background:rgba(255,107,107,.9)}
+body.idle #navB{opacity:0}
+body.idle #navB button{pointer-events:none}
+</style>
+<div id="navB"><button type="button" id="navPrev">◀ 이전</button><button type="button" id="navNext">다음 ▶</button></div>
+<script>
+{ const stop = e => e.stopPropagation();
+  for (const id of ["navPrev", "navNext"]) { const b = document.getElementById(id); ["click", "dblclick", "contextmenu", "pointerdown", "mousedown"].forEach(t => b.addEventListener(t, stop)); }
+  document.getElementById("navPrev").addEventListener("click", () => { back = -1; show(Math.max(0, cur - 1)); });
+  document.getElementById("navNext").addEventListener("click", () => { back = -1; show(cur + 1); });
+}
+</script>
 </body>
 </html>
