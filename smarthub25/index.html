@@ -832,6 +832,51 @@ details.art summary span:nth-child(2){word-break:keep-all}
 .hrow b{font-weight:600;display:block}
 .hrow p{margin:2px 0 0;white-space:pre-line;color:var(--ink)}
 .hrow small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.mrban{border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;cursor:pointer;background:linear-gradient(135deg,#fff3c4,#ffd97a);color:#5a3b00;box-shadow:0 6px 18px rgba(200,140,0,.22);word-break:keep-all}
+.mrban[hidden]{display:none}
+.mrban .cr{font-size:34px;line-height:1}
+.mrban b{display:block;font-size:15.5px}
+.mrban small{display:block;font-size:13px;margin-top:2px}
+.mrban .go{margin-left:auto;font-weight:700;white-space:nowrap;font-size:13px}
+.mrban button{border:0;background:transparent;color:inherit;font-size:16px;padding:4px;flex:none}
+.btn.mropen{width:100%;margin:8px 0 4px;background:linear-gradient(135deg,#fff3c4,#ffe08a);color:#5a3b00;border:1px solid #f0c65a;font-weight:700}
+#feeSpon .btn.mropen{margin:0 0 10px}
+.mrbody{display:flex;flex-direction:column;gap:14px}
+.mrhero{text-align:center;padding:4px 0 0}
+.mrhero b{display:block;font-size:20px;word-break:keep-all}
+.mrhero small{color:var(--muted);font-size:12.5px}
+.king{position:relative;overflow:hidden;border-radius:20px;padding:20px 16px 16px;text-align:center;background:radial-gradient(circle at 50% 0,#fff7d6 0,#ffe28a 45%,#f4b73a 100%);color:#4a2f00;box-shadow:0 10px 28px rgba(210,150,20,.35);word-break:keep-all}
+.king .tag{display:inline-block;background:#4a2f00;color:#ffe28a;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.king .crown{font-size:52px;line-height:1.1;margin-top:8px;animation:kingb 2.4s ease-in-out infinite}
+@keyframes kingb{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.king .crown{animation:none}}
+.king .nm{font-size:28px;font-weight:800;margin:4px 0 0;white-space:nowrap}
+.king .nm small{font-size:15px;font-weight:600;margin-left:4px}
+.king .co{font-size:13px;opacity:.8}
+.king .amt{font-size:18px;font-weight:800;margin-top:8px}
+.king .items{margin:8px auto 0;max-width:420px;font-size:13px;text-align:left;background:rgba(255,255,255,.45);border-radius:12px;padding:8px 12px}
+.king .items div{padding:2px 0}
+.king .thx{margin-top:10px;font-size:14px;font-weight:700}
+.king.multi .nm{font-size:22px}
+.mrsec{background:var(--paper);border-radius:14px;padding:12px 14px}
+.mrsec h3{margin:0 0 8px;font-size:15px}
+.mrchips{display:flex;flex-wrap:wrap;gap:6px}
+.mrchips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;white-space:nowrap}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end}
+.podium div{background:var(--card);border-radius:12px;padding:10px 4px;text-align:center;border:1px solid var(--line)}
+.podium .p1{padding-top:16px;border:2px solid #f0c65a;background:linear-gradient(#fff8dc,var(--card))}
+.podium i{display:block;font-style:normal;font-size:26px}
+.podium b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium small{color:var(--muted);font-size:12px}
+.mrrest{margin-top:8px;font-size:13px;color:var(--muted);word-break:keep-all}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.awards div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;word-break:keep-all}
+.awards span{display:block;font-size:12px;color:var(--muted)}
+.awards b{font-size:14px}
+.mrstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.mrstat div{background:var(--card);border-radius:10px;padding:8px 2px}
+.mrstat b{display:block;font-family:var(--mono);font-size:15px}
+.mrstat small{font-size:11.5px;color:var(--muted)}
 .bann{background:var(--sky-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start;word-break:keep-all}
 .bann>div{flex:1;min-width:0}
 .bann b{display:block;color:var(--sky);font-weight:700}
@@ -881,6 +926,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 
   <div class="pollban" id="pollBan" hidden></div>
   <div class="bann" id="bann" hidden></div>
+  <div class="mrban" id="mrBan" hidden></div>
   <div class="bento" id="bento" hidden aria-label="한눈에 보기"></div>
 
   <section id="s-next">
@@ -919,6 +965,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
     <div class="seg" id="bbsMode"><button type="button" data-m="free" aria-pressed="true">📝 자유게시판</button><button type="button" data-m="anon" aria-pressed="false">🎭 익명게시판</button></div>
     <p class="s" id="bbsTip"></p>
     <details class="card actc" id="actCard"><summary><span>🏅</span><div><b>활동점수</b><small id="actSum"></small></div><i class="ar">›</i></summary><div id="actBody"></div></details>
+    <button type="button" class="btn mropen" data-mr="">🏆 월간 활동 리포트 · 찬조왕 보기</button>
     <button type="button" class="btn pri" id="bbsNew">✏️ 글쓰기</button>
     <div class="card"><div class="posts" id="bbsList"></div></div>
   </section>
@@ -967,6 +1014,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
       <div id="exps" style="margin-top:4px"></div>
     </div>
     <div class="card" id="feeSpon" hidden>
+      <button type="button" class="btn mropen" data-mr="">🏆 월간 활동 리포트 · 찬조왕 보기</button>
       <p class="s" style="margin-top:0">찬조해 주신 분과 내용이에요. 돈 찬조, 식사 계산, 물품 찬조를 모두 모았어요. 이름을 누르면 자세히 볼 수 있어요.</p>
       <div class="tot" id="sponTot"></div>
       <div class="sponl" id="sponList"></div>
@@ -1087,6 +1135,13 @@ details.art summary span:nth-child(2){word-break:keep-all}
 </div>
 
 <!-- 원우 정보 고치기 -->
+<div class="sheet" id="mrSheet" role="dialog" aria-modal="true" aria-labelledby="mrT"><div class="sheetin tall">
+  <div class="sh"><h2 id="mrT">🏆 월간 활동 리포트</h2><button type="button" class="x" data-close="mrSheet" aria-label="닫기">✕</button></div>
+  <select id="mrYm" aria-label="달 고르기"></select>
+  <div id="mrBody" class="mrbody"></div>
+  <div class="btns"><button type="button" class="btn pri" id="mrCopy">📋 단톡방 공지 문구 복사</button><button type="button" class="btn" id="mrPush" hidden>🔔 원우 모두에게 알림</button></div>
+  <p class="s" id="mrNote"></p>
+</div></div>
 <div class="sheet" id="ruleSheet" role="dialog" aria-modal="true" aria-labelledby="ruleT"><div class="sheetin tall">
   <div class="sh"><h2 id="ruleT">회칙 글 바꾸기</h2><button type="button" class="x" data-close="ruleSheet" aria-label="닫기">✕</button></div>
   <p class="s">'# 제1장 ○○'은 장, '제1조(제목)'은 조문으로 보여요. 총회에서 회칙이 바뀌면 고친 전문을 붙여 넣어 주세요. 저장하면 모두에게 바뀌어요.</p>
@@ -1337,7 +1392,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.23-9";
+const APP_VER = "2026.12.24-1";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2817,6 +2872,85 @@ function renderAudit(Z){ if (typeof AUDIT === "undefined") return; const W = el(
   if (D) W.append(dcard(`직책별 회비 기준 · ${y.id === "2023-24" ? "2023~24" : y.id} (${D.n})`, tbl(["직책", "1인 회비"], D.rows.map(r => [r[0], wonK(r[1])]), [1])));
   W.append(el("p", "s audsrc", "감사보고 자료 기준(통장 기준 수입지출 요약). 미수금·대손 처리는 넣지 않음."));
 }
+// 2026-12-23: 월간 활동 리포트 — 지난달 활동점수 TOP·분야별 왕·찬조왕을 한 페이지로. 저장소 데이터로 그때그때 계산(따로 저장 안 함)
+// 매달 1~10일 첫 화면에 배너. 관리자·장부 운영진 폰이 그달 처음 앱을 열면 원우 모두에게 알림 한 번(mrs[YYYY-MM] = { by, at } 로 보냈음 표시)
+const ymAdd = (ym, n) => { let y = +ym.slice(0, 4), m = +ym.slice(5, 7) + n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return `${y}-${pad(m)}`; };
+const ymFull = ym => `${ym.slice(0, 4)}년 ${+ym.slice(5, 7)}월`;
+function mrSpon(ym){ const recs = [...pays().filter(([,p]) => p.k === "in" && catOf(p) === "spon"), ...kinds()].filter(([,p]) => (p.d || "").slice(0, 7) === ym);
+  const G = {}; let hid = 0, cash = 0, kn = 0;
+  recs.forEach(([, p]) => { if (p.k === "in") cash += p.amt; else kn++; const n = sponName(p); if (!n || !p.pub) { hid++; return; }
+    const key = p.m && memOf(p.m) ? "m:" + p.m : "n:" + n, g = G[key] || (G[key] = { name: n, co: p.m && memOf(p.m) ? (memOf(p.m).co || "") : "", m: p.m || "", cash: 0, val: 0, meal: 0, goods: 0, L: [] });
+    if (p.k === "in") g.cash += p.amt; else { g.val += p.val || 0; g[p.t === "goods" ? "goods" : "meal"]++; } g.L.push(p); });
+  const L = Object.values(G).map(g => ({ ...g, tot: g.cash + g.val, n: g.L.length })).sort((a, b) => b.tot - a.tot || b.n - a.n || a.name.localeCompare(b.name, "ko"));
+  const top = L.length ? L.filter(g => g.tot === L[0].tot && g.n === L[0].n) : [];
+  return { L, top, hid, cash, kn, cnt: recs.length }; }
+function mrAwards(ym){ const ok = k => { const m = memOf(k); return !!(m && !m.del && m.name); }, C = { rev: {}, cmt: {}, att: {}, quiz: {}, ph: {} }, inc = (o, k, v) => o[k] = (o[k] || 0) + (v || 1);
+  let nRev = 0, nPh = 0, nPost = 0, nCmt = 0;
+  Object.values(state.rev || {}).forEach(r => { if (r && !r.del && ymOf(r.c) === ym) { nRev++; nPh += (r.ph || []).length; if (r.who && ok(r.who)) { inc(C.rev, r.who); if ((r.ph || []).length) inc(C.ph, r.who, r.ph.length); } } });
+  Object.values(state.bbs || {}).forEach(x => { if (x && !x.del && ymOf(x.c) === ym) nPost++; });
+  [state.cmt, state.bcm].forEach(K => Object.values(K || {}).forEach(c => { if (c && !c.del && ymOf(c.c) === ym) { nCmt++; if (c.who && ok(c.who)) inc(C.cmt, c.who); } }));   // 익명 댓글은 분야별 왕에서 뺌
+  Object.entries(state.att || {}).forEach(([k, a]) => { const [eid, w] = k.split("|"), e = evOf(eid); if (a && a.go === "y" && ok(w) && e && e.d && e.d.slice(0, 7) === ym) inc(C.att, w); });
+  Object.entries(state.qm || {}).forEach(([k, v]) => { const [m, w] = k.split("|"); if (v && m === ym && ok(w) && v.best) C.quiz[w] = Math.max(C.quiz[w] || 0, v.best); });
+  const best = o => { const E = Object.entries(o); if (!E.length) return null; const mx = Math.max(...E.map(x => x[1])); return { v: mx, who: E.filter(x => x[1] === mx).map(x => x[0]).sort((a, b) => memLabel(a).localeCompare(memLabel(b), "ko")) }; };
+  const nEv = visEvs().filter(e => e.d && e.d.slice(0, 7) === ym).length;
+  return { A: [["✍️ 후기왕", best(C.rev), "개"], ["📷 사진왕", best(C.ph), "장"], ["💬 댓글왕", best(C.cmt), "개"], ["🙋 참석왕", best(C.att), "번"], ["🧠 퀴즈왕", best(C.quiz), "개 맞힘"]].filter(x => x[1]), nEv, nRev, nPh, nPost, nCmt }; }
+const mrHas = ym => actScores(ym).length > 0 || mrSpon(ym).cnt > 0;
+const mrMonths = () => { const cur = thisYm(), L = []; for (let i = 0; i < 18; i++) { const ym = ymAdd(cur, -i); if (i <= 1 || mrHas(ym)) L.push(ym); } return L; };
+let mrCur = "";
+const sponLine = g => [g.cash ? "💰 " + manR(g.cash) : "", g.meal ? `🍽️ 식사 ${g.meal}건` : "", g.goods ? `🎁 물품 ${g.goods}건` : "", g.val ? `(식사·물품 약 ${manR(g.val)})` : ""].filter(Boolean).join(" · ");
+function renderMR(){ const ym = mrCur || prevYm(), Y = $("#mrYm"), B = $("#mrBody"); Y.innerHTML = "";
+  mrMonths().forEach(m => { const o = el("option", null, ymFull(m) + (m === thisYm() ? " (진행 중)" : "")); o.value = m; Y.append(o); }); if (![...Y.options].some(o => o.value === ym)) { const o = el("option", null, ymFull(ym)); o.value = ym; Y.append(o); } Y.value = ym;
+  B.innerHTML = ""; const S = mrSpon(ym), R = actScores(ym), W = mrAwards(ym);
+  const h = el("div", "mrhero"); h.append(el("b", null, `${ymFull(ym)} 25기 활동 리포트`), el("small", null, ym === thisYm() ? "이번 달은 아직 진행 중이에요. 지금까지 기록으로 보여요." : "지난 한 달 동안 25기를 탄탄하게 만든 분들이에요.")); B.append(h);
+  // 찬조왕
+  if (S.top.length) { const K = el("div", "king" + (S.top.length > 1 ? " multi" : "")); K.append(el("span", "tag", "👑 이달의 찬조왕 👑"), el("div", "crown", "👑"));
+    S.top.forEach(g => { const n = el("div", "nm", g.name); if (g.m) n.append(el("small", null, "대표님")); K.append(n); if (g.co) K.append(el("div", "co", g.co)); });
+    const g0 = S.top[0]; K.append(el("div", "amt", sponLine(g0)));
+    const it = el("div", "items"); S.top.forEach(g => g.L.sort((a, b) => (a.d || "").localeCompare(b.d || "")).forEach(p => it.append(el("div", null, `${md(p.d)} ${p.k === "kind" ? (p.t === "goods" ? "🎁" : "🍽️") : "💰"} ${p.w || "찬조"}${evName(p) ? " · " + evName(p) : ""}`)))); K.append(it);
+    K.append(el("div", "thx", "25기를 탄탄하게 해 주셔서 고맙습니다! 🙏")); B.append(K); }
+  const rest = S.L.filter(g => !S.top.includes(g));
+  if (S.cnt) { const sc = el("div", "mrsec"); sc.append(el("h3", null, S.top.length ? "🙏 함께 찬조해 주신 분" : "🙏 찬조해 주신 분")); const ch = el("div", "mrchips");
+    rest.forEach(g => ch.append(el("span", null, `${g.name} · ${g.cash ? manR(g.cash) : g.val ? "약 " + manR(g.val) : g.n + "건"}`))); if (S.hid) ch.append(el("span", null, `이름 비공개 ${S.hid}건`));
+    if (ch.childNodes.length) sc.append(ch); else sc.append(el("p", "s", "찬조왕 한 분이 이달 찬조를 모두 해 주셨어요."));
+    sc.append(el("p", "s", `이달 찬조: 돈 ${won(S.cash)}${S.kn ? ` · 식사·물품 ${S.kn}건` : ""}`)); B.append(sc); }
+  else B.append(el("div", "mrsec", "🎁 이달 적힌 찬조가 없어요."));
+  // 활동왕
+  const ac = el("div", "mrsec"); ac.append(el("h3", null, "🏅 이달의 활동왕 TOP 3"));
+  if (!R.length) ac.append(el("p", "s", "이달 활동점수 기록이 없어요."));
+  else { const pd = el("div", "podium"), ord = [1, 0, 2], md2 = ["🥇", "🥈", "🥉"]; ord.forEach(i => { const x = R[i], d = el("div", "p" + (i + 1)); if (x) { d.append(el("i", null, md2[i]), el("b", null, memLabel(x[0])), el("small", null, x[1] + "점")); } else d.style.visibility = "hidden"; pd.append(d); }); ac.append(pd);
+    if (R.length > 3) ac.append(el("p", "mrrest", "4~10위: " + R.slice(3, 10).map((x, i) => `${i + 4}. ${memLabel(x[0])} ${x[1]}점`).join(" · "))); }
+  B.append(ac);
+  if (W.A.length) { const aw = el("div", "mrsec"), g = el("div", "awards"); aw.append(el("h3", null, "🎖️ 분야별 왕"));
+    W.A.forEach(([t, b, u]) => { const d = el("div"); d.append(el("span", null, t), el("b", null, b.who.map(memLabel).join(", ")), document.createTextNode(` ${b.v}${u}`)); g.append(d); }); aw.append(g); B.append(aw); }
+  const st = el("div", "mrsec"), sg = el("div", "mrstat"); st.append(el("h3", null, "📊 한 달 숫자"));
+  [["행사", W.nEv + "번"], ["후기", W.nRev + "개"], ["사진", W.nPh + "장"], ["게시글", W.nPost + "개"], ["댓글", W.nCmt + "개"], ["찬조", S.cnt + "건"]].forEach(([l, v]) => { const d = el("div"); d.append(el("b", null, v), el("small", null, l)); sg.append(d); }); st.append(sg); B.append(st);
+  $("#mrPush").hidden = !(adminValid() || accLogged());
+  const sent = (state.mrs || {})[ym]; $("#mrNote").textContent = "활동점수와 찬조 기록으로 자동으로 만들어져요. 이름을 밝히지 않기로 한 찬조는 이름 없이 건수만 넣어요." + (sent && sent.at ? ` 알림: ${tstr(sent.at)} 원우 모두에게 보냄.` : "");
+}
+function mrText(ym){ const S = mrSpon(ym), R = actScores(ym), W = mrAwards(ym), L = [`🏆 25기 ${ymLabel(ym)} 활동 리포트`, ""];
+  if (S.top.length) { L.push("👑👑 이달의 찬조왕 👑👑"); S.top.forEach(g => L.push(`✨ ${g.name}${g.m ? " 대표님" : ""} ✨${g.co ? " (" + g.co + ")" : ""}`)); L.push(sponLine(S.top[0]));
+    S.top.forEach(g => g.L.forEach(p => L.push(`  - ${p.w || "찬조"}${evName(p) ? " (" + evName(p) + ")" : ""}`))); L.push("25기를 탄탄하게 해 주셔서 진심으로 고맙습니다! 🙏", "");
+    const rest = S.L.filter(g => !S.top.includes(g)); if (rest.length || S.hid) L.push("🙏 함께 찬조해 주신 분: " + [...rest.map(g => g.name + (g.m ? " 대표님" : "")), S.hid ? `이름 비공개 ${S.hid}건` : ""].filter(Boolean).join(", "), ""); }
+  if (R.length) { L.push("🏅 이달의 활동왕"); R.slice(0, 3).forEach((x, i) => L.push(`${["🥇", "🥈", "🥉"][i]} ${memLabel(x[0])} ${x[1]}점`)); L.push(""); }
+  if (W.A.length) { W.A.forEach(([t, b, u]) => L.push(`${t} ${b.who.map(memLabel).join(", ")} (${b.v}${u})`)); L.push(""); }
+  L.push(`한 달 동안 행사 ${W.nEv}번 · 후기 ${W.nRev}개 · 사진 ${W.nPh}장 · 댓글 ${W.nCmt}개`, "", `자세히 보기 👉 ${APP_URL}#mr=${ym}`, "", (typeof CHEER !== "undefined" ? CHEER.join(" ") : "25기~!!! 탄탄하게!!!"));
+  return L.join("\n"); }
+function openMR(ym){ mrCur = ym || prevYm(); renderMR(); openSheet("mrSheet"); $("#mrSheet .sheetin").scrollTop = 0; }
+$("#mrYm").onchange = () => { mrCur = $("#mrYm").value; renderMR(); $("#mrSheet .sheetin").scrollTop = 0; };
+document.querySelectorAll(".mropen").forEach(b => b.onclick = () => openMR(b.dataset.mr || ""));
+$("#mrCopy").onclick = async () => { const t = mrText(mrCur || prevYm());
+  try { await navigator.clipboard.writeText(t); toast("복사했어요 · 단톡방에 붙여넣기"); } catch(err) { const ta = el("textarea"); ta.value = t; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("복사했어요"); } catch(e2) {} ta.remove(); } };
+function mrPushText(ym){ const S = mrSpon(ym), R = actScores(ym); return { title: `🏆 25기 ${ymLabel(ym)} 활동 리포트가 나왔어요`, message: [S.top.length ? `👑 찬조왕 ${S.top.map(g => g.name).join("·")} 님` : "", R.length ? `🏅 활동왕 ${memLabel(R[0][0])} 님` : ""].filter(Boolean).join(" · ") || "지난달 25기 활동을 확인해 보세요", click: APP_URL + "#mr=" + ym, tag: "mr-" + ym }; }
+async function mrSend(ym){ change("mrs", ym, { by: meKey, at: Date.now() }); try { await wpSend(mrPushText(ym), null); } catch(e) {} }
+armed($("#mrPush"), "🔔 원우 모두에게 알림", "한 번 더 누르면 보내요", async () => { const ym = mrCur || prevYm(); await mrSend(ym); toast("알림을 보냈어요"); renderMR(); });
+let mrAutoDone = false;
+function mrAuto(){ if (mrAutoDone || !booted) return; if (!(adminValid() || accLogged())) return; const d = +today().slice(8, 10), ym = prevYm(); mrAutoDone = true;
+  if (d > 10 || (state.mrs || {})[ym] || !mrHas(ym)) return; setTimeout(() => { if (!(state.mrs || {})[ym]) mrSend(ym); }, 4000); }
+function renderMRBan(){ const B = $("#mrBan"), d = +today().slice(8, 10), ym = prevYm();
+  if (d > 10 || LS.get("sh-mr-x", "") === ym || !mrHas(ym)) { B.hidden = true; return; } const S = mrSpon(ym), R = actScores(ym);
+  B.hidden = false; B.innerHTML = ""; B.append(el("span", "cr", "👑")); const t = el("div"); t.append(el("b", null, `${ymLabel(ym)} 활동 리포트가 나왔어요`), el("small", null, [S.top.length ? `찬조왕 ${S.top.map(g => g.name).join("·")} 님` : "", R.length ? `활동왕 ${memLabel(R[0][0])} 님` : ""].filter(Boolean).join(" · ")));
+  B.append(t, el("span", "go", "보기 ›")); const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "리포트 배너 닫기"); x.onclick = e => { e.stopPropagation(); LS.set("sh-mr-x", ym); renderMRBan(); }; B.append(x);
+  B.onclick = () => openMR(ym); }
 let feeTab = 0;
 function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; $("#feeSpon").hidden = feeTab !== 4; if (feeTab === 4) renderSpon(); }
 document.querySelectorAll("#feeTab button").forEach(b => b.onclick = () => { feeTab = +b.dataset.t; showFeeTab(); });
@@ -2909,7 +3043,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
+  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderMRBan(); mrAuto(); } catch(e) {} try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
@@ -2929,6 +3063,7 @@ function openFromHash(){ const h = decodeURIComponent(location.hash || "");
   if (h.startsWith("#bp=")) { const id = h.slice(4), x = (state.bbs || {})[id]; history.replaceState(null, "", location.pathname);
     if (x && !x.del) { if (bbsMode !== x.t) { bbsMode = x.t; LS.set("sh-bbsmode", bbsMode); } const i = bbsPosts(x.t).findIndex(([k]) => k === id); if (i >= bbsN) bbsN = i + 1; bcmOpen.delete(id); renderBbs(true); document.getElementById("s-bbs").scrollIntoView(); flashTo($("#bbsList"), `[data-pid="${CSS.escape(id)}"]`, id); }
     else document.getElementById("s-bbs").scrollIntoView(); return; }
+  if (h.startsWith("#mr")) { const ym = /^#mr=\d{4}-\d{2}$/.test(h) ? h.slice(4) : ""; history.replaceState(null, "", location.pathname); openMR(ym); return; }
   if (h.startsWith("#ev=")) { const id = h.slice(4); history.replaceState(null, "", location.pathname); if (evOf(id)) openEv(id); return; } if (h === "#vote") { openPolls(); history.replaceState(null, "", location.pathname); return; } if (h.startsWith("#rev=")) { const id = h.slice(5); if (evOf(id)) { openBoard(id); history.replaceState(null, "", location.pathname); } return; }
   if (h.startsWith("#s-")) { const x = document.getElementById(h.slice(1)); if (x) setTimeout(() => x.scrollIntoView({ behavior: "smooth", block: "start" }), 300); } }
 window.addEventListener("hashchange", openFromHash);
