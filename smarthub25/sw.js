@@ -1,6 +1,6 @@
 // 스마트허브 25기 앱: 화면은 오프라인 보관, 데이터(일정·참석·후기·장부)는 항상 새로 받기
 // 캐시 이름은 'sh25-'로 시작 — 마카오 앱('dwaeji-')과 서로 지우지 않음
-const CACHE = 'sh25-app-v34';
+const CACHE = 'sh25-app-v35';
 const SHELL = ['./', 'index.html', 'data.js', 'album.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'badge-96.png'];   // badge-96: 상단 알림줄용 한 가지 색 그림(2026-12-18)
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sh25-') && k !== CACHE && k !== 'sh25-go').map(k => caches.delete(k)))).then(() => self.clients.claim())); });

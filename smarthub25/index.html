@@ -736,7 +736,25 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 .whopick[hidden]{display:none}
 .ledger form .whopick button,html[data-style] .ledger form .whopick button{grid-column:auto;background:none;color:var(--muted);border:0;box-shadow:none;padding:2px 4px;font-size:13px;font-weight:600;white-space:nowrap}
 /* ===== 2026-12-23: 직접 계산 찬조(식사 자리 계산 등, 잔액에 안 들어감) ===== */
-.spway{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.spway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ledger form .lk.spway,html[data-style] .ledger form .lk.spway{grid-template-columns:repeat(3,minmax(0,1fr))}
+#feeTab.seg4{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:560px){#feeTab.seg4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sponl{margin-top:8px}
+.sprow{border-top:1px solid var(--line)} .sprow:first-child{border-top:0}
+.sprow>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px;align-items:center;padding:11px 2px;cursor:pointer;list-style:none}
+.sprow>summary::-webkit-details-marker{display:none}
+.sprow .nm{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.sprow .nm b{font-size:15px;white-space:nowrap}
+.sprow .nm small{color:var(--muted);font-size:12px;margin-left:6px}
+.sprow .tt{text-align:right;font-family:var(--mono);font-weight:600;white-space:nowrap;font-size:14px}
+.sprow .ar{color:var(--muted);transition:transform .15s;text-align:center}
+.sprow[open] .ar{transform:rotate(90deg)}
+.sprow .chips{grid-column:1/3;font-size:12.5px;color:var(--muted);word-break:keep-all}
+.spdet{padding:0 2px 10px 2px}
+.spdet .krow{grid-template-columns:52px minmax(0,1fr) auto;font-size:13.5px}
+.spdet .krow .v{text-align:right;white-space:nowrap;font-family:var(--mono)}
+.spdet .krow small{display:block;color:var(--muted);font-size:12px}
 .spway[hidden]{display:none}
 .ledger form .spway button,html[data-style] .ledger form .spway button{grid-column:auto;white-space:nowrap;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;border-radius:10px;padding:9px 4px;font-size:14px}
 .ledger form .spway button[aria-pressed="true"],html[data-style] .ledger form .spway button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine-soft);color:var(--ink);font-weight:700}
@@ -878,7 +896,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 
   <section id="s-fee">
     <div class="sh"><h2>회비</h2><small>운영진 입력 · 회비 낸 사람은 운영진만 봄</small></div>
-    <div class="seg3 seg4" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="3" aria-pressed="false">경조사</button><button type="button" data-t="1" aria-pressed="false">규정(초안)</button><button type="button" data-t="2" aria-pressed="false">2026 경비</button></div>
+    <div class="seg3 seg4" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="4" aria-pressed="false">🎁 찬조 현황</button><button type="button" data-t="3" aria-pressed="false">경조사</button><button type="button" data-t="1" aria-pressed="false">규정(초안)</button><button type="button" data-t="2" aria-pressed="false">2026 경비</button></div>
     <div class="card ledger" id="feeLedger">
       <div class="tot" id="tot"></div>
       <p class="s totsub" id="totSub"></p>
@@ -886,7 +904,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
       <div id="ldgIn" hidden>
         <div class="lk" id="ldgKind" role="group" aria-label="입력할 것"><button type="button" data-k="dues" aria-pressed="true">💳 회비 입금</button><button type="button" data-k="spon" aria-pressed="false">🎁 찬조 입금</button><button type="button" data-k="out" aria-pressed="false">💸 지출</button><button type="button" data-k="gj" aria-pressed="false">🕊️ 경조사</button></div>
         <form id="addExp">
-          <div class="lk full spway" id="eSpWay" role="group" aria-label="찬조 방식"><button type="button" data-w="cash" aria-pressed="true">💰 돈으로 입금</button><button type="button" data-w="kind" aria-pressed="false">🍽️ 직접 계산 (식사 등)</button></div>
+          <div class="lk full spway" id="eSpWay" role="group" aria-label="찬조 방식"><button type="button" data-w="cash" aria-pressed="true">💰 돈 입금</button><button type="button" data-w="kind" aria-pressed="false">🍽️ 식사 계산</button><button type="button" data-w="goods" aria-pressed="false">🎁 물품</button></div>
           <div class="full whobox" id="eWhoBox">
             <div class="whopick" id="eWhoPick" hidden><span id="eWhoTx"></span><button type="button" id="eWhoClr" aria-label="고른 원우 지우기">✕ 다시 고르기</button></div>
             <input id="eWhoQ" type="search" autocomplete="off" placeholder="원우 찾기 (이름·초성·회사)" aria-label="원우 찾기">
@@ -917,6 +935,12 @@ details.art summary span:nth-child(2){word-break:keep-all}
       <details class="paid" id="paidBox" style="margin-top:10px"><summary>원우별 입금 합계 보기</summary><div id="paid"></div></details>
       <div class="lf" id="ldgF" role="group" aria-label="장부 거르기"></div>
       <div id="exps" style="margin-top:4px"></div>
+    </div>
+    <div class="card" id="feeSpon" hidden>
+      <p class="s" style="margin-top:0">찬조해 주신 분과 내용이에요. 돈 찬조, 식사 계산, 물품 찬조를 모두 모았어요. 이름을 누르면 자세히 볼 수 있어요.</p>
+      <div class="tot" id="sponTot"></div>
+      <div class="sponl" id="sponList"></div>
+      <p class="s" id="sponNote"></p>
     </div>
     <div class="card" id="feeGj" hidden>
       <p class="s" style="margin-top:0">원우 경조사 소식과 보낸 부조·화환이에요. 운영진이 적어요.</p>
@@ -1283,7 +1307,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.23-6";
+const APP_VER = "2026.12.23-7";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2178,13 +2202,13 @@ function ldgForm(){
   document.querySelectorAll("#ldgKind button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   show("#eWhoBox", k !== "out"); $("#eRcpt").hidden = !(k === "spon" || k === "out"); show("#eName", k === "spon"); show("#eGjType", k === "gj"); show("#eCat", k === "out"); show("#eAmt", k !== "gj");
   show("#eGjCash", k === "gj"); show("#eGjFlower", k === "gj"); show("#ePlace", k === "gj"); show("#eEv", k === "spon" || k === "out"); $("#ePubRow").hidden = k !== "spon";
-  const kd = k === "spon" && spWay === "kind"; $("#eSpWay").hidden = k !== "spon"; document.querySelectorAll("#eSpWay button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === spWay));
+  const kd = k === "spon" && spWay !== "cash", gd = kd && spWay === "goods"; $("#eSpWay").hidden = k !== "spon"; document.querySelectorAll("#eSpWay button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === spWay));
   $("#eAmt").placeholder = kd ? "대략 금액 (원, 모르면 비워 두기)" : "금액 (원)";
-  $("#eWhat").placeholder = { dues: "내용 (예: 2027 연회비) · 이름은 적지 않기", spon: kd ? "무엇을 (예: 송년회 2차 식사 계산, 골프 상품 협찬)" : "내용 (예: 송년회 찬조, 골프대회 상품)", out: "내용 (예: 2월 월례회 식대)", gj: "메모 (예: 발인 12/17 오전 8시)" }[k];
-  $("#eGo").textContent = { dues: "회비 입금 적기", spon: kd ? "직접 계산 찬조 적기" : "찬조 입금 적기", out: "지출 적기", gj: "경조사 적기" }[k];
+  $("#eWhat").placeholder = { dues: "내용 (예: 2027 연회비) · 이름은 적지 않기", spon: gd ? "무엇을 (예: 골프대회 경품 와인 10병)" : kd ? "무엇을 (예: 송년회 2차 식사 계산)" : "내용 (예: 송년회 찬조, 골프대회 상품)", out: "내용 (예: 2월 월례회 식대)", gj: "메모 (예: 발인 12/17 오전 8시)" }[k];
+  $("#eGo").textContent = { dues: "회비 입금 적기", spon: gd ? "물품 찬조 적기" : kd ? "식사 계산 찬조 적기" : "찬조 입금 적기", out: "지출 적기", gj: "경조사 적기" }[k];
   $("#eWho").firstChild && ($("#eWho").firstChild.textContent = { dues: "낸 원우 고르기", spon: "찬조한 원우 (외부 분이면 비우기)", out: "", gj: "경조사 원우 고르기" }[k]);
   $("#eWhoQ").placeholder = { dues: "회비 낸 원우 찾기 (이름·초성·회사)", spon: "찬조한 원우 찾기 (이름·초성, 외부 분이면 비우기)", out: "", gj: "경조사 원우 찾기 (이름·초성·회사)" }[k];
-  $("#ldgTip").textContent = { dues: "회비를 낸 사람 이름은 운영진만 봐요. 원우는 자기 것만 봐요.", spon: kd ? "식사 자리 계산처럼 돈이 통장에 들어오지 않는 찬조예요. 장부 잔액에는 들어가지 않고 찬조 기록으로만 남아요. 이름은 체크했을 때만 모두에게 보여요." : "찬조한 분 이름은 체크했을 때만 원우 모두에게 보여요.", out: "회비를 쓴 곳을 적어요. 영수증은 따로 보관해 주세요.", gj: "경조사 소식은 원우 모두에게 보여요. 부조·화환 금액을 넣으면 지출(경조사비)로도 같이 적혀요." }[k];
+  $("#ldgTip").textContent = { dues: "회비를 낸 사람 이름은 운영진만 봐요. 원우는 자기 것만 봐요.", spon: gd ? "물건으로 받은 찬조예요(경품, 기념품 등). 장부 잔액에는 들어가지 않고 찬조 기록으로만 남아요. 이름은 체크했을 때만 모두에게 보여요." : kd ? "식사 자리 계산처럼 돈이 통장에 들어오지 않는 찬조예요. 장부 잔액에는 들어가지 않고 찬조 기록으로만 남아요. 이름은 체크했을 때만 모두에게 보여요." : "찬조한 분 이름은 체크했을 때만 원우 모두에게 보여요.", out: "회비를 쓴 곳을 적어요. 영수증은 따로 보관해 주세요.", gj: "경조사 소식은 원우 모두에게 보여요. 부조·화환 금액을 넣으면 지출(경조사비)로도 같이 적혀요." }[k];
   if (k === "gj") $("#ldgTip").textContent += " " + gjHint();
 }
 // 2026-12-11-4: 경조사 구분을 고르면 회칙 제18조 기준을 알려 줌 (금액은 넣어 주지 않고 안내만)
@@ -2198,7 +2222,7 @@ function renderLedger(){
   const L = pays(); const sum = f => L.filter(f).reduce((s, [,p]) => s + p.amt, 0);
   const inn = sum(([,p]) => p.k === "in"), out = sum(([,p]) => p.k === "out");
   const T = $("#tot"); T.innerHTML = ""; [["수입", inn], ["지출", out], ["잔액", inn - out]].forEach(([l, v]) => { const d = el("div"); d.append(el("b", null, won(v)), el("small", null, l)); T.append(d); });
-  const KD = kinds(); $("#totSub").textContent = (L.length ? `수입: 회비 ${won(sum(([,p]) => p.k === "in" && catOf(p) === "dues"))} · 찬조 ${won(sum(([,p]) => p.k === "in" && catOf(p) === "spon"))}` : "") + (KD.length ? `${L.length ? " · " : ""}직접 계산 찬조 ${KD.length}건 (잔액 제외)` : "");
+  const KD = kinds(); $("#totSub").textContent = (L.length ? `수입: 회비 ${won(sum(([,p]) => p.k === "in" && catOf(p) === "dues"))} · 찬조 ${won(sum(([,p]) => p.k === "in" && catOf(p) === "spon"))}` : "") + (KD.length ? `${L.length ? " · " : ""}식사·물품 찬조 ${KD.length}건 (잔액 제외)` : "");
   if (CL) {
     const ws = $("#eWho"); if (!ws.contains(document.activeElement)) { const keep = ws.value; ws.innerHTML = ""; const o0 = el("option", null, ""); o0.value = ""; ws.append(o0); members().forEach(([k, m]) => { const o = el("option", null, m.name + (m.co ? " · " + m.co : "")); o.value = k; ws.append(o); }); ws.value = keep; if (keep) setWho(keep); }
     const es = $("#eEv"); if (!es.contains(document.activeElement)) { const keep = es.value; es.innerHTML = ""; const o0 = el("option", null, "관련 행사 (선택)"); o0.value = ""; es.append(o0); evs().forEach(e => { const o = el("option", null, `${md(e.d)} ${e.title}`); o.value = e.id; es.append(o); }); es.value = keep; }
@@ -2218,17 +2242,45 @@ function renderLedger(){
   const pass = p => p.k === "kind" ? (ldgFilter === "all" || ldgFilter === "spon") : ldgFilter === "all" || (ldgFilter === "out" ? p.k === "out" : ldgFilter === "gj" ? catOf(p) === "gj" : p.k === "in" && catOf(p) === ldgFilter);
   const LL = [...L, ...KD].filter(([,p]) => pass(p)).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c||0) - (a[1].c||0));
   const X = $("#exps"); X.innerHTML = ""; if (!LL.length) X.append(el("p", "s", L.length || KD.length ? "이 항목의 기록이 없어요." : "아직 기록이 없어요."));
-  LL.forEach(([id, p]) => { const c = catOf(p), r = el("div", "exp"), isK = p.k === "kind"; const l = el("div"); l.append(el("span", "cpill " + (p.k === "in" || isK ? c : "out"), CAT[c] || "기타"), document.createTextNode((isK ? "🍽️ " : "") + (p.w || (p.k === "in" ? "입금" : "지출"))));
+  LL.forEach(([id, p]) => { const c = catOf(p), r = el("div", "exp"), isK = p.k === "kind"; const l = el("div"); l.append(el("span", "cpill " + (p.k === "in" || isK ? c : "out"), CAT[c] || "기타"), document.createTextNode((isK ? (p.t === "goods" ? "🎁 " : "🍽️ ") : "") + (p.w || (p.k === "in" ? "입금" : "지출"))));
     let who = "";
     if (p.k === "in" && c === "dues") who = CL && p.m ? (memOf(p.m) || {}).name || "" : (p.m && p.m === meKey ? "내 회비" : "");
     else if ((p.k === "in" || isK) && c === "spon") { const n = sponName(p); who = n && (p.pub || CL) ? n + (p.pub ? "" : " (이름 비공개)") : (n ? "이름 비공개" : ""); }
     const ev = p.e ? evOf(p.e) : null; l.append(el("small", null, [md(p.d || today()), who, ev ? ev.title : "", p.by ? "입력 " + memLabel(p.by) : "", p.ph && p.ph.length && !canRcpt() ? "🧾 영수증 있음" : ""].filter(Boolean).join(" · ")));
     if (p.ph && p.ph.length && canRcpt()) { const th = el("div", "rth"); p.ph.forEach(pid => { const t = thumbEl(pid); t.querySelector("img").alt = "영수증"; th.append(t); }); l.append(th); }
-    let a; if (isK) { a = el("span", "amt kind"); a.append(el("b", null, "직접 계산")); a.append(document.createTextNode(p.val ? "약 " + won(p.val) : "잔액 제외")); }
+    let a; if (isK) { a = el("span", "amt kind"); a.append(el("b", null, p.t === "goods" ? "물품 찬조" : "식사 계산")); a.append(document.createTextNode(p.val ? "약 " + won(p.val) : "잔액 제외")); }
     else a = el("span", "amt " + p.k, (p.k === "in" ? "+" : "−") + won(p.amt)); r.append(l, a);
     if (canDel(p)) { const x = el("button", null, "삭제"); x.type = "button"; armed(x, "삭제", "삭제?", () => change("pay", id, { del: true })); r.append(x); } else r.append(el("span"));
     X.append(r); });
-  renderGj();
+  renderGj(); renderSpon();
+}
+// 2026-12-23: 찬조 현황 — 찬조한 분별로 돈·식사 계산·물품 찬조를 모아 보여 줌(원우 모두 봄). 이름 비공개로 적힌 찬조는 "이름 비공개"로 모음(운영진은 이름도 봄)
+function renderSpon(){
+  const T = $("#sponTot"), S = $("#sponList"); if (!T || !S) return; T.innerHTML = ""; S.innerHTML = "";
+  const CL = canL(), recs = [...pays().filter(([,p]) => p.k === "in" && catOf(p) === "spon"), ...kinds()];
+  const G = {};
+  recs.forEach(([id, p]) => { const n = sponName(p), mine = p.m && p.m === meKey, show = n && (p.pub || CL || mine);
+    const key = show ? (p.m && memOf(p.m) ? "m:" + p.m : "n:" + n) : "hid";
+    const g = G[key] || (G[key] = { key, name: show ? n : "이름 비공개", co: show && p.m && memOf(p.m) ? (memOf(p.m).co || "") : (show ? "외부" : ""), cash: 0, meal: 0, goods: 0, val: 0, hid: 0, L: [] });
+    if (p.k === "in") g.cash += p.amt; else { g[p.t === "goods" ? "goods" : "meal"]++; g.val += p.val || 0; }
+    if (show && !p.pub) g.hid++; g.L.push(p); });
+  const all = Object.values(G), tot = g => g.cash + g.val;
+  all.sort((a, b) => (a.key === "hid") - (b.key === "hid") || tot(b) - tot(a) || b.L.length - a.L.length || a.name.localeCompare(b.name, "ko"));
+  const ppl = all.filter(g => g.key !== "hid").length, cash = all.reduce((s, g) => s + g.cash, 0), kn = all.reduce((s, g) => s + g.meal + g.goods, 0);
+  [[ppl + "명", "찬조해 주신 분"], [won(cash), "돈 찬조"], [kn + "건", "식사·물품 찬조"]].forEach(([v, l]) => { const d = el("div"); d.append(el("b", null, v), el("small", null, l)); T.append(d); });
+  if (!all.length) { S.append(el("p", "s", "아직 적힌 찬조가 없어요.")); $("#sponNote").textContent = ""; return; }
+  const man = n => n >= 10000 && n % 10000 === 0 ? (n / 10000).toLocaleString("ko-KR") + "만원" : won(n);
+  all.forEach(g => { const d = el("details", "sprow"), sm = el("summary"), nm = el("div", "nm");
+    nm.append(el("b", null, g.name)); if (g.co) nm.append(el("small", null, g.co));
+    const tt = el("span", "tt", g.cash ? man(g.cash) : (g.val ? "약 " + man(g.val) : g.L.length + "건"));
+    const ch = [g.cash ? "💰 돈 " + man(g.cash) : "", g.meal ? `🍽️ 식사 ${g.meal}건` : "", g.goods ? `🎁 물품 ${g.goods}건` : "", g.val && g.cash ? `(식사·물품 약 ${man(g.val)})` : ""].filter(Boolean).join(" · ");
+    sm.append(nm, tt, el("span", "ar", "›"), el("span", "chips", ch + (g.hid && CL ? " · 이름 비공개 " + g.hid + "건(운영진만 봄)" : ""))); d.append(sm);
+    const B = el("div", "spdet");
+    g.L.sort((a, b) => (b.d || "").localeCompare(a.d || "") || (b.c || 0) - (a.c || 0)).forEach(p => { const r = el("div", "krow"), isK = p.k === "kind", ev = p.e ? evOf(p.e) : null;
+      const c = el("span"); c.append(document.createTextNode((isK ? (p.t === "goods" ? "🎁 " : "🍽️ ") : "💰 ") + (p.w || "찬조"))); const sub = [isK ? (p.t === "goods" ? "물품 찬조" : "식사 계산") : "돈 찬조", ev ? ev.title : ""].filter(Boolean).join(" · "); c.append(el("small", null, sub));
+      r.append(el("span", "k", md(p.d || today())), c, el("span", "v", isK ? (p.val ? "약 " + won(p.val) : "—") : won(p.amt))); B.append(r); });
+    d.append(B); S.append(d); });
+  $("#sponNote").textContent = "식사·물품 찬조의 금액은 적어 준 대략 금액이고, 장부 잔액에는 들어가지 않아요." + (G.hid ? " 이름을 밝히지 않기로 한 찬조는 '이름 비공개'로 모아 보여요." : "");
 }
 function renderGj(){
   const G = $("#gjList"); G.innerHTML = ""; const L = gjs(); if (!L.length) G.append(el("p", "s", "아직 적힌 경조사가 없어요."));
@@ -2252,11 +2304,11 @@ $("#addExp").onsubmit = async ev => { ev.preventDefault(); if (ldgBusy) return; 
     if (cash) change("pay", uid("p"), { k: "out", cat: "gj", gk: "cash", gj: gid, amt: cash, w: `${nm} 원우 ${t} 부조·축의금`, ...base });
     if (fl) change("pay", uid("p"), { k: "out", cat: "gj", gk: "flower", gj: gid, amt: fl, w: `${nm} 원우 ${t} 화환·조화`, ...base });
     ["#eGjCash", "#eGjFlower", "#ePlace", "#eWhat"].forEach(i => $(i).value = ""); setWho(""); toast("경조사를 적었어요"); return; }
-  if (k === "spon" && spWay === "kind") { const nm = $("#eName").value.trim(), val = n("#eAmt"); if (!m && !nm) { err.textContent = "찬조한 원우를 고르거나 이름을 적어 주세요."; return; }
-    if (!w) { err.textContent = "무엇을 찬조했는지 적어 주세요. (예: 송년회 2차 식사 계산)"; $("#eWhat").focus(); return; } if (val < 0) { err.textContent = "금액을 확인해 주세요."; return; }
+  if (k === "spon" && spWay !== "cash") { const gd = spWay === "goods"; const nm = $("#eName").value.trim(), val = n("#eAmt"); if (!m && !nm) { err.textContent = "찬조한 원우를 고르거나 이름을 적어 주세요."; return; }
+    if (!w) { err.textContent = gd ? "어떤 물품인지 적어 주세요. (예: 골프대회 경품 와인 10병)" : "무엇을 찬조했는지 적어 주세요. (예: 송년회 2차 식사 계산)"; $("#eWhat").focus(); return; } if (val < 0) { err.textContent = "금액을 확인해 주세요."; return; }
     const X = await withPh(); if (!X) return;
-    change("pay", uid("p"), { k: "kind", cat: "spon", w, val: val || 0, m, nm: m ? "" : nm, pub: $("#ePub").checked ? 1 : 0, e: $("#eEv").value, ...base, ...X }); rcptDone();
-    ["#eAmt", "#eWhat", "#eName"].forEach(i => $(i).value = ""); setWho(""); toast("직접 계산 찬조를 적었어요"); return; }
+    change("pay", uid("p"), { k: "kind", cat: "spon", t: gd ? "goods" : "meal", w, val: val || 0, m, nm: m ? "" : nm, pub: $("#ePub").checked ? 1 : 0, e: $("#eEv").value, ...base, ...X }); rcptDone();
+    ["#eAmt", "#eWhat", "#eName"].forEach(i => $(i).value = ""); setWho(""); toast(gd ? "물품 찬조를 적었어요" : "식사 계산 찬조를 적었어요"); return; }
   const amt = n("#eAmt"); if (!amt || amt <= 0) { err.textContent = "금액을 넣어 주세요."; $("#eAmt").focus(); return; }
   if (k === "dues") { if (!m) { err.textContent = "회비를 낸 원우를 골라 주세요."; $("#eWhoQ").focus(); return; }
     change("pay", uid("p"), { k: "in", cat: "dues", amt, w: w || "회비", m, ...base }); }
@@ -2692,7 +2744,7 @@ function renderFeeDocs(){
     Z.append(dcard(`참고 · 2025 계획 (회비 ${P.people}명)`, tbl(["구분", "1인×인원", "금액"], r5, [1, 2]), el("p", "s", "2025년 1월 22일 2차 총회 자료의 계획 금액이에요(결산 아님). 감사는 표에 2명·150만원으로 적혀 있어 그대로 옮겼어요. 2025 지출 내역은 위 표의 '2025' 금액이에요."))); }
 }
 let feeTab = 0;
-function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; }
+function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; $("#feeSpon").hidden = feeTab !== 4; if (feeTab === 4) renderSpon(); }
 document.querySelectorAll("#feeTab button").forEach(b => b.onclick = () => { feeTab = +b.dataset.t; showFeeTab(); });
 
 // ---------- 추억 퀴즈 · 명예의 전당 (점수는 모두 같이 봄) ----------
