@@ -337,6 +337,35 @@ html.big .wrap,html.big .sheetin,html.big .gatein{zoom:1.18}
 .seg3 button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600}
 .lab{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 .stack{display:flex;flex-direction:column;gap:10px}
+.audseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.audseg button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font-size:14px;color:var(--muted);white-space:nowrap}
+.audseg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700}
+.audit .aper{margin:2px 0 10px;font-size:12.5px}
+.audl{margin-top:10px}
+.audh{font-size:12.5px;font-weight:700;color:var(--muted);padding:12px 2px 4px;letter-spacing:.02em}
+.aur{border-top:1px solid var(--line)}
+.aur,.aur>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px;align-items:baseline;padding:9px 2px;font-size:14px}
+details.aur{display:block;padding:0}
+.aur>summary{cursor:pointer;list-style:none}
+.aur>summary::-webkit-details-marker{display:none}
+.aur .n{word-break:keep-all;min-width:0}
+.aur .v{font-family:var(--mono);white-space:nowrap;text-align:right}
+.aur .ar{color:var(--muted);font-style:normal;text-align:center;transition:transform .15s}
+.aur[open] .ar{transform:rotate(90deg)}
+.aur .ad{margin:0 2px 10px;font-size:12.5px;color:var(--muted);word-break:keep-all;line-height:1.5}
+.aur.in .v{color:var(--pine)} .aur.out .v{color:var(--rose)}
+.aur.tot{font-weight:700;border-top:1.5px solid var(--ink)} .aur.tot .v{color:var(--ink)}
+.aur.cin,.aur.cout{font-weight:700}
+.aur.cout,.aur.cout>summary{background:var(--pine-soft);border-radius:10px}
+details.aur.cout{margin-top:8px;border-top:0}
+.audplan{margin-top:12px;background:var(--paper);border-radius:10px;padding:10px 12px;display:grid;gap:3px;font-size:13px;word-break:keep-all}
+.audplan small{color:var(--muted);font-size:12px}
+.audsrc{font-size:12px;text-align:center}
+details.plan26>summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+details.plan26>summary::-webkit-details-marker{display:none}
+details.plan26>summary .lab{margin:0}
+details.plan26[open]>summary .ar{transform:rotate(90deg)}
+details.plan26>.stack{margin-top:10px}
 .dnote{background:var(--ochre-soft);color:var(--ochre);border-radius:12px;padding:10px 12px;font-size:13px;margin:0;word-break:keep-all}
 .tbl{overflow-x:auto}
 .tbl td{vertical-align:top;word-break:keep-all}
@@ -896,7 +925,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 
   <section id="s-fee">
     <div class="sh"><h2>회비</h2><small>운영진 입력 · 회비 낸 사람은 운영진만 봄</small></div>
-    <div class="seg3 seg4" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="4" aria-pressed="false">🎁 찬조 현황</button><button type="button" data-t="3" aria-pressed="false">경조사</button><button type="button" data-t="1" aria-pressed="false">규정(초안)</button><button type="button" data-t="2" aria-pressed="false">2026 경비</button></div>
+    <div class="seg3 seg4" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="4" aria-pressed="false">🎁 찬조 현황</button><button type="button" data-t="3" aria-pressed="false">경조사</button><button type="button" data-t="1" aria-pressed="false">규정(초안)</button><button type="button" data-t="2" aria-pressed="false">📊 결산</button></div>
     <div class="card ledger" id="feeLedger">
       <div class="tot" id="tot"></div>
       <p class="s totsub" id="totSub"></p>
@@ -1308,7 +1337,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.23-8";
+const APP_VER = "2026.12.23-9";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2732,7 +2761,8 @@ function renderFeeDocs(){
   A.append(dcard("경조사 지원 (회칙 제18조)", tbl(["구분", "경조금", "화환·조화"], DUES.events), el("p", "s", "회칙에 정해진 기준이에요. 단톡방 공지는 당사자가 동의한 뒤에만 해요.")));
   const GR = $("#gjRuleBody"); GR.innerHTML = ""; GR.append(tbl(["구분", "경조금", "화환·조화"], GJ_RULE), el("p", "s", "범위는 본인, 배우자, 부모, 자녀예요(제17조). 자녀 경사는 행사를 진행할 때, 부모 경사는 칠순, 팔순, 구순 가운데 1회만이에요(최대 4회). 기타 경조사는 임원회가 정해 집행한 뒤 총회 승인을 받고, 다른 기수나 산단 경조사는 회장과 수석부회장이 정해 먼저 집행할 수 있어요. 단체 이동 버스비는 당사자가 부담해요. 본인 결혼의 '조화'는 회칙 원문 표기 그대로예요."));
   A.append(dcard("보고", tbl(["언제", "누가", "무엇을"], DUES.reports)));
-  const B = BUDGET, Z = $("#feeLast"); Z.innerHTML = "";
+  const B = BUDGET, ZZ = $("#feeLast"); ZZ.innerHTML = ""; renderAudit(ZZ);
+  const Zd = el("details", "card plan26"), Zs = el("summary"); Zs.append(el("span", "lab", "참고 · 2026 운영(사업)계획표 (연초 계획)"), el("i", "ar", "›")); Zd.append(Zs); const Z = el("div", "stack"); Zd.append(Z); ZZ.append(Zd);
   Z.append(el("p", "dnote", "2026 운영(사업)계획표예요. 실제 결산이 아니라 연초 계획 금액이고, 2025는 전년도 계획(비교용)이에요."));
   const kp = el("div", "tot"); [["수입(계획)", B.incomeTotal], ["지출(계획)", B.exp26], ["잔액(계획)", B.balance]].forEach(([l, v]) => { const d = el("div"); d.append(el("b", null, wonK(v)), el("small", null, l)); kp.append(d); });
   const kc = el("div", "card"); kc.append(kp); Z.append(kc);
@@ -2756,6 +2786,36 @@ function renderFeeDocs(){
     r5.push({ cls: "sumr", cells: ["회비 합계", `${P.people}명`, wonK(P.duesTotal)] }); P.etc.forEach(x => r5.push([x[0], "", wonK(x[1])]));
     r5.push({ cls: "sumr", cells: ["수입 합계", "", wonK(P.incomeTotal)] }, ["지출 합계", "", wonK(P.exp)], { cls: "sumr", cells: ["남는 금액 (다음 집행부로)", "", wonK(P.balance)] });
     Z.append(dcard(`참고 · 2025 계획 (회비 ${P.people}명)`, tbl(["구분", "1인×인원", "금액"], r5, [1, 2]), el("p", "s", "2025년 1월 22일 2차 총회 자료의 계획 금액이에요(결산 아님). 감사는 표에 2명·150만원으로 적혀 있어 그대로 옮겼어요. 2025 지출 내역은 위 표의 '2025' 금액이에요."))); }
+}
+// 2026-12-23: 결산 탭 — data.js AUDIT(감사보고 자료 기준, 보기 전용). 3년 비교 → 연도 고르기 → 전기 이월·수입·지출·다음 해 이월, 항목을 누르면 설명
+let audY = "2026";
+const manR = n => Math.round(n / 10000).toLocaleString("ko-KR") + "만원";
+function renderAudit(Z){ if (typeof AUDIT === "undefined") return; const W = el("div", "stack audit"); Z.append(W);
+  W.append(el("p", "dnote", "25기 3년 결산이에요. 감사보고 자료를 바탕으로 통장 기준 수입·지출을 정리했고, 원우 모두 볼 수 있어요. 항목을 누르면 설명이 펼쳐져요."));
+  const sum = L => L.reduce((s, x) => s + x[1], 0);
+  const cmp = AUDIT.years.map(y => [y.label, manR(sum(y.income)), manR(sum(y.expense)), manR(y.carryOut)]);
+  W.append(dcard("3년 한눈 비교", tbl(["연도", "수입", "지출", "다음 해 이월"], cmp, [1, 2, 3]), el("p", "s", "수입은 전기 이월을 뺀 금액이에요. 만원 아래는 반올림했어요. 2023~2024는 2년을 묶은 결산이라 크게 보여요.")));
+  const seg = el("div", "seg3 audseg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "결산 연도");
+  AUDIT.years.forEach(y => { const b = el("button", null, y.id === "2023-24" ? "2023~24" : y.id); b.type = "button"; b.setAttribute("aria-pressed", y.id === audY); b.onclick = () => { audY = y.id; renderFeeDocs(); }; seg.append(b); });
+  W.append(seg);
+  const y = AUDIT.years.find(x => x.id === audY) || AUDIT.years[0], inc = sum(y.income), exp = sum(y.expense);
+  const C = el("div", "card"); C.append(el("span", "lab", y.label)); C.append(el("p", "s aper", y.period));
+  const kp = el("div", "tot"); [["수입", inc], ["지출", exp], ["다음 해 이월", y.carryOut]].forEach(([l, v]) => { const d = el("div"); d.append(el("b", null, manR(v)), el("small", null, l)); kp.append(d); }); C.append(kp);
+  const L = el("div", "audl");
+  const line = (cls, name, v, desc) => { if (desc) { const d = el("details", "aur " + cls), sm = el("summary"); sm.append(el("span", "n", name), el("span", "v", won(v)), el("i", "ar", "›")); d.append(sm, el("p", "ad", desc)); return d; }
+    const r = el("div", "aur " + cls); r.append(el("span", "n", name), el("span", "v", won(v)), el("i")); return r; };
+  if (y.carryIn) L.append(line("cin", "전기 이월", y.carryIn, ""));
+  L.append(el("div", "audh", "수입")); y.income.forEach(x => L.append(line("in", x[0], x[1], x[2]))); L.append(line("tot in", "수입 합계", inc, ""));
+  L.append(el("div", "audh", "지출")); y.expense.forEach(x => L.append(line("out", x[0], x[1], x[2]))); L.append(line("tot out", "지출 합계", exp, ""));
+  L.append(line("cout", "다음 해 이월", y.carryOut, y.carryIn ? `전기 이월 ${won(y.carryIn)} + 수입 ${won(inc)} − 지출 ${won(exp)}` : `수입 ${won(inc)} − 지출 ${won(exp)}`));
+  C.append(L);
+  if (y.plan) { const p = y.plan, df = y.carryOut - p.carryGoal, pl = el("div", "audplan");
+    pl.append(el("b", null, "사업계획 대비"), el("span", null, `계획 수입 ${manR(p.income)} · 계획 지출 ${manR(p.expense)} · 이관 목표 ${manR(p.carryGoal)}`), el("span", null, `→ 실제 이관 ${won(y.carryOut)} (목표보다 ${df >= 0 ? "+" : "−"}${manR(Math.abs(df))})`));
+    if (p.memo) pl.append(el("small", null, p.memo)); C.append(pl); }
+  W.append(C);
+  const D = (AUDIT.dues || []).find(d => d.y === y.id);
+  if (D) W.append(dcard(`직책별 회비 기준 · ${y.id === "2023-24" ? "2023~24" : y.id} (${D.n})`, tbl(["직책", "1인 회비"], D.rows.map(r => [r[0], wonK(r[1])]), [1])));
+  W.append(el("p", "s audsrc", "감사보고 자료 기준(통장 기준 수입지출 요약). 미수금·대손 처리는 넣지 않음."));
 }
 let feeTab = 0;
 function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; $("#feeSpon").hidden = feeTab !== 4; if (feeTab === 4) renderSpon(); }
