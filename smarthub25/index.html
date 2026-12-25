@@ -337,6 +337,45 @@ html.big .wrap,html.big .sheetin,html.big .gatein{zoom:1.18}
 .seg3 button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:600}
 .lab{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
 .stack{display:flex;flex-direction:column;gap:10px}
+.fin .finchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.fin .finchips:empty{display:none}
+.fin .finchips span{background:var(--ochre-soft);border-radius:999px;padding:4px 10px;font-size:12.5px;white-space:nowrap}
+.finseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:12px;margin:10px 0 6px}
+.finseg button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.finseg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700}
+.ledger form .finkind,html[data-style] .ledger form .finkind{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ledger form .finkind button,html[data-style] .ledger form .finkind button{grid-column:auto;background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;border-radius:10px;padding:9px 4px;font-size:14px;font-weight:600;white-space:nowrap}
+.ledger form .finkind button[aria-pressed="true"],html[data-style] .ledger form .finkind button[aria-pressed="true"]{border-color:var(--pine);background:var(--pine-soft);color:var(--pine)}
+.ledger textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;font-size:15px;font-family:inherit;color:var(--ink);resize:vertical}
+.finrow{border-top:1px solid var(--line)} .finrow:first-child{border-top:0}
+.finrow>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px;align-items:center;padding:10px 2px;cursor:pointer;list-style:none}
+.finrow>summary::-webkit-details-marker{display:none}
+.finrow .l{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.finrow .l b{font-size:14.5px}
+.finrow .l small{display:block;color:var(--muted);font-size:12px}
+.finrow .r{text-align:right;white-space:nowrap}
+.finrow .r .v{display:block;font-family:var(--mono);font-weight:600;font-size:14px}
+.finrow .ar{color:var(--muted);text-align:center;transition:transform .15s}
+.finrow[open] .ar{transform:rotate(90deg)}
+.fpill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
+.fpill.wait{background:var(--ochre-soft);color:#8a5a00} .fpill.done{background:var(--pine-soft);color:var(--pine)} .fpill.memo{background:var(--sky-soft);color:var(--sky)}
+.finbody{padding:0 2px 12px;display:grid;gap:6px;font-size:13.5px;word-break:keep-all}
+.finbody .kv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;align-items:start}
+.finbody .kv span:first-child{color:var(--muted)}
+.finbody .fbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.finbody .fbtns .btn{padding:8px 12px;font-size:13.5px}
+.findone{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper);border-radius:12px;padding:10px}
+.findone .full{grid-column:1/-1}
+.findone input,.findone select{width:100%;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:14.5px;color:var(--ink)}
+.findone label.chk{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.findone label.chk input{width:18px;height:18px;flex:none;accent-color:var(--pine)}
+.finlog .lg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 2px;border-top:1px solid var(--line);font-size:13px;word-break:keep-all}
+.finlog .lg span:first-child{font-family:var(--mono);color:var(--muted)}
+.finlog .lg small{color:var(--muted)}
+.finlog .bk{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 2px;border-top:1px solid var(--line);font-size:13px}
+.finlog .bk button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:12.5px;white-space:nowrap}
+.finlog select{margin:8px 0}
+@media (max-width:420px){.finseg button{font-size:12.5px}}
 .audseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--line);padding:4px;border-radius:12px}
 .audseg button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font-size:14px;color:var(--muted);white-space:nowrap}
 .audseg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700}
@@ -751,6 +790,9 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 .ledger form .rcpt .rpaste,html[data-style] .ledger form .rcpt .rpaste{grid-column:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;border-radius:10px;padding:9px 6px;font-size:14px;font-weight:600}
 .rcpt .thumbs:empty{display:none}
 .exp .rth{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.finbody .rth{display:flex;gap:6px;flex-wrap:wrap}
+.finbody .rth .th{width:64px;height:64px;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--paper)}
+.finbody .rth .th img{width:100%;height:100%;object-fit:cover;display:block}
 .exp .rth .th{width:44px;height:44px;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--paper)}
 .exp .rth .th img{width:100%;height:100%;object-fit:cover;display:block}
 /* ===== 2026-12-23: 장부 원우 찾기(이름·초성) ===== */
@@ -768,7 +810,8 @@ html[data-style="motion"] .slogan .sl-t{text-shadow:0 1px 0 #c99a1e,0 2px 0 #b58
 .spway{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ledger form .lk.spway,html[data-style] .ledger form .lk.spway{grid-template-columns:repeat(3,minmax(0,1fr))}
 #feeTab.seg4{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:560px){#feeTab.seg4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#feeTab.seg4[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:560px){#feeTab.seg4,#feeTab.seg4[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sponl{margin-top:8px}
 .sprow{border-top:1px solid var(--line)} .sprow:first-child{border-top:0}
 .sprow>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 10px;align-items:center;padding:11px 2px;cursor:pointer;list-style:none}
@@ -972,7 +1015,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 
   <section id="s-fee">
     <div class="sh"><h2>회비</h2><small>운영진 입력 · 회비 낸 사람은 운영진만 봄</small></div>
-    <div class="seg3 seg4" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="4" aria-pressed="false">🎁 찬조 현황</button><button type="button" data-t="3" aria-pressed="false">경조사</button><button type="button" data-t="1" aria-pressed="false">규정(초안)</button><button type="button" data-t="2" aria-pressed="false">📊 결산</button></div>
+    <div class="seg3 seg4" id="feeTab"><button type="button" data-t="0" aria-pressed="true">장부</button><button type="button" data-t="4" aria-pressed="false">🎁 찬조 현황</button><button type="button" data-t="3" aria-pressed="false">경조사</button><button type="button" data-t="1" aria-pressed="false">규정(초안)</button><button type="button" data-t="2" aria-pressed="false">📊 결산</button><button type="button" data-t="5" aria-pressed="false" hidden>🔒 재무관리</button></div>
     <div class="card ledger" id="feeLedger">
       <div class="tot" id="tot"></div>
       <p class="s totsub" id="totSub"></p>
@@ -1025,6 +1068,32 @@ details.art summary span:nth-child(2){word-break:keep-all}
       <details class="paid" id="gjRule"><summary>📜 경조금 기준 보기 (회칙 제18조)</summary><div id="gjRuleBody"></div></details>
       <div id="gjList"></div>
       <button type="button" class="btn pri" id="gjAdd" hidden style="margin-top:10px">＋ 경조사 입력</button>
+    </div>
+    <div class="card ledger fin" id="feeFin" hidden>
+      <p class="s" style="margin-top:0">🔒 회장·사무국장·재무만 보는 재무관리예요. 모임 공식 활동으로 개인 돈을 먼저 쓴 것(선지출)과 그 처리, 재무 메모를 적어요.</p>
+      <div class="tot" id="finTot"></div>
+      <div class="finchips" id="finWho"></div>
+      <div class="finseg" id="finF" role="group" aria-label="재무 기록 고르기"><button type="button" data-f="wait" aria-pressed="true">⏳ 처리 대기</button><button type="button" data-f="done" aria-pressed="false">✅ 처리 완료</button><button type="button" data-f="memo" aria-pressed="false">📝 메모</button><button type="button" data-f="all" aria-pressed="false">전체</button></div>
+      <div id="finList"></div>
+      <details class="paid finadd" id="finAdd"><summary>＋ 새로 적기</summary>
+        <form id="finForm" autocomplete="off">
+          <div class="full finkind" id="finKind"><button type="button" data-k="adv" aria-pressed="true">🧾 개인 선지출</button><button type="button" data-k="memo" aria-pressed="false">📝 재무 메모</button></div>
+          <select id="fWho" class="full" aria-label="돈을 먼저 낸 사람"></select>
+          <input id="fDate" type="date" aria-label="날짜">
+          <input id="fAmt" type="text" inputmode="numeric" data-won placeholder="금액" aria-label="금액">
+          <input id="fWhat" class="full" maxlength="80" placeholder="무엇에 썼나요 (예: 송년회 현수막 제작)" aria-label="내용">
+          <input id="fEv" class="full" maxlength="40" list="fEvList" placeholder="관련 행사 (고르거나 직접 입력, 없으면 비워 두세요)" aria-label="관련 행사"><datalist id="fEvList"></datalist>
+          <textarea id="fNote" class="full" rows="2" maxlength="500" placeholder="메모 (예: 회장님 승인 받음, 재무 통장에서 돌려줄 예정)" aria-label="메모"></textarea>
+          <div class="full rcpt" id="fRcpt">
+            <div class="rbtns"><label class="btn" for="fRcptFile">🧾 영수증 사진</label><input type="file" id="fRcptFile" accept="image/*" multiple hidden><button type="button" class="btn rpaste" id="fRcptPaste">📋 붙여넣기</button></div>
+            <div class="thumbs" id="fRcptPend"></div>
+            <small class="s" id="fRcptMsg">영수증은 사진 고르기, 붙여넣기(Ctrl+V), 끌어다 놓기로 넣을 수 있어요 (최대 3장)</small>
+          </div>
+          <p class="full err" id="fErr"></p>
+          <button type="submit" id="fGo">선지출 적기</button>
+        </form>
+      </details>
+      <details class="paid finlog" id="finLog"><summary>🗂️ 기록 로그·백업</summary><div id="finLogBody"></div></details>
     </div>
     <div class="stack" id="feeRule" hidden></div>
     <div class="stack" id="feeLast" hidden></div>
@@ -1392,7 +1461,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.24-1";
+const APP_VER = "2026.12.25-1";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1458,14 +1527,34 @@ async function push(){
       const body = JSON.stringify(doc);
       const r = await fetch(STORE, { method: "POST", headers: { "content-type": "text/plain" }, body }); if (!r.ok) throw 0;
       try { fetch(STORE + "-bak-" + kNow().getUTCHours(), { method: "POST", headers: { "content-type": "text/plain" }, body }); } catch(e) {}
+      setTimeout(() => { flushLog().catch(() => {}); dayBackup(body, countAll(doc)).catch(() => {}); }, 0);
       seen = mmAll(seen, state); remote = seen; LS.set("sh-seen", seen); keepSnap(seen);
       local = EMPTY(); LS.set("sh-local", local);
       pending = false; LS.set("sh-pending", false); online = true;
     } catch(e) { online = false; } finally { pushing = null; merge(); renderAll(); } })();
   return pushing;
 }
+// 2026-12-25: 기록 로그 — 바꿀 때마다 한 줄씩 모아 두었다가 저장할 때 STORE-log-날짜 문서에 덧붙임(익명 글·댓글은 누가 썼는지 안 남김)
+const LOG_SKIP = new Set(["wps", "rem", "mrs"]);
+function logSum(kind, o){ if (!o) return ""; if (o.aw) return "익명"; const t = String(o.title || o.w || o.text || o.q || o.name || o.n || "").replace(/\s+/g, " ").slice(0, 30);
+  return [t, o.amt ? won(o.amt) : o.val ? "약 " + won(o.val) : ""].filter(Boolean).join(" · "); }
+function logAdd(kind, id, cur, patch){ if (LOG_SKIP.has(kind) || (kind === "cfg" && id === "sched")) return; try { const o = { ...cur, ...patch }, anon = !!(o.aw || (kind === "bbs" && o.t === "anon"));
+  const q = LS.get("sh-logq", []); q.push({ i: uid("l"), t: Date.now(), by: anon ? "" : (meKey || ""), k: kind, id, a: patch.del ? "del" : (cur && cur.at ? "edit" : "add"), s: anon ? "익명" : logSum(kind, o) }); LS.set("sh-logq", q.slice(-400)); } catch(e) {} }
+const LOGD = d => STORE + "-log-" + d, DAYB = d => STORE + "-day-" + d, MONB = m => STORE + "-mon-" + m, BAKIDX = STORE + "-bakidx";
+async function flushLog(){ const q = LS.get("sh-logq", []); if (!q.length) return; const by = {}; q.forEach(e => { const d = new Date(e.t + TZ * 3600e3).toISOString().slice(0, 10); (by[d] = by[d] || []).push(e); });
+  for (const [d, L] of Object.entries(by)) { let doc = {}; try { const t = await getText(LOGD(d)); doc = t && t.trim() ? JSON.parse(t) : {}; } catch(e) { return; }   // 읽기 실패면 다음에 다시
+    const E = doc.e || {}; L.forEach(e => E[e.i] = e); await putText(LOGD(d), JSON.stringify({ v: 1, d, e: E })); }
+  const sent = new Set(q.map(e => e.i)); LS.set("sh-logq", LS.get("sh-logq", []).filter(e => !sent.has(e.i))); }
+// 2026-12-25: 하루치·한 달치 백업 — 그날(그달) 처음 저장할 때 전체 기록을 따로 남김. 이미 있으면 덮어쓰지 않음(지우지 않음)
+async function dayBackup(body, n){ const d = today(), m = d.slice(0, 7); if (LS.get("sh-bakday", "") === d) return;
+  try { const t1 = await getText(DAYB(d)); let made = [];
+    if (!t1 || !t1.trim()) { await putText(DAYB(d), body); made.push(["d", d]); }
+    const t2 = await getText(MONB(m)); if (!t2 || !t2.trim()) { await putText(MONB(m), body); made.push(["m", m]); }
+    if (made.length) { let ix = {}; try { const t = await getText(BAKIDX); ix = t && t.trim() ? JSON.parse(t) : {}; } catch(e) { ix = null; }
+      if (ix) { ix.days = ix.days || {}; ix.mons = ix.mons || {}; made.forEach(([k, v]) => (k === "d" ? ix.days : ix.mons)[v] = { at: Date.now(), n, kb: Math.round(body.length / 1024), by: meKey || "" }); await putText(BAKIDX, JSON.stringify(ix)); } }
+    LS.set("sh-bakday", d); } catch(e) {} }
 function change(kind, id, patch){
-  const cur = (state[kind] || {})[id] || {}; local[kind] = { ...(local[kind] || {}), [id]: { ...cur, ...patch, at: Date.now() } };
+  const cur = (state[kind] || {})[id] || {}; logAdd(kind, id, cur, patch); local[kind] = { ...(local[kind] || {}), [id]: { ...cur, ...patch, at: Date.now() } };
   LS.set("sh-local", local); pending = true; LS.set("sh-pending", true); merge(); renderAll(); clearTimeout(change.t); change.t = setTimeout(push, 500);
 }
 function syncText(){
@@ -2951,8 +3040,106 @@ function renderMRBan(){ const B = $("#mrBan"), d = +today().slice(8, 10), ym = p
   B.hidden = false; B.innerHTML = ""; B.append(el("span", "cr", "👑")); const t = el("div"); t.append(el("b", null, `${ymLabel(ym)} 활동 리포트가 나왔어요`), el("small", null, [S.top.length ? `찬조왕 ${S.top.map(g => g.name).join("·")} 님` : "", R.length ? `활동왕 ${memLabel(R[0][0])} 님` : ""].filter(Boolean).join(" · ")));
   B.append(t, el("span", "go", "보기 ›")); const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "리포트 배너 닫기"); x.onclick = e => { e.stopPropagation(); LS.set("sh-mr-x", ym); renderMRBan(); }; B.append(x);
   B.onclick = () => openMR(ym); }
+// 2026-12-25: 재무관리(운영진 전용) — 장부 운영진(회장·사무국장·재무)이 로그인했을 때만 탭이 보임
+// fin[id] = { k: "adv"(개인 선지출)|"memo", m(낸 사람), d, w, amt, ev(행사 글자), note, ph:[사진id], st: "wait"|"done", done: { d, how, by, at, pay(장부 지출 id), note }, by, c, del }
+const finOk = () => meOk() && isAccMem(meKey) && canL();
+const fins = () => Object.entries(state.fin || {}).filter(([, f]) => f && !f.del).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c || 0) - (a[1].c || 0));
+let finF = "wait", finK = "adv", finPh = [], finBusy = false;
+const FIN_HOW = ["통장 이체", "현금", "회비·찬조와 상계", "기타"];
+function finWhoOpts(){ const S = $("#fWho"); if (S.contains(document.activeElement) && S.options.length) return; const keep = S.value || meKey; S.innerHTML = "";
+  const st = new Set(accs()), L = actMems().slice().sort((a, b) => (st.has(b) - st.has(a)) || memLabel(a).localeCompare(memLabel(b), "ko"));
+  const o0 = el("option", null, "돈을 먼저 낸 사람 고르기"); o0.value = ""; S.append(o0); L.forEach(k => { const o = el("option", null, memLabel(k) + (st.has(k) ? " (운영진)" : "")); o.value = k; S.append(o); }); S.value = keep;
+  const D = $("#fEvList"); D.innerHTML = ""; evs().slice(-40).forEach(e => { const o = el("option"); o.value = e.title; D.append(o); }); }
+function finFormSet(){ document.querySelectorAll("#finKind button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === finK)); const adv = finK === "adv";
+  $("#fWho").hidden = !adv; $("#fAmt").hidden = !adv; $("#fRcpt").hidden = !adv; $("#fEv").hidden = !adv;
+  $("#fWhat").placeholder = adv ? "무엇에 썼나요 (예: 송년회 현수막 제작)" : "메모 제목 (예: 2027 회비 통장 정리 방법)"; $("#fNote").placeholder = adv ? "메모 (예: 회장님 승인 받음, 재무 통장에서 돌려줄 예정)" : "내용"; $("#fNote").rows = adv ? 2 : 4; $("#fGo").textContent = adv ? "선지출 적기" : "재무 메모 적기"; }
+document.querySelectorAll("#finKind button").forEach(b => b.onclick = () => { finK = b.dataset.k; $("#fErr").textContent = ""; finFormSet(); });
+function renderFinPh(){ const T = $("#fRcptPend"); T.innerHTML = ""; finPh.forEach((p, i) => { const d = el("div", "th"), im = el("img"); im.src = p.th; im.alt = "올릴 영수증"; const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "영수증 빼기"); x.onclick = () => { finPh.splice(i, 1); renderFinPh(); }; d.append(im, x); T.append(d); }); }
+$("#fRcptFile").onchange = async () => { await addPhotos($("#fRcptFile").files, finPh, 3, "#fRcptMsg", renderFinPh); $("#fRcptFile").value = ""; };
+$("#fRcptPaste").onclick = () => pasteBtn(finPh, 3, "#fRcptMsg", renderFinPh);
+photoDrop("feeFin", () => finK === "adv" ? finPh : [], 3, "#fRcptMsg", renderFinPh);
+$("#finForm").onsubmit = async ev => { ev.preventDefault(); if (finBusy) return; const err = $("#fErr"); err.textContent = ""; if (!finOk()) { err.textContent = "회장·사무국장·재무만 적을 수 있어요. 장부 운영진으로 로그인해 주세요."; return; }
+  const d = $("#fDate").value || today(), w = $("#fWhat").value.trim(), note = $("#fNote").value.trim();
+  if (finK === "memo") { if (!w && !note) { err.textContent = "메모 제목이나 내용을 적어 주세요."; return; }
+    change("fin", uid("f"), { k: "memo", d, w: w || note.slice(0, 30), note, by: meKey, c: Date.now() }); ["#fWhat", "#fNote"].forEach(i => $(i).value = ""); toast("재무 메모를 적었어요"); finF = "memo"; renderFin(); return; }
+  const m = $("#fWho").value, amt = wonVal($("#fAmt").value);
+  if (!m) { err.textContent = "돈을 먼저 낸 사람을 골라 주세요."; $("#fWho").focus(); return; } if (!amt) { err.textContent = "금액을 넣어 주세요."; $("#fAmt").focus(); return; } if (!w) { err.textContent = "무엇에 썼는지 적어 주세요."; $("#fWhat").focus(); return; }
+  let ph = []; if (finPh.length) { finBusy = true; $("#fGo").disabled = true;
+    try { for (let i = 0; i < finPh.length; i++) { $("#fRcptMsg").textContent = `영수증 올리는 중 ${i + 1}/${finPh.length}`; const pid = uid(""); await putText(TH(pid), finPh[i].th); await putText(PH(pid), finPh[i].full); phCache["t" + pid] = finPh[i].th; phCache["p" + pid] = finPh[i].full; ph.push(pid); } }
+    catch(e) { err.textContent = "영수증을 올리지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; return; } finally { finBusy = false; $("#fGo").disabled = false; } }
+  change("fin", uid("f"), { k: "adv", m, d, w, amt, ev: $("#fEv").value.trim(), note, ph, st: "wait", by: meKey, c: Date.now() });
+  finPh = []; renderFinPh(); $("#fRcptMsg").textContent = "영수증은 사진 고르기, 붙여넣기(Ctrl+V), 끌어다 놓기로 넣을 수 있어요 (최대 3장)";
+  ["#fWhat", "#fNote", "#fAmt", "#fEv"].forEach(i => $(i).value = ""); toast("선지출을 적었어요 · 처리 대기"); finF = "wait"; renderFin(); };
+const finOpen = new Set();
+function renderFin(){ const tb = document.querySelector('#feeTab button[data-t="5"]'), ok = finOk(); if (tb) tb.hidden = !ok; $("#feeTab").dataset.n = ok ? 6 : 5;
+  if (!ok) { if (feeTab === 5) { feeTab = 0; showFeeTab(); } return; }
+  finWhoOpts(); if (!$("#fDate").value) $("#fDate").value = today();
+  const A = fins(), adv = A.filter(([, f]) => f.k === "adv"), wait = adv.filter(([, f]) => f.st !== "done"), done = adv.filter(([, f]) => f.st === "done"), y = today().slice(0, 4);
+  const sumA = L => L.reduce((s, [, f]) => s + (f.amt || 0), 0), dy = done.filter(([, f]) => ((f.done || {}).d || f.d || "").startsWith(y));
+  const T = $("#finTot"); T.innerHTML = ""; [[wait.length + "건", "처리 대기"], [won(sumA(wait)), "돌려줄 돈"], [won(sumA(dy)), y + " 처리 완료"]].forEach(([v, l]) => { const d = el("div"); d.append(el("b", null, v), el("small", null, l)); T.append(d); });
+  const W = $("#finWho"); W.innerHTML = ""; const per = {}; wait.forEach(([, f]) => per[f.m] = (per[f.m] || 0) + (f.amt || 0)); Object.entries(per).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => W.append(el("span", null, `⏳ ${memLabel(k)} ${won(v)}`)));
+  document.querySelectorAll("#finF button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === finF));
+  const L = finF === "wait" ? wait : finF === "done" ? done : finF === "memo" ? A.filter(([, f]) => f.k === "memo") : A, X = $("#finList");
+  if ((X.querySelector(".findone") || X.contains(document.activeElement) && document.activeElement !== document.body) && X.dataset.f === finF) { if ($("#finLog").open) renderFinLog(); return; }   // 처리 칸을 적는 중이면 목록을 다시 그리지 않음
+  X.dataset.f = finF; X.innerHTML = "";
+  if (!L.length) X.append(el("p", "s", finF === "wait" ? "처리할 선지출이 없어요. 👍" : "아직 적힌 기록이 없어요."));
+  L.forEach(([id, f]) => { const d = el("details", "finrow"); if (finOpen.has(id)) d.open = true;
+    const sm = el("summary"), l = el("div", "l"), r = el("div", "r"), memo = f.k === "memo";
+    l.append(el("b", null, (memo ? "📝 " : "") + (f.w || "")), el("small", null, [md(f.d || today()), memo ? memLabel(f.by) + " 메모" : memLabel(f.m) + " 님이 먼저 냄", f.ev || ""].filter(Boolean).join(" · ")));
+    if (!memo) r.append(el("span", "v", won(f.amt || 0))); const pill = el("span", "fpill " + (memo ? "memo" : f.st === "done" ? "done" : "wait"), memo ? "메모" : f.st === "done" ? "✅ 처리" : "⏳ 대기"); r.append(pill);
+    sm.append(l, r, el("span", "ar", "›")); sm.addEventListener("click", () => { d.open ? finOpen.delete(id) : finOpen.add(id); }); d.append(sm);
+    const B = el("div", "finbody"), kv = (k, v) => { if (!v) return; const x = el("div", "kv"); x.append(el("span", null, k), el("span", null, v)); B.append(x); };
+    if (f.note) kv(memo ? "내용" : "메모", f.note);
+    if (f.ph && f.ph.length) { const th = el("div", "rth"); f.ph.forEach(pid => { const t = thumbEl(pid); t.querySelector("img").alt = "영수증"; th.append(t); }); kv("영수증", " "); B.lastChild.lastChild.replaceWith(th); }
+    kv("적은 사람", `${memLabel(f.by)} · ${tstr(f.c)}`);
+    if (!memo && f.st === "done" && f.done) { const dn = f.done; kv("처리", `${md(dn.d)} ${dn.how || ""} · ${memLabel(dn.by)}${dn.pay ? " · 장부 지출로 적음" : ""}`); if (dn.note) kv("처리 메모", dn.note); }
+    const bt = el("div", "fbtns");
+    if (!memo && f.st !== "done") { const go = el("button", "btn pri", "✅ 처리하기"); go.type = "button"; go.onclick = () => finDoneForm(B, id, f); bt.append(go); }
+    if (!memo && f.st === "done") { const un = el("button", "btn", "처리 취소"); un.type = "button"; armed(un, "처리 취소", "한 번 더 누르면 대기로 돌려요", () => { const dn = f.done || {}; if (dn.pay && (state.pay || {})[dn.pay]) change("pay", dn.pay, { del: 1 }); change("fin", id, { st: "wait", done: null }); toast("처리 대기로 돌렸어요"); }); bt.append(un); }
+    const del = el("button", "btn warn", "지우기"); del.type = "button"; armed(del, "지우기", "한 번 더 누르면 지워요", () => { change("fin", id, { del: 1 }); toast("지웠어요 · 기록 로그와 백업에는 남아요"); }); bt.append(del);
+    B.append(bt); d.append(B); X.append(d); });
+  if ($("#finLog").open) renderFinLog(); }
+document.querySelectorAll("#finF button").forEach(b => b.onclick = () => { finF = b.dataset.f; renderFin(); });
+function finDoneForm(B, id, f){ if (B.querySelector(".findone")) return; const F = el("div", "findone");
+  const dI = el("input"); dI.type = "date"; dI.value = today(); dI.setAttribute("aria-label", "처리한 날");
+  const hS = el("select"); hS.setAttribute("aria-label", "처리 방법"); FIN_HOW.forEach(h => { const o = el("option", null, h); o.value = h; hS.append(o); });
+  const nI = el("input", "full"); nI.placeholder = "처리 메모 (예: 재무 통장에서 이체)"; nI.maxLength = 100;
+  const lb = el("label", "chk full"), cb = el("input"); cb.type = "checkbox"; cb.checked = true; lb.append(cb, document.createTextNode("장부에 지출로도 적습니다 (모임 통장에서 돈이 나갈 때)"));
+  const cS = el("select", "full"); cS.setAttribute("aria-label", "장부 지출 분류"); [["evt", "행사비"], ["ops", "운영비"], ["gift", "선물·기념품"], ["gj", "경조사비"], ["etc", "기타"]].forEach(([v, t]) => { const o = el("option", null, "장부 분류: " + t); o.value = v; cS.append(o); }); cS.value = f.ev ? "evt" : "ops";
+  hS.onchange = () => { const off = hS.value === "회비·찬조와 상계"; if (off) cb.checked = false; };
+  cb.onchange = () => { cS.hidden = !cb.checked; };
+  const ok = el("button", "btn pri full", "처리 완료로 적기"); ok.type = "button";
+  const no = el("button", "btn full", "그만두기"); no.type = "button"; no.onclick = () => { F.remove(); renderFin(); };
+  ok.onclick = () => { const dd = dI.value || today(), X = { d: dd, how: hS.value, by: meKey, at: Date.now(), note: nI.value.trim() }; F.remove();
+    if (cb.checked) { const pid = uid("p"); change("pay", pid, { k: "out", cat: cS.value, amt: f.amt, w: `${f.w} (선지출 정산 · ${memLabel(f.m)})`, d: dd, by: meKey, c: Date.now(), fin: id, ...(f.ph && f.ph.length ? { ph: f.ph } : {}), ...(f.ev ? { et: f.ev } : {}) }); X.pay = pid; }
+    finOpen.delete(id); change("fin", id, { st: "done", done: X }); toast(cb.checked ? "처리 완료 · 장부 지출로도 적었어요" : "처리 완료로 적었어요"); };
+  F.append(dI, hS, nI, lb, cS, ok, no); B.insertBefore(F, B.querySelector(".fbtns")); }
+// 기록 로그·백업 보기
+const KIND_KO = { pay: "장부", fin: "재무관리", ev: "일정", rev: "후기", cmt: "후기 댓글", bbs: "게시글", bcm: "게시글 댓글", att: "참석", mem: "원우 정보", cfg: "설정", off: "임원", acc: "장부 운영진", adm: "관리자", poll: "투표", vote: "투표", gj: "경조사", push: "공지 알림", qm: "퀴즈", qz: "퀴즈", qs: "퀴즈", todo: "할 일", opw: "비밀번호", doc: "문서", blk: "차단" };
+let logDay = "", logCache = {};
+async function renderFinLog(){ const B = $("#finLogBody"); if (!B) return; if (!logDay) logDay = today();
+  if (!B.dataset.on) { B.dataset.on = 1; B.innerHTML = ""; B.append(el("p", "s", "앱에서 무엇이 바뀌었는지 날짜별로 남아요(누가·언제·무엇). 익명 글·댓글은 누가 썼는지 남기지 않아요. 앱 자료가 날아가도 아래 백업으로 되살릴 수 있어요."));
+    const S = el("select"); S.id = "logDay"; S.setAttribute("aria-label", "로그 날짜"); for (let i = 0; i < 31; i++) { const d = new Date(Date.now() + TZ * 3600e3 - i * 864e5).toISOString().slice(0, 10), o = el("option", null, d + (i === 0 ? " (오늘)" : "")); o.value = d; S.append(o); } S.value = logDay;
+    S.onchange = () => { logDay = S.value; renderFinLog(); }; B.append(S, el("div", "lgl"), el("h4", null, "💾 백업"), el("div", "bkl"));
+    const dl = el("button", "btn", "📦 지금 전체 기록 내려받기"); dl.type = "button"; dl.onclick = async () => { try { const t = await getText(STORE); dlFile(`스마트허브25기 앱 기록 백업 ${today()}.json`, t); } catch(e) { toast("내려받지 못했어요. 인터넷 연결을 확인해 주세요."); } };
+    B.append(dl, el("p", "s", "내려받은 파일은 다운로드 폴더에 저장돼요. 사진은 따로 저장돼 있어 이 파일에는 사진 번호만 들어가요.")); }
+  const LL = B.querySelector(".lgl"); LL.innerHTML = ""; LL.append(el("p", "s", "불러오는 중…"));
+  try { const t = logCache[logDay] && logDay !== today() ? logCache[logDay] : await getText(LOGD(logDay)); logCache[logDay] = t; const doc = t && t.trim() ? JSON.parse(t) : {}, E = Object.values(doc.e || {}).concat(logDay === today() ? LS.get("sh-logq", []).filter(e => new Date(e.t + TZ * 3600e3).toISOString().slice(0, 10) === logDay) : []);
+    const U = {}; E.forEach(e => U[e.i] = e); const R = Object.values(U).sort((a, b) => b.t - a.t); LL.innerHTML = "";
+    if (!R.length) LL.append(el("p", "s", "이날 남은 기록이 없어요."));
+    R.slice(0, 300).forEach(e => { const r = el("div", "lg"), tt = new Date(e.t + TZ * 3600e3); const c = el("span"); c.append(document.createTextNode(`${e.by ? memLabel(e.by) : "익명"} · ${KIND_KO[e.k] || e.k} ${e.a === "del" ? "지움" : e.a === "edit" ? "고침" : "새로 적음"}`)); if (e.s) c.append(el("small", null, " · " + e.s));
+      r.append(el("span", null, `${pad(tt.getUTCHours())}:${pad(tt.getUTCMinutes())}`), c); LL.append(r); }); }
+  catch(e) { LL.innerHTML = ""; LL.append(el("p", "s", "로그를 불러오지 못했어요.")); }
+  const BL = B.querySelector(".bkl"); BL.innerHTML = "";
+  try { const t = await getText(BAKIDX), ix = t && t.trim() ? JSON.parse(t) : {}; const days = Object.entries(ix.days || {}).sort((a, b) => b[0].localeCompare(a[0])), mons = Object.entries(ix.mons || {}).sort((a, b) => b[0].localeCompare(a[0]));
+    BL.append(el("p", "s", `하루 백업 ${days.length}개 · 한 달 백업 ${mons.length}개 (지우지 않고 쌓여요). 시간별 백업 24개도 따로 돌아가요.`));
+    [...mons.slice(0, 6).map(x => ["m", ...x]), ...days.slice(0, 14).map(x => ["d", ...x])].forEach(([k, d, v]) => { const r = el("div", "bk"); r.append(el("span", null, `${k === "m" ? "📅 " + d + " 한 달" : "🗓️ " + d} · 기록 ${v.n || "?"}개 · ${v.kb || "?"}KB`));
+      const b = el("button", null, "내려받기"); b.type = "button"; b.onclick = async () => { try { const tx = await getText(k === "m" ? MONB(d) : DAYB(d)); dlFile(`스마트허브25기 앱 기록 백업 ${d}.json`, tx); } catch(e) { toast("내려받지 못했어요."); } }; r.append(b); BL.append(r); }); }
+  catch(e) { BL.append(el("p", "s", "백업 목록을 불러오지 못했어요.")); } }
+$("#finLog").addEventListener("toggle", () => { if ($("#finLog").open) renderFinLog(); });
+function dlFile(name, text){ const a = el("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("내려받았어요 · 다운로드 폴더"); }
 let feeTab = 0;
-function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; $("#feeSpon").hidden = feeTab !== 4; if (feeTab === 4) renderSpon(); }
+function showFeeTab(){ document.querySelectorAll("#feeTab button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.t === feeTab)); $("#feeLedger").hidden = feeTab !== 0; $("#feeRule").hidden = feeTab !== 1; $("#feeLast").hidden = feeTab !== 2; $("#feeGj").hidden = feeTab !== 3; $("#feeSpon").hidden = feeTab !== 4; if (feeTab === 4) renderSpon(); $("#feeFin").hidden = feeTab !== 5; if (feeTab === 5) { renderFin(); finFormSet(); } }
 document.querySelectorAll("#feeTab button").forEach(b => b.onclick = () => { feeTab = +b.dataset.t; showFeeTab(); });
 
 // ---------- 추억 퀴즈 · 명예의 전당 (점수는 모두 같이 봄) ----------
@@ -3043,7 +3230,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderMRBan(); mrAuto(); } catch(e) {} try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
+  renderAdmin(); renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderMRBan(); mrAuto(); } catch(e) {} try { renderFin(); } catch(e) {} try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
