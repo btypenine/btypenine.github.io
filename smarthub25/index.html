@@ -1504,7 +1504,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.28-2";
+const APP_VER = "2026.12.28-3";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1813,7 +1813,7 @@ function renderNext(){
     $("#ddPill").textContent = "다음 일정 준비 중"; return; }
   const dd = dDiff(e.d), ddTx = dd > 0 ? `D-${dd}` : dd === 0 ? "오늘!" : "진행 중";
   N.append(el("span", "dd" + (dd <= 0 ? " today" : ""), ddTx));
-  const h = el("h3", null, wj(e.title)); if (e.draft) h.append(el("span", "draft", "(안)")); if (e.org) h.append(el("span", "tagA", "협회")); N.append(h, infoRows(e));
+  const h = el("h3", null, wj(e.title)); if (e.draft) h.append(el("span", "draft", "(안)")); if (e.org && !/^\[협회\]/.test(e.title)) h.append(el("span", "tagA", "협회")); N.append(h, infoRows(e));
   if (e.memo) N.append(el("p", "s", e.memo));
   N.append(attBlock(e));
   const b = el("div", "btns"); b.style.marginTop = "10px"; const rb = el("button", "btn", "✍️ 후기쓰기 " + (revsFor(e.id).length || "")); rb.type = "button"; rb.onclick = () => openBoard(e.id);
@@ -1826,7 +1826,7 @@ function renderPlan(){
   VF.forEach(e => { const m = e.d.slice(0, 7); if (m !== lastM) { P.append(el("div", "mon", `${+m.slice(5)}월`)); lastM = m; }
     const b = el("button", "evr" + (evEnd(e) < today() ? " past" : "") + (nx && nx.id === e.id ? " nx" : "")); b.type = "button";
     const dt = el("span", "dt"); dt.append(el("b", null, String(+e.d.slice(8))), el("small", null, wk(e.d) + (e.d2 ? "~" : "")));
-    const tt = el("span", "tt"); const tb = el("b", null, wj(e.title)); if (e.draft) tb.append(el("span", "draft", "(안)")); if (e.org) tb.append(el("span", "tagA", "협회")); if (audIds(e)) tb.append(el("span", "tagL", "🔒 " + audLabel(e))); tt.append(tb, el("small", null, [e.t, e.place].filter(Boolean).join(" · ") || "장소·시간 추후 안내"));
+    const tt = el("span", "tt"); const tb = el("b", null, wj(e.title)); if (e.draft) tb.append(el("span", "draft", "(안)")); if (e.org && !/^\[협회\]/.test(e.title)) tb.append(el("span", "tagA", "협회")); if (audIds(e)) tb.append(el("span", "tagL", "🔒 " + audLabel(e))); tt.append(tb, el("small", null, [e.t, e.place].filter(Boolean).join(" · ") || "장소·시간 추후 안내"));
     const A = attOf(e.id), n = revsFor(e.id).length; const ct = el("span", "ct", (A.yes.length ? `✅${A.yes.length + A.fam}` : "") + (n ? ` 💬${n}` : ""));
     b.append(dt, tt, ct); b.onclick = () => openEv(e.id); P.append(b); });
   if (!VF.some(e => evEnd(e) >= today())) P.append(el("p", "s", "앞으로 잡힌 행사가 없어요. 정해지면 여기에 올라와요."));
@@ -1848,7 +1848,7 @@ function renderEvSheet(){
 // ---------- 협회 행사·공개 범위 (2026-12-11) ----------
 // 행사 칸: org "협회"(협회 행사), host 주관, aud "all"(원우 모두) | "staff"(운영진 3명: 임원 명단의 실무 운영진) | "off"(임원진 전체) | "sel"(audm 원우id 목록), grp 같은 묶음(정기 행사), ops 0이면 운영진 실무 알림 안 감(협회 행사는 기본 0)
 // 관리자는 모든 행사를 봄. 일부 공개 행사는 화면에서만 가리는 것(저장소에는 남음)
-const GRP_NM = { golf: "경영자골프회 운동", mt: "경영자산악회", policy: "정책위원회 정책간담회", yugwan: "유관기관 정책간담회", kisu: "기수회장·사무국장 간담회", acad: "아카데미 기수 행사", forum: "조찬포럼" };
+const GRP_NM = { golf: "25기 골프 월례회", mt: "경영자산악회", policy: "정책위원회 정책간담회", yugwan: "유관기관 정책간담회", kisu: "기수회장·사무국장 간담회", acad: "아카데미 기수 행사", forum: "조찬포럼" };
 const AUD_NM = { all: "원우 모두", staff: "운영진 3명", off: "임원진", sel: "골라서" };
 const offIds = staffOnly => { const N = new Set(Object.values(offs()).filter(o => o && !o.del && o.n && (!staffOnly || o.g === "staff")).map(o => o.n)); const L = actMems().filter(k => N.has(memOf(k).name)); return L.length ? L : (staffOnly ? [...ACC0] : []); };
 const audOf = e => e && ["staff", "off", "sel"].includes(e.aud) ? e.aud : "all";
