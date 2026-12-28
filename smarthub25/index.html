@@ -8,6 +8,11 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f5a43">
+<meta property="og:title" content="스마트허브 25기">
+<meta property="og:description" content="25기 일정·참석 체크·후기를 한곳에서 · 링크를 누르면 바로 열려요">
+<meta property="og:image" content="https://btypenine.github.io/smarthub25/icon-512.png">
+<meta property="og:url" content="https://btypenine.github.io/smarthub25/">
+<meta property="og:type" content="website">
 <script>try{var L=localStorage,J=function(k){return JSON.parse(L.getItem(k)||"null")},S=J("sh-style"),T=J("sh-tone"),O=J("sh-theme"),H=document.documentElement;if(!S&&O&&O!=="auto"){S=O==="contrast"?"clear":"basic";T={night:1,gold:1,violet:1}[O]?"dark":"light";}S=S||"bright";H.dataset.style=S;H.dataset.tone=S==="bright"?"light":(!T||T==="auto")?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):T;}catch(e){}</script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -400,6 +405,15 @@ html.tk section{scroll-margin-top:160px}
 .amt.pend{opacity:.6}
 .pendok{display:inline-block;margin-top:6px;border:1px solid var(--pine);background:var(--pine-soft);color:var(--pine);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
 .btn.thxcp{width:100%;margin-top:8px;font-size:13.5px}
+.shareb{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--paper)}
+.shareb .shh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.shareb .shh b{font-size:15px;white-space:nowrap}
+.shareb .shtg{display:flex;gap:4px;background:var(--line);padding:3px;border-radius:10px}
+.shareb .shtg button{border:0;background:transparent;border-radius:8px;padding:5px 10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.shareb .shtg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700}
+.shareb textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:14px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--card);resize:vertical}
+.shareb .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shareb .btns .btn{flex:1 1 auto;white-space:nowrap}
 .evspon{margin-top:12px;background:linear-gradient(135deg,#fff8dc,#fff1c2);border:1px solid #f0d27a;border-radius:14px;padding:12px 14px;word-break:keep-all}
 .evspon h3{margin:0 0 6px;font-size:15px;color:#5a3b00}
 .evspon .esr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #ecd38a;font-size:14px}
@@ -1500,11 +1514,12 @@ details.art summary span:nth-child(2){word-break:keep-all}
   <small>25기 명단에 있는 휴대폰 번호로 확인해요. 번호가 바뀌었거나 들어가지지 않으면 사무국장에게 알려 주세요.</small>
 </div></div>
 
+<script>var HASH_AT_LOAD = location.hash || "";</script>
 <script src="data.js"></script>
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.28-4";
+const APP_VER = "2026.12.28-5";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1845,7 +1860,32 @@ function renderEvSheet(){
   B.append(b);
   const cb = el("div", "btns"); cb.style.marginTop = "6px"; const g = el("a", "btn", "📅 구글 캘린더"); g.href = gcalUrl(e); g.target = "_blank"; g.rel = "noopener";
   const ic = el("button", "btn", "🗓️ 캘린더 파일"); ic.type = "button"; ic.onclick = () => saveFile(`25기 ${e.title}.ics`, icsText(e), "text/calendar"); cb.append(g, ic); B.append(cb);
+  B.append(shareBlock(e));
 }
+// 2026-12-28: 카톡 공지 — 누르면 그 일정이 바로 열리는 링크(#ev=id)와 짧은 공지글을 자동으로 만듦. 글은 고쳐서 복사하거나 카톡으로 바로 보냄
+let shareLong = false;
+const evLink = e => `${APP_URL}#ev=${e.id}`;
+function shareText(e, long){ const dd = Math.round((new Date(e.d + "T00:00:00") - new Date(today() + "T00:00:00")) / 864e5);
+  const dtag = dd > 0 ? ` (D-${dd})` : dd === 0 ? " (오늘)" : "";
+  const L = ["📢 25기 일정 안내", "", `【${e.title}】`, `📅 ${evDate(e)}${e.t ? " " + e.t : ""}${dtag}`];
+  if (e.place) L.push(`📍 ${e.place}`);
+  if (long) { if (e.plan) L.push(`📝 ${e.plan}`); if (e.meal) L.push(`🍽️ ${e.meal}`); if (e.fee) L.push(`💰 참가비 ${e.fee}`); if (e.meet) L.push(`🚩 ${e.meet}`); if (e.park) L.push(`🚗 ${e.park}`); if (e.prep) L.push(`🎒 ${e.prep}`); if (e.memo) L.push("", e.memo);
+    const A = attOf(e.id); if (A.yes.length) L.push("", `지금까지 참석 ${A.yes.length}명${A.fam ? ` + 가족 ${A.fam}명` : ""}`); }
+  L.push("", `👉 참석 여부는 앱에서 눌러 주세요${e.rsvp ? ` (${mdw(e.rsvp)}까지)` : ""}`, evLink(e));
+  if (audIds(e)) L.push("(참석 대상 원우만 열어 볼 수 있어요)");
+  return L.join("\n"); }
+function shareBlock(e){ const W = el("div", "shareb"), hd = el("div", "shh");
+  hd.append(el("b", null, "📣 카톡으로 알리기"));
+  const tg = el("div", "shtg"); [["짧게", false], ["자세히", true]].forEach(([t, v]) => { const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", shareLong === v); b.onclick = () => { shareLong = v; ta.value = shareText(e, v); tg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }; tg.append(b); });
+  hd.append(tg); W.append(hd);
+  const ta = el("textarea"); ta.id = "shTx"; ta.rows = 7; ta.value = shareText(e, shareLong); ta.setAttribute("aria-label", "카톡 공지글 (고쳐서 보낼 수 있어요)"); W.append(ta);
+  const bt = el("div", "btns"), cp = el("button", "btn pri", "📋 공지글 복사"), sh = el("button", "btn", "📤 카톡으로 보내기"), lk = el("button", "btn", "🔗 링크만 복사");
+  [cp, sh, lk].forEach(x => x.type = "button");
+  cp.onclick = () => copyText(ta.value);
+  lk.onclick = () => copyText(evLink(e));
+  sh.onclick = async () => { if (navigator.share) { try { await navigator.share({ text: ta.value }); return; } catch(err) { if (err && err.name === "AbortError") return; } } copyText(ta.value); toast("복사했어요 · 카톡 단톡방에 붙여 넣어 주세요"); };
+  bt.append(cp, sh, lk); W.append(bt, el("p", "s", "링크를 누르면 앱이 열리면서 이 일정이 바로 떠요. 글은 위 칸에서 고쳐서 보낼 수 있어요."));
+  return W; }
 // ---------- 협회 행사·공개 범위 (2026-12-11) ----------
 // 행사 칸: org "협회"(협회 행사), host 주관, aud "all"(원우 모두) | "staff"(운영진 3명: 임원 명단의 실무 운영진) | "off"(임원진 전체) | "sel"(audm 원우id 목록), grp 같은 묶음(정기 행사), ops 0이면 운영진 실무 알림 안 감(협회 행사는 기본 0)
 // 관리자는 모든 행사를 봄. 일부 공개 행사는 화면에서만 가리는 것(저장소에는 남음)
@@ -3303,7 +3343,8 @@ const toggleBig = () => { const on = !document.documentElement.classList.contain
 $("#bigPill").onclick = toggleBig; $("#setBig").onclick = toggleBig;
 $("#setOut").onclick = () => { meKey = ""; LS.set("sh-me", ""); if (admin) setAdmin(false); showGate(); };
 const isKakao = /KAKAOTALK/i.test(navigator.userAgent);
-function openOutside(){ location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(APP_URL); }
+const HASH0 = HASH_AT_LOAD;   // 2026-12-28: 카톡 안에서 일정 링크(#ev=…)를 열면 밖의 브라우저로 넘길 때도 그 일정이 열리게
+function openOutside(){ location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(APP_URL + (HASH0 || "")); }
 if (isKakao) { $("#kko").hidden = false; $("#kkoBtn").onclick = openOutside;
   let tried = false; try { tried = !!sessionStorage.getItem("sh-kko"); sessionStorage.setItem("sh-kko", "1"); } catch(e) {}
   if (!tried) setTimeout(openOutside, 700); }
