@@ -378,7 +378,10 @@ html.big .wrap,html.big .sheetin,html.big .gatein{zoom:1.18}
 @media (max-width:420px){.finseg button{font-size:12.5px}}
 .tick{display:flex;align-items:stretch;height:42px;border-radius:14px;overflow:hidden;cursor:pointer;background:linear-gradient(90deg,#2e1d00,#4d3300);color:#ffe7a3;box-shadow:0 6px 16px rgba(120,80,0,.25)}
 .tick[hidden]{display:none}
-.wrap>.tick{margin:0 -16px -22px;border-radius:0;position:relative;z-index:2}
+.wrap>.tick{margin:0 -16px -22px;border-radius:0;position:sticky;top:0;z-index:7;height:calc(42px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+html.tk .bar{top:calc(42px + env(safe-area-inset-top));padding-top:6px}
+html.tk .upd{top:160px}
+html.tk section{scroll-margin-top:160px}
 .tick .lbl{flex:none;display:flex;align-items:center;padding:0 12px;background:linear-gradient(135deg,#ffd25a,#f4b228);color:#3a2400;font-weight:800;font-size:13.5px;white-space:nowrap}
 .tick .vw{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .tick .tr{display:flex;width:max-content}
@@ -387,7 +390,9 @@ html.big .wrap,html.big .sheetin,html.big .gatein{zoom:1.18}
 .tick .set span{padding:0 22px 0 0;margin-left:22px;white-space:nowrap;font-size:14.5px;position:relative}
 .tick .set span::before{content:"✦";position:absolute;left:-16px;color:#f4b228;font-size:11px;top:3px}
 .tick .set span b{color:#fff}
-.tick .set span small{color:#d9b866;font-size:12px}
+.tick .set span .ta{font-style:normal;color:#ffd25a;font-weight:700;margin:0 8px}
+.tick .set span .ta::before,.tick .set span small::before{content:"|";color:#7a5a1a;margin-right:8px;font-weight:400}
+.tick .set span small{color:#ecd9a6;font-size:13.5px}
 .tick .go{flex:none;display:flex;align-items:center;padding:0 10px;color:#f4b228;font-weight:800}
 .tick:hover .tr,.tick:focus .tr{animation-play-state:paused}
 @keyframes tickm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -963,6 +968,8 @@ details.art summary span:nth-child(2){word-break:keep-all}
   .wrap{max-width:1040px;display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:28px;row-gap:0;align-items:start;padding:0 24px 80px}
   .wrap>*{grid-column:2;margin-bottom:22px}
   .wrap>.tick{grid-column:1 / -1;grid-row:1;margin:0}
+  html.tk .wrap>nav.bar,html.tk .wrap>.bento{top:58px;max-height:calc(100vh - 74px)}
+  html.tk section{scroll-margin-top:60px}
   .wrap>.hero{grid-row:2;grid-column:1 / -1;margin-left:0;margin-right:0;border-radius:0 0 28px 28px}
   html .wrap>nav.bar{grid-column:1;grid-row:3 / span 60;position:sticky;top:16px;margin:0;padding:10px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:18px;background:var(--card);max-height:calc(100vh - 32px);overflow:auto}
   html .wrap>nav.bar a,html .wrap>nav.bar button{flex-direction:row;justify-content:flex-start;gap:10px;height:44px;padding:0 14px;font-size:14.5px;letter-spacing:0}
@@ -1497,7 +1504,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.28-1";
+const APP_VER = "2026.12.28-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -3196,11 +3203,15 @@ const sponRecs = () => [...pays().filter(([,p]) => p.k === "in" && catOf(p) === 
 let tickKey = "";
 function renderTick(){ const T = $("#sponTick"); if (!T) return; const from = new Date(Date.now() + TZ * 3600e3 - 30 * 864e5).toISOString().slice(0, 10);
   const L = sponRecs().filter(([, p]) => p.pub && (p.d || "") >= from && (p.d || "") <= today()).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c || 0) - (a[1].c || 0));
-  const items = L.map(([, p]) => { const ev = evName(p); return [p.k === "kind" ? (p.t === "goods" ? "🎁" : "🍽️") : "💰", sponWho(p, false), p.k === "kind" ? (p.t === "goods" ? `물품 찬조 「${p.w}」` : `「${p.w}」 계산`) : wonKo(p.amt) + " 찬조", ev ? `· ${ev}` : "", md(p.d)]; });
+  // 2026-12-28: 순서 = 인원 / 금액(또는 물품·식사 계산) / 행사 · 내용
+  const items = L.map(([, p]) => { const isK = p.k === "kind", gd = isK && p.t === "goods";
+    const amt = isK ? (gd ? "🎁 물품 찬조" : "🍽️ 식사 계산") + (p.val ? ` (약 ${wonKo(p.val)})` : "") : "💰 " + wonKo(p.amt);
+    const w = (p.w || "").trim(), txt = [evName(p), w && w !== "찬조" ? w : ""].filter(Boolean).join(" · "); return [sponWho(p, false), amt, txt]; });
   const key = JSON.stringify(items); if (key === tickKey) return; tickKey = key;
+  document.documentElement.classList.toggle("tk", !!items.length);
   if (!items.length) { T.hidden = true; T.innerHTML = ""; return; } T.hidden = false; T.innerHTML = "";
   const lb = el("span", "lbl", "🎉 감사합니다"), vw = el("div", "vw"), tr = el("div", "tr"), set = el("div", "set");
-  items.forEach(([ic, who, what, ev, d]) => { const sp = el("span"); sp.append(document.createTextNode(ic + " "), el("b", null, who), document.createTextNode(` ${what} ${ev}`), el("small", null, " " + d)); set.append(sp); });
+  items.forEach(([who, amt, txt]) => { const sp = el("span"); sp.append(el("b", null, who), el("i", "ta", amt)); if (txt) sp.append(el("small", null, txt)); set.append(sp); });
   tr.append(set); vw.append(tr); T.append(lb, vw, el("span", "go", "›"));
   requestAnimationFrame(() => { const one = set.innerHTML; let w = set.scrollWidth || 1; const need = vw.clientWidth + 40; let k = 1; while (w * k < need && k < 20) k++; set.innerHTML = one.repeat(k);
     tr.append(set.cloneNode(true)); const sw = set.scrollWidth || w * k; tr.style.setProperty("--dur", Math.max(12, Math.round(sw / 55)) + "s"); tr.classList.add("run"); });
