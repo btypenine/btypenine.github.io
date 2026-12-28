@@ -1519,7 +1519,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.28-5";
+const APP_VER = "2026.12.28-6";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2418,7 +2418,7 @@ const opwRec = k => { const r = (state.opw || {})[k]; return r && !r.del && r.h 
 const defPw = k => { const m = memOf(k); const d = digits(m && m.hp); return d.length >= 4 ? "00" + d.slice(-4) : ""; };
 const accLogged = () => { if (!meOk() || !isAccMem(meKey) || LS.get("sh-acc-k", "") !== meKey) return false; const tok = LS.get("sh-acc-h", ""), r = opwRec(meKey); return !!tok && (r ? tok === r.h : tok === "default"); };
 const canL = () => adminValid() || accLogged();
-const CAT = { dues: "회비", spon: "찬조", evt: "행사비", gj: "경조사비", gift: "선물·기념품", ops: "운영비", etc: "기타" };
+const CAT = { carry: "이월", dues: "회비", spon: "찬조", evt: "행사비", gj: "경조사비", gift: "선물·기념품", ops: "운영비", etc: "기타" };
 const catOf = p => p.cat || (p.k === "in" ? "dues" : "etc");          // 예전 입금 기록은 회비로 봄(이름 가림)
 const canDel = rec => adminValid() || (canL() && rec.by === meKey);
 const gjs = () => Object.entries(state.gj || {}).filter(([,g]) => g && !g.del && g.d).sort((a, b) => b[1].d.localeCompare(a[1].d) || (b[1].c||0) - (a[1].c||0));
@@ -2478,9 +2478,10 @@ document.querySelectorAll("#ldgKind button").forEach(b => b.onclick = () => { ld
 function renderLedger(){
   const CL = canL(); $("#ldgIn").hidden = !CL; $("#gjAdd").hidden = !CL;
   const L = pays(); const sum = f => L.filter(f).reduce((s, [,p]) => s + p.amt, 0);
-  const inn = sum(([,p]) => p.k === "in" && !p.pend), out = sum(([,p]) => p.k === "out"), PN = L.filter(([,p]) => p.k === "in" && p.pend);
-  const T = $("#tot"); T.innerHTML = ""; [["수입", inn], ["지출", out], ["잔액", inn - out]].forEach(([l, v]) => { const d = el("div"); d.append(el("b", null, won(v)), el("small", null, l)); T.append(d); });
-  const KD = kinds(); $("#totSub").textContent = (L.length ? `수입: 회비 ${won(sum(([,p]) => p.k === "in" && catOf(p) === "dues"))} · 찬조 ${won(sum(([,p]) => p.k === "in" && !p.pend && catOf(p) === "spon"))}` : "") + (PN.length ? ` · ⏳ 입금 대기 찬조 ${PN.length}건 ${won(PN.reduce((s, [,p]) => s + p.amt, 0))} (잔액 제외)` : "") + (KD.length ? `${L.length ? " · " : ""}식사·물품 찬조 ${KD.length}건 (잔액 제외)` : "");
+  const cry = sum(([,p]) => p.k === "in" && catOf(p) === "carry"), inn = sum(([,p]) => p.k === "in" && !p.pend && catOf(p) !== "carry"), out = sum(([,p]) => p.k === "out"),   // 2026-12-28: 이월(넘겨받은 돈)은 수입과 따로, 잔액에는 더함
+    PN = L.filter(([,p]) => p.k === "in" && p.pend);
+  const T = $("#tot"); T.innerHTML = ""; [["수입", inn], ["지출", out], ["잔액", cry + inn - out]].forEach(([l, v]) => { const d = el("div"); d.append(el("b", null, won(v)), el("small", null, l)); T.append(d); });
+  const KD = kinds(); $("#totSub").textContent = (cry ? `이월(넘겨받은 돈) ${won(cry)} · ` : "") + (L.length ? `수입: 회비 ${won(sum(([,p]) => p.k === "in" && catOf(p) === "dues"))} · 찬조 ${won(sum(([,p]) => p.k === "in" && !p.pend && catOf(p) === "spon"))}` : "") + (PN.length ? ` · ⏳ 입금 대기 찬조 ${PN.length}건 ${won(PN.reduce((s, [,p]) => s + p.amt, 0))} (잔액 제외)` : "") + (KD.length ? `${L.length ? " · " : ""}식사·물품 찬조 ${KD.length}건 (잔액 제외)` : "");
   if (CL) {
     const ws = $("#eWho"); if (!ws.contains(document.activeElement)) { const keep = ws.value; ws.innerHTML = ""; const o0 = el("option", null, ""); o0.value = ""; ws.append(o0); members().forEach(([k, m]) => { const o = el("option", null, m.name + (m.co ? " · " + m.co : "")); o.value = k; ws.append(o); }); ws.value = keep; if (keep) setWho(keep); }
     const es = $("#eEv"); if (!es.contains(document.activeElement)) { const keep = es.value; es.innerHTML = ""; const o0 = el("option", null, "관련 행사 (선택)"); o0.value = ""; es.append(o0); const ot = el("option", null, "✏️ 직접 입력"); ot.value = "__tx"; es.append(ot); evs().forEach(e => { const o = el("option", null, `${md(e.d)} ${e.title}`); o.value = e.id; es.append(o); }); es.value = keep; }
