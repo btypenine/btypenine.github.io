@@ -1504,7 +1504,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.28-3";
+const APP_VER = "2026.12.28-4";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1776,6 +1776,7 @@ const attOf = id => { const L = Object.entries(state.att || {}).filter(([k, a]) 
   // 미리 받은 명단(att0): 본인이 따로 누르기 전까지 참석으로 셈
   const pre = (EV0.find(x => x.id === id) || {}).att0 || {}, seen = new Set(L.map(a => a.m)), partOf = m => Object.keys(pre).find(k => pre[k].includes(m)) || "";
   Object.entries(pre).forEach(([pt, ms]) => ms.forEach(m => { if (!seen.has(m) && memOf(m) && !memOf(m).del) { L.push({ m, go: "y", fam: 0, part: pt, pre: 1 }); seen.add(m); } }));
+  ((EV0.find(x => x.id === id) || {}).no0 || []).forEach(m => { if (!seen.has(m) && memOf(m) && !memOf(m).del) { L.push({ m, go: "n", fam: 0, pre: 1 }); seen.add(m); } });   // 미리 받은 불참 명단
   L.forEach(a => { if (a.go === "y" && !a.part) a.part = partOf(a.m); });
   const yes = L.filter(a => a.go === "y"); return { all: L, yes, no: L.filter(a => a.go === "n"), maybe: L.filter(a => a.go === "m"), fam: yes.reduce((s, a) => s + (a.fam || 0), 0) }; };
 const myAtt = id => (state.att || {})[id + "|" + meKey] || attOf(id).all.find(a => a.m === meKey) || {};
@@ -3204,9 +3205,9 @@ let tickKey = "";
 function renderTick(){ const T = $("#sponTick"); if (!T) return; const from = new Date(Date.now() + TZ * 3600e3 - 30 * 864e5).toISOString().slice(0, 10);
   const L = sponRecs().filter(([, p]) => p.pub && (p.d || "") >= from && (p.d || "") <= today()).sort((a, b) => (b[1].d || "").localeCompare(a[1].d || "") || (b[1].c || 0) - (a[1].c || 0));
   // 2026-12-28: 순서 = 인원 / 금액(또는 물품·식사 계산) / 행사 · 내용
-  const items = L.map(([, p]) => { const isK = p.k === "kind", gd = isK && p.t === "goods";
+  const items = L.map(([, p]) => { const isK = p.k === "kind", gd = isK && p.t === "goods", nm0 = sponName(p) || "익명";
     const amt = isK ? (gd ? "🎁 물품 찬조" : "🍽️ 식사 계산") + (p.val ? ` (약 ${wonKo(p.val)})` : "") : "💰 " + wonKo(p.amt);
-    const w = (p.w || "").trim(), txt = [evName(p), w && w !== "찬조" ? w : ""].filter(Boolean).join(" · "); return [sponWho(p, false), amt, txt]; });
+    const w = (p.w || "").trim(), txt = [evName(p), w && w !== "찬조" ? w : ""].filter(Boolean).join(" · "); return [nm0, amt, txt]; });   // 2026-12-28: 전광판은 이름만(직함 없이)
   const key = JSON.stringify(items); if (key === tickKey) return; tickKey = key;
   document.documentElement.classList.toggle("tk", !!items.length);
   if (!items.length) { T.hidden = true; T.innerHTML = ""; return; } T.hidden = false; T.innerHTML = "";
