@@ -985,6 +985,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
   html.tk .wrap>nav.bar,html.tk .wrap>.bento{top:58px;max-height:calc(100vh - 74px)}
   html.tk section{scroll-margin-top:60px}
   .wrap>.hero{grid-row:2;grid-column:1 / -1;margin-left:0;margin-right:0;border-radius:0 0 28px 28px}
+  html:not(.tk) .wrap>.hero{grid-row:1 / span 2}
   html .wrap>nav.bar{grid-column:1;grid-row:3 / span 60;position:sticky;top:16px;margin:0;padding:10px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:18px;background:var(--card);max-height:calc(100vh - 32px);overflow:auto}
   html .wrap>nav.bar a,html .wrap>nav.bar button{flex-direction:row;justify-content:flex-start;gap:10px;height:44px;padding:0 14px;font-size:14.5px;letter-spacing:0}
   html .wrap>nav.bar a i,html .wrap>nav.bar button i{font-size:19px}
@@ -998,6 +999,20 @@ details.art summary span:nth-child(2){word-break:keep-all}
   html .wrap>.bento .tl.dd{grid-column:1 / -1 !important}
 }
 
+/* 2026-12-29: 알림 보내기 바로가기 · 받는 사람 고르기 */
+.adminbar{flex-wrap:wrap}
+.adminbar .abx{display:flex;gap:6px;flex:none;margin-left:auto}
+.adminbar .abx button{white-space:nowrap;padding:6px 11px;font-size:13px;font-weight:600}
+.adminbar #adminPush{background:var(--rose);color:var(--card);border-color:var(--rose)}
+.adminbar.off{background:var(--pine-soft);color:var(--pine)} .adminbar.off #adminPush{background:var(--pine);border-color:var(--pine);color:var(--on)}
+.pkc{display:flex;flex-wrap:wrap;gap:5px}
+.pkc:empty{display:none}
+.pkc button{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap;border-radius:99px;padding:5px 10px;background:var(--pine);color:var(--on)}
+.pkc button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.preach{font-size:13px;line-height:1.55;border-radius:12px;padding:9px 12px;background:var(--ochre-soft);word-break:keep-all}
+.preach b{white-space:nowrap}
+.pres{font-size:13.5px;line-height:1.55;border-radius:12px;padding:10px 12px;background:var(--pine-soft);word-break:keep-all}
+.hrow .hb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 /* 2026-12-29: 운영진 회의자료 */
 .bar a[hidden]{display:none!important}
 .mtgl{display:flex;flex-direction:column;gap:8px}
@@ -1050,7 +1065,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="upd" id="upd" hidden><span>새 버전이 있어요</span><button type="button" id="updBtn">지금 적용</button></div>
   <div class="inst" id="inst"><div style="flex:1"><b>앱처럼 쓰기</b><br><span id="instTx">홈 화면에 추가하면 아이콘으로 바로 열려요.</span></div><button type="button" id="instBtn">설치</button><button type="button" class="x" id="instX" aria-label="닫기">✕</button></div>
-  <div class="adminbar" id="adminBar" hidden><span id="adminBarTx">🔑 관리자 로그인 중</span><button type="button" id="adminOff">로그아웃</button></div>
+  <div class="adminbar" id="adminBar" hidden><span id="adminBarTx">🔑 관리자 로그인 중</span><span class="abx"><button type="button" id="adminPush">🔔 알림 보내기</button><button type="button" id="adminOff">로그아웃</button></span></div>
   <div class="kko" id="kko" hidden><div style="flex:1"><b>카카오톡 안에서 열렸어요</b><br>설치하려면 크롬·사파리에서 열어야 해요.</div><button type="button" id="kkoBtn">다른 브라우저로 열기</button></div>
 
   <div class="pollban" id="pollBan" hidden></div>
@@ -1245,13 +1260,16 @@ details.art summary span:nth-child(2){word-break:keep-all}
       <label class="fld">알림을 누르면 열 곳<select id="pTo"></select></label>
       <div class="fld">받는 사람<div class="seg" id="pWho"><button type="button" data-w="all" aria-pressed="true">👥 원우 모두</button><button type="button" data-w="sel" aria-pressed="false">☑️ 골라서 보내기</button></div></div>
       <div class="pick" id="pPick" hidden>
-        <div class="pkq"><button type="button" class="btn sm" id="pkAll">모두</button><button type="button" class="btn sm" id="pkOff">임원</button><button type="button" class="btn sm" id="pkNone">모두 해제</button><select id="pkEv" aria-label="행사 참석자 고르기"></select></div>
-        <input type="text" id="pkFind" placeholder="이름·회사로 찾기" aria-label="원우 찾기">
+        <div class="pkq"><button type="button" class="btn sm" id="pkOps">운영진</button><button type="button" class="btn sm" id="pkOff">임원</button><button type="button" class="btn sm" id="pkAll">모두</button><button type="button" class="btn sm" id="pkNone">모두 해제</button><select id="pkEv" aria-label="행사 참석자 고르기"></select></div>
+        <div class="pkc" id="pkSel" aria-label="고른 원우"></div>
+        <input type="text" id="pkFind" autocomplete="off" placeholder="원우 찾기 (이름·초성·회사)" aria-label="원우 찾기">
         <div class="pkl" id="pkList"></div>
         <small class="s" id="pkCnt"></small>
       </div>
       <label class="chkrow"><input type="checkbox" id="pHome" checked> 앱 첫 화면에도 7일 동안 띄우기 (골라서 보내면 받는 원우에게만 보임)</label>
+      <div class="preach" id="pReach"></div>
       <button type="button" class="btn pri" id="pSend">🔔 원우 모두에게 보내기</button>
+      <div class="pres" id="pRes" role="status" hidden></div>
       <small class="s" id="pNote">휴대폰 알림은 ntfy 앱에서 채널을 구독한 원우에게 가요. 골라서 보내는 알림은 각자 "내 채널"을 구독해야 휴대폰에 오고, 구독 안 한 원우도 앱 첫 화면에서는 봐요. 구독 안내: 설정 → 알림 받기</small>
     </div>
     <div class="card"><span class="lab">보낸 알림</span><div class="hist" id="pHist"></div></div>
@@ -1565,7 +1583,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.29-1";
+const APP_VER = "2026.12.29-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1963,7 +1981,7 @@ function renderAudEd(){
   $("#fAudTx").textContent = !L ? "원우 모두의 연간 일정에 보이고, 알림도 모두에게 가요." : `${L.length}명에게만 보여요: ${L.slice(0, 8).map(memLabel).join(", ")}${L.length > 8 ? " 외" : ""} (관리자는 늘 봄)`;
   if (fAud !== "sel") return;
   const q = $("#fAudFind").value.trim(), B = $("#fAudList"), sc = B.scrollTop; B.innerHTML = "";
-  actMems().map(k => [k, memOf(k)]).filter(([, m]) => !q || (m.name + " " + (m.co || "")).includes(q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
+  actMems().map(k => [k, memOf(k)]).filter(([, m]) => pkHit(m, q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
     const lb = el("label", fAudSel.has(k) ? "on" : ""), i = el("input"); i.type = "checkbox"; i.checked = fAudSel.has(k);
     i.onchange = () => { if (i.checked) fAudSel.add(k); else fAudSel.delete(k); renderAudEd(); }; lb.append(i, document.createTextNode(m.name)); B.append(lb); });
   B.scrollTop = sc;
@@ -2685,7 +2703,7 @@ $("#nPush").onclick = async () => { const e = evOf(nSel); if (!e || !adminValid(
 // ---------- 알림 (ntfy) ----------
 // 2026-12-11: ntfy(구독한 원우)와 웹 푸시(앱에서 알림 켠 원우) 둘 다로 보냄. 둘 다 실패해야 오류
 async function ntfyPub(o){ let ok = false; try { const r = await fetch(NTFY, { method: "POST", body: JSON.stringify({ topic: TOPIC, icon: APP_URL + "icon-192.png", ...o }) }); ok = r.ok; } catch(e) {}
-  try { if ((await wpSend(o, null)) >= 0) ok = true; } catch(e) {} if (!ok) throw 0; return {}; }
+  let w = -1; try { w = await wpSend(o, null); if (w >= 0) ok = true; } catch(e) { w = -1; } if (!ok) throw 0; return { wp: w }; }
 // ---------- 웹 푸시 (2026-12-11): 앱에서 "알림 켜기" → 폰에 바로 알림. 보내기는 Cloudflare Worker(PUSH_URL)가 함 ----------
 // wps["원우id|기기id"] = { m, sub(구독 정보), ua, c, del }. PUSH_URL이 비어 있으면 웹 푸시는 숨김(ntfy만)
 const PUSH_URL = "https://smarthub25-push.nines-account.workers.dev/", VAPID_PUB = "BJbm1TIYiWg6DjbFLoltQES3u-E7uNzrFVwLYKByeQ1uUlYAPgtmU5lN0f74ceAqkoEd9oLLFefXO_pfpPzTLog";
@@ -2779,10 +2797,13 @@ const adminValid = () => !!(admin && meOk() && isAdminMem(meKey) && pwCfg() && L
 async function pwHash(pw, salt){ const enc = new TextEncoder(); const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode("smarthub25|" + salt), iterations: 150000 }, key, 256);
   return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join(""); }
-function setAdmin(v){ admin = v; LS.set("sh-admin", v); if (!v) LS.set("sh-admin-h", ""); renderAll(); }
+let admThen = null;   // 로그인한 뒤 이어서 할 일(알림 보내기 바로가기)
+function setAdmin(v){ admin = v; LS.set("sh-admin", v); if (!v) LS.set("sh-admin-h", ""); renderAll(); if (v && admThen) { const f = admThen; admThen = null; setTimeout(f, 350); } }
+function goPush(){ const f = () => { $("#s-push").scrollIntoView({ behavior: "smooth", block: "start" }); }; if (adminValid()) f(); else { admThen = f; openAdm(); } }
 function renderAdmin(){
   if (admin && !adminValid()) { admin = false; LS.set("sh-admin", false); LS.set("sh-admin-h", ""); }   // 명단에서 빠졌거나 비밀번호가 바뀌면 자동 로그아웃
-  $("#adminBar").hidden = !admin; if (admin) $("#adminBarTx").textContent = `🔑 관리자 로그인 중 · ${memLabel(meKey)}`;
+  const abMe = meOk() && isAdminMem(meKey); $("#adminBar").hidden = !admin && !abMe; $("#adminBar").classList.toggle("off", !admin); $("#adminOff").hidden = !admin;
+  $("#adminBarTx").textContent = admin ? `🔑 관리자 로그인 중 · ${memLabel(meKey)}` : `🔑 ${memLabel(meKey)}님은 관리자예요`;
   $("#adminTgl").hidden = !(meOk() && isAdminMem(meKey));
   $("#adminTglB").textContent = admin ? "관리자 (로그인 중)" : "관리자 로그인";
   $("#adminTx").textContent = admin ? "관리자 명단 · 비밀번호 · 로그아웃" : "일정·장부·명단 고치기, 공지문·알림 보내기";
@@ -2816,7 +2837,7 @@ function drawAdmSheet(){
     members().filter(([k]) => !C.includes(k)).forEach(([k, m]) => { const ro = rolesOf(m.name); const o = el("option", null, m.name + (ro.length ? " · " + ro.join("·") : "")); o.value = k; P.append(o); }); }
 }
 $("#accAdd").onclick = () => { const k = $("#accPick").value; if (!k || !adminValid()) return; change("acc", k, { del: false, by: meKey }); toast(`${memLabel(k)}님이 장부를 적을 수 있어요`); };
-$("#adminTgl").onclick = openAdm;
+$("#adminTgl").onclick = () => { admThen = null; openAdm(); }; $("#adminPush").onclick = goPush;
 $("#adminOff").onclick = () => { setAdmin(false); toast("관리자에서 로그아웃했어요"); };
 $("#aOut").onclick = () => { setAdmin(false); closeSheet("admSheet"); toast("관리자에서 로그아웃했어요"); };
 $("#aPw").addEventListener("keydown", e => { if (e.key === "Enter") $("#aGo").click(); });
@@ -2961,34 +2982,48 @@ function renderBanner(){
   const x = el("button", null, "✕"); x.type = "button"; x.setAttribute("aria-label", "이 알림 닫기"); x.onclick = () => { LS.set("sh-bann-x", p.id); renderBanner(); };
   B.append(d, x);
 }
-function renderPushAdmin(){ if (!$("#pPick").contains(document.activeElement)) renderPick(); if (PUSH_URL) $("#pNote").textContent = `앱에서 알림을 켠 원우 ${actMems().filter(wpOnFor).length}명에게는 폰으로 바로 가요(골라서 보내기 목록의 🔔 표시). ntfy를 구독한 원우에게도 가요. 둘 다 안 한 원우는 앱 첫 화면에서 봐요.`;
+function renderPushAdmin(){ if (!$("#pPick").contains(document.activeElement)) renderPick(); if (PUSH_URL) $("#pNote").textContent = `원우 이름 옆 🔔는 앱에서 알림을 켠 분이에요. 켜는 곳: 앱 아래 설정 → 알림 받기. (ntfy를 구독한 원우에게도 가요)`;
   const S = $("#pTo"); if (!S.contains(document.activeElement)) { const v = S.value; S.innerHTML = "";
     const add = (val, tx) => { const o = el("option", null, tx); o.value = val; S.append(o); };
-    add("", "앱 첫 화면"); add("#s-next", "다음 모임"); add("#s-plan", "연간 일정"); add("#s-fee", "회비"); add("#s-mem", "원우");
+    add("", "앱 첫 화면"); add("#s-next", "다음 모임"); add("#s-plan", "연간 일정"); add("#s-fee", "회비"); add("#spon", "찬조 현황"); add("#s-bbs", "게시판"); add("#vote", "투표"); add("#s-mem", "원우");
+    mtgDocs().forEach(x => add("#mtg=" + encodeURIComponent(x.id), `운영진 회의자료 · ${md(x.d)} (운영진만 열림)`));
+    evs().forEach(e => add("#ev=" + encodeURIComponent(e.id), `일정 · ${md(e.d)} ${e.title}`));
     evs().forEach(e => add("#rev=" + encodeURIComponent(e.id), `후기·사진 · ${md(e.d)} ${e.title}`));
     S.value = v || ""; if (S.selectedIndex < 0) S.value = ""; }
   const H = $("#pHist"); H.innerHTML = ""; const L = pushes().slice(0, 20);
   if (!L.length) H.append(el("p", "s", "아직 보낸 알림이 없어요."));
   L.forEach(p => { const r = el("div", "hrow"); r.append(el("b", null, p.t), el("p", null, p.m), el("small", null, `${tstr(p.c)} · ${memLabel(p.by)}${p.for ? ` · ☑️ ${p.for.length}명에게: ${p.for.slice(0, 5).map(memLabel).join(", ")}${p.for.length > 5 ? " 외" : ""}` : " · 모두에게"}${p.home && Date.now() - (p.c || 0) < 7 * 864e5 ? " · 첫 화면에 보이는 중" : ""}`));
-    if (p.home && Date.now() - (p.c || 0) < 7 * 864e5) { const x = el("button", "btn sm", "첫 화면에서 내리기"); x.type = "button"; x.style.marginTop = "6px"; x.onclick = () => change("push", p.id, { home: false }); r.append(x); }
-    H.append(r); });
+    const hb = el("div", "hb"), ag = el("button", "btn sm", "✏️ 다시 쓰기"); ag.type = "button"; ag.onclick = () => pReuse(p); hb.append(ag);
+    if (p.home && Date.now() - (p.c || 0) < 7 * 864e5) { const x = el("button", "btn sm", "첫 화면에서 내리기"); x.type = "button"; x.onclick = () => change("push", p.id, { home: false }); hb.append(x); }
+    r.append(hb); H.append(r); });
 }
 // 받는 사람: 원우 모두 / 골라서 (2026-12-11)
 let pWho = "all"; const pSel = new Set();
+function pReuse(p){ $("#pTitle").value = p.t || ""; $("#pMsg").value = p.m || ""; $("#pTo").value = p.to || ""; if ($("#pTo").selectedIndex < 0) $("#pTo").value = ""; pSel.clear(); (p.for || []).forEach(k => { if (memOf(k) && !memOf(k).del) pSel.add(k); });
+  document.querySelector(`#pWho button[data-w="${p.for ? "sel" : "all"}"]`).click(); $("#pRes").hidden = true; $("#s-push").scrollIntoView({ behavior: "smooth", block: "start" }); toast("보낸 알림을 다시 불러왔어요. 고쳐서 보내세요"); }
 const pSendLabel = () => pWho === "sel" ? `🔔 고른 ${pSel.size}명에게 보내기` : "🔔 원우 모두에게 보내기";
 document.querySelectorAll("#pWho button").forEach(b => b.onclick = () => { pWho = b.dataset.w; document.querySelectorAll("#pWho button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#pPick").hidden = pWho !== "sel"; renderPick(); });
+// 받는 분 중 폰으로 바로 가는 분(앱에서 알림 켬)과 앱 첫 화면에서만 보는 분을 보내기 전에 보여 줌
+function renderReach(){ const B = $("#pReach"); B.innerHTML = ""; const T = pWho === "sel" ? [...pSel] : actMems(); if (!PUSH_URL || !T.length) { B.hidden = true; return; } B.hidden = false;
+  const on = T.filter(wpOnFor), no = T.filter(k => !wpOnFor(k)); B.append(el("b", null, `📱 폰으로 바로 감 ${on.length}명`), on.length ? ` (${on.slice(0, 8).map(memLabel).join(", ")}${on.length > 8 ? ` 외 ${on.length - 8}명` : ""})` : "");
+  if (no.length) B.append(el("br"), el("b", null, `🔕 앱 알림 안 켬 ${no.length}명`), ` (${no.slice(0, 8).map(memLabel).join(", ")}${no.length > 8 ? ` 외 ${no.length - 8}명` : ""}) — ${$("#pHome").checked ? "앱을 열면 첫 화면에서 봐요" : "'앱 첫 화면에도 띄우기'를 켜야 앱에서 볼 수 있어요"}`); }
+function renderPkSel(){ const B = $("#pkSel"); B.innerHTML = ""; [...pSel].filter(k => memOf(k)).forEach(k => { const b = el("button", null, memOf(k).name + " ✕"); b.type = "button"; b.setAttribute("aria-label", memOf(k).name + " 빼기"); b.onclick = () => { pSel.delete(k); renderPick(); }; B.append(b); });
+  $("#pkCnt").textContent = `${pSel.size}명 골랐어요`; renderReach(); }
+const pkHit = (m, q) => !q || whoMatch(m, q) || (m.nick || "").includes(q);
 function renderPick(){
-  $("#pSend").textContent = pSendLabel(); delete $("#pSend").dataset.arm;
+  $("#pSend").textContent = pSendLabel(); delete $("#pSend").dataset.arm; renderReach();
   if ($("#pPick").hidden) return;
   const E = $("#pkEv"); if (document.activeElement !== E) { E.innerHTML = ""; const o0 = el("option", null, "행사 참석자 고르기"); o0.value = ""; E.append(o0); evs().forEach(e => { const o = el("option", null, `${md(e.d)} ${e.title} (${attOf(e.id).yes.length}명)`); o.value = e.id; E.append(o); }); }
   const q = $("#pkFind").value.trim(), L = $("#pkList"), sc = L.scrollTop; L.innerHTML = "";
-  actMems().map(k => [k, memOf(k)]).filter(([, m]) => !q || (m.name + " " + (m.co || "")).includes(q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
+  actMems().map(k => [k, memOf(k)]).filter(([, m]) => pkHit(m, q)).sort((a, b) => a[1].name.localeCompare(b[1].name, "ko")).forEach(([k, m]) => {
     const lb = el("label", "pki" + (pSel.has(k) ? " on" : "")), i = el("input"); i.type = "checkbox"; i.checked = pSel.has(k);
-    i.onchange = () => { if (i.checked) pSel.add(k); else pSel.delete(k); lb.classList.toggle("on", i.checked); $("#pkCnt").textContent = `${pSel.size}명 골랐어요`; $("#pSend").textContent = pSendLabel(); };
+    i.onchange = () => { if (i.checked) pSel.add(k); else pSel.delete(k); lb.classList.toggle("on", i.checked); $("#pSend").textContent = pSendLabel(); delete $("#pSend").dataset.arm; renderPkSel(); };
     lb.append(i, el("b", null, m.name), el("span", null, m.co || "")); if (PUSH_URL && wpOnFor(k)) { const bi = el("i", null, "🔔"); bi.title = "앱 알림 켬"; lb.append(bi); } L.append(lb); });
-  L.scrollTop = sc; $("#pkCnt").textContent = `${pSel.size}명 골랐어요`;
+  if (!L.children.length) L.append(el("small", "s", "찾는 원우가 없어요.")); L.scrollTop = sc; renderPkSel();
 }
 $("#pkFind").oninput = renderPick;
+$("#pHome").onchange = renderReach;
+$("#pkOps").onclick = () => { mtgKeys().forEach(k => pSel.add(k)); renderPick(); };
 $("#pkAll").onclick = () => { actMems().forEach(k => pSel.add(k)); renderPick(); };
 $("#pkNone").onclick = () => { pSel.clear(); renderPick(); };
 $("#pkOff").onclick = () => { const N = new Set(Object.values(offs()).filter(o => o && !o.del && o.n).map(o => o.n)); actMems().forEach(k => { if (N.has(memOf(k).name)) pSel.add(k); }); renderPick(); };
@@ -2999,15 +3034,17 @@ $("#pSend").onclick = async () => {
   if (sel && !pSel.size) { toast("받을 원우를 골라 주세요"); return; }
   if (!adminValid()) { toast("관리자 로그인이 필요해요"); return; }
   if (!btn.dataset.arm) { btn.dataset.arm = 1; btn.textContent = "한 번 더 누르면 보내요"; setTimeout(() => { if (btn.dataset.arm) { delete btn.dataset.arm; btn.textContent = pSendLabel(); } }, 2500); return; }
-  delete btn.dataset.arm; btn.disabled = true;
+  delete btn.dataset.arm; btn.disabled = true; $("#pRes").hidden = true;
+  const T0 = sel ? [...pSel] : actMems(); let wpN = -1;   // wpN: 알림 서버가 실제로 보낸 폰 수
   const o = { title, message: msg, tags: ["loudspeaker"], click: APP_URL + to };
   try {
-    if (!sel) { await ntfyPub(o); change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, by: meKey, c: Date.now(), del: false }); toast("원우 모두에게 알림을 보냈어요"); }
+    if (!sel) { wpN = (await ntfyPub(o)).wp; change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, by: meKey, c: Date.now(), del: false }); toast("원우 모두에게 알림을 보냈어요"); }
     else { const L = [...pSel]; let ok = 0;
       for (let i = 0; i < L.length; i++) { btn.textContent = `보내는 중 ${i + 1}/${L.length}`; try { await ntfyTo(L[i], o); ok++; } catch(e) {} }
-      let wp = -1; try { wp = await wpSend(o, L); } catch(e) {}
+      let wp = -1; try { wp = wpN = await wpSend(o, L); } catch(e) {}
       change("push", uid("p"), { t: title, m: msg, to, home: $("#pHome").checked, for: L, by: meKey, c: Date.now(), del: false });
       toast(wp >= 0 ? `${L.length}명에게 보냈어요 · 앱 알림 켠 ${L.filter(wpOnFor).length}명은 폰으로 바로 가요` : (ok === L.length ? `${L.length}명에게 알림을 보냈어요` : `${L.length}명 중 ${ok}명에게 보냈어요 (나머지는 앱 첫 화면에만)`)); }
+    $("#pRes").textContent = `✅ ${tstr(Date.now())}에 「${title}」 알림을 ${sel ? T0.length + "명" : "원우 모두"}에게 보냈어요. ${wpN >= 0 ? `알림을 켠 폰 ${wpN}대로 나갔고, ` : "폰 알림 서버가 답하지 않아 앱 알림은 못 나갔을 수 있어요. "}${$("#pHome").checked ? "다른 분은 앱을 열면 첫 화면에서 봐요." : "알림을 안 켠 분에게는 안 보여요."}`; $("#pRes").hidden = false;
     $("#pTitle").value = ""; $("#pMsg").value = "";
   } catch(e) { toast("알림을 못 보냈어요. 인터넷을 확인해 주세요"); }
   btn.disabled = false; btn.textContent = pSendLabel(); };
