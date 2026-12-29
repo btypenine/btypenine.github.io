@@ -1588,7 +1588,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.29-3";
+const APP_VER = "2026.12.29-4";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2755,9 +2755,9 @@ function wpHelp(on, why){ const B = $("#wpHelp"); B.hidden = !on; B.innerHTML = 
   else { add("화면 위나 아래에 작은 🔔 또는 '허용' 버튼이 보이면 누릅니다.");
     add(`휴대폰 설정 → 애플리케이션 → ${nm} → 알림 → '알림 허용'을 켭니다. 이미 켜져 있으면 다음으로 갑니다.`);
     add(`최근 앱 화면에서 ${nm}${app ? " 앱" : ""}을 밀어 완전히 닫고 다시 엽니다. 허용되어 있으면 저절로 켜지고, 안 켜졌으면 '알림 켜기'를 한 번 더 누릅니다.`);
-    if (app) add("그래도 안 되면 크롬 앱에서 아래 주소를 붙여 넣어 열고 '알림 켜기'를 누릅니다."); }
+    if (app) add("그래도 안 되면 아래 버튼으로 주소를 복사해, 크롬 맨 위 주소창에 붙여 넣고 '이동'을 누릅니다. 구글 검색칸에 넣으면 검색만 되고 안 열려요. 열리면 '알림 켜기'를 누릅니다."); }
   B.append(ol);
-  if (app && !isIOS) { const c = el("button", "btn sm", "📋 크롬에서 열 주소 복사"); c.type = "button"; c.onclick = async () => { const u = APP_URL + "#push"; try { await navigator.clipboard.writeText(u); toast("주소를 복사했어요"); } catch(e) { toast(u); } }; B.append(c); }
+  if (app && !isIOS) { const c = el("button", "btn sm", "📋 크롬에서 열 주소 복사"); c.type = "button"; c.onclick = async () => { const u = APP_URL + "#push"; try { await navigator.clipboard.writeText(u); toast("복사했어요. 크롬 맨 위 주소창에 붙여 넣으세요"); } catch(e) { toast(u); } }; B.append(c); }
   const U = navigator.userAgent, v = (U.match(/SamsungBrowser\/\d+/) || U.match(/Chrome\/\d+/) || U.match(/Version\/[\d.]+/) || ["?"])[0];
   const d = el("small", "dg", `안 되면 이 줄을 찍어 보내 주세요: ${why || ""} · 권한 ${Notification.permission} · ${app ? "설치 앱" : "브라우저"} · ${v} · ${APP_VER}`); B.append(d);
   try { if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) navigator.userAgentData.getHighEntropyValues(["platformVersion"]).then(h => { d.textContent += ` · ${h.platform || ""} ${h.platformVersion || ""}`; }).catch(() => {}); } catch(e) {} }
