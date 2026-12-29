@@ -8,6 +8,26 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>스마트허브25기 2027 운영진 회의 자료 · 조직도 · 회비 · 기금 운용 · 총회 안건</title>
+<script>
+// 12/29: 이 페이지는 기본이 보기 전용(숫자·글 고치기 없음, 늘 회의안 그대로 보임). 고칠 때만 주소 끝에 ?edit=1
+const RO = !/[?&]edit=1(&|$)/.test(location.search);
+document.documentElement.classList.add(RO ? "ro" : "ed");
+</script>
+<style>
+.ro .edit-only,.ed .ro-only{display:none!important}
+.ro #memoBtn,.ro #memoBox,.ro #memoPrint{display:none!important}
+.ro-v{display:block;font-size:14px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.ro-v.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro .c1 .ro-v{font-weight:700}
+.ro .c7 .ro-v{font-size:13px;color:var(--sub)}
+.ro .hd span:last-child{display:none}
+.ro .mem input#members,.ro .fund-calc input{border:0!important;background:none!important;color:inherit!important;font-weight:800;pointer-events:none;outline:0!important;-moz-appearance:textfield;appearance:textfield;box-shadow:none!important}
+.ro .mem input#members{width:44px;padding:0;font-size:15px}
+.ro .mem input::-webkit-inner-spin-button,.ro .fund-calc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.polro ul{margin:0;padding-left:20px;font-size:14.5px;line-height:1.7}
+@media (min-width:761px){.ro .hd,.ro .rw{grid-template-columns:minmax(120px,1.25fr) minmax(110px,1.1fr) 96px 74px 112px 84px minmax(110px,1.3fr)}}
+@media (max-width:760px){.ro .rw .emp{display:none}.ro .rw .c1{padding-right:0}.ro .rw .c1 .lbl{display:none}.ro .rw .c1 .ro-v{font-size:15px}.ro .rw .c3,.ro .rw .c4{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.ro .rw .c3 .lbl,.ro .rw .c4 .lbl{margin:0;white-space:nowrap}}
+</style>
 <style>
 :root{--ink:#1d2747;--sub:#5d6a85;--line:#e3e6ee;--bg:#f6f4f1;--card:#fff;--coral:#ff6b6b;--teal:#14a08a;--gold:#b9841c;--in:#1f7a5a;--out:#c2452f;--soft:#fff4ec;--grad:linear-gradient(90deg,#ff6b6b 0%,#ff9f43 45%,#c66bff 100%)}
 *{box-sizing:border-box}
@@ -333,11 +353,11 @@ table.bud td:nth-child(odd),table.bud th:nth-child(odd){text-align:left;white-sp
       <label>예치금 <input type="number" id="cDep" min="0" step="100" value="6000"> 만 원</label>
       <label>연이율 <input type="number" id="cRate" min="0" step="0.05" value="3.7"> %</label>
       <div class="fund-tax" id="fTax">세후 약 187.8만 원 (15.4% 떼는 경우)</div>
-      <button type="button" id="cApply">④ 이자 수입 줄에 넣기</button>
+      <button type="button" id="cApply" class="edit-only">④ 이자 수입 줄에 넣기</button>
     </div>
   </div>
 </div>
-<p class="fn2">연이율 3.7%는 12월 시중은행 1년 정기예금 수준(1금융권 3.4 ~ 3.7%, 저축은행 4% 안팎)으로 잡은 가정임. 가입할 상품의 실제 금리로 바꿔 넣으면 위 숫자와 ④ 표가 함께 바뀜. 단체 통장의 이자 세금은 은행에 확인 필요.</p>
+<p class="fn2">연이율 3.7%는 12월 시중은행 1년 정기예금 수준(1금융권 3.4 ~ 3.7%, 저축은행 4% 안팎)으로 잡은 가정임.<span class="edit-only"> 가입할 상품의 실제 금리로 바꿔 넣으면 위 숫자와 ④ 표가 함께 바뀜.</span> 단체 통장의 이자 세금은 은행에 확인 필요.</p>
 
 
 <div class="assoc">
@@ -413,21 +433,22 @@ table.bud td:nth-child(odd),table.bud th:nth-child(odd){text-align:left;white-sp
 </div>
 </div>
 
-<h2 class="part" id="p4"><span class="no">④</span>1년 수입 · 지출 <small>12/29 회의안 · 하나씩 불려 가기</small></h2>
-<div class="facts" style="margin-bottom:8px">금액은 <b>만 원</b> 단위로 적습니다. 숫자를 바꾸거나 줄을 더하면 합계가 바로 바뀌고, 이 브라우저에 저절로 저장됩니다. 0원인 줄도 모두 남겨 두었으니 필요한 줄에 금액만 넣으면 됩니다.</div>
+<h2 class="part" id="p4"><span class="no">④</span>1년 수입 · 지출 <small>12/29 회의안<span class="edit-only"> · 하나씩 불려 가기</span></small></h2>
+<div class="facts ro-only" style="margin-bottom:8px">금액은 <b>만 원</b> 단위입니다. 보기 전용이라 숫자와 글은 고칠 수 없습니다. 아직 금액을 정하지 않은 줄은 0으로 남겨 두었습니다.</div>
+<div class="facts edit-only" style="margin-bottom:8px">금액은 <b>만 원</b> 단위로 적습니다. 숫자를 바꾸거나 줄을 더하면 합계가 바로 바뀌고, 이 브라우저에 저절로 저장됩니다. 0원인 줄도 모두 남겨 두었으니 필요한 줄에 금액만 넣으면 됩니다.</div>
 
 <div class="sum" id="sum"></div>
 
 <div class="tools">
 <button type="button" id="printBtn">인쇄 · PDF</button>
-<button type="button" id="exportBtn">파일로 저장 (다른 PC·폰으로 옮기기)</button>
-<label>저장한 파일 불러오기<input type="file" id="importFile" accept=".json,application/json"></label>
-<button type="button" id="resetBtn">12/29 회의안으로 되돌리기</button>
+<button type="button" id="exportBtn" class="edit-only">파일로 저장 (다른 PC·폰으로 옮기기)</button>
+<label class="edit-only">저장한 파일 불러오기<input type="file" id="importFile" accept=".json,application/json"></label>
+<button type="button" id="resetBtn" class="edit-only">12/29 회의안으로 되돌리기</button>
 <span class="msg" id="msg"></span>
 </div>
 
-<div class="pol"><div class="polh">2027년 회비 기본 방향 <span>칸을 눌러 문구를 고칠 수 있음 · '- '로 시작하면 아래 항목</span></div>
-<textarea id="policy" rows="7" spellcheck="false"></textarea></div>
+<div class="pol"><div class="polh">2027년 회비 기본 방향 <span class="edit-only">칸을 눌러 문구를 고칠 수 있음 · '- '로 시작하면 아래 항목</span></div>
+<div class="polro ro-only" id="policyRo"></div><textarea id="policy" class="edit-only" rows="7" spellcheck="false"></textarea></div>
 <div class="note"><b>기준:</b> 12/29 회장 · 수석부회장 회의안(회장 300만 · 그 밖 원우 모두 90만, 부회장단 없음, 기금 6,000만 원 예치 이자). 이월금은 12/9 「27년25기스마트허브」 모임통장 이관액 84,902,114원. 오른쪽 '2026'은 회비 줄은 2026년 1인 회비, 나머지는 2026 감사보고 실적. 회칙상 원우회비는 <b>정기총회에서 결정</b>함. 12/16 배분안은 「2027 회비산정 예산안 초안」 파일에 그대로 있음.</div>
 
 <div class="mem"><b>전체 원우 수</b><input type="number" class="num" id="members" min="0" step="1"><span>명</span>
@@ -465,7 +486,7 @@ const COLORS = { ev: "#ff8a5b", asc: "#4fb6ff", club: "#5fd3a8", ops: "#b98cff" 
 const KEY = "sh25-2027-min-budget-v2";
 let S;
 function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
-try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
+if (!RO) { try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; } }
 if (!S || !Array.isArray(S.rows)) S = fresh();
 if (S.policy == null) S.policy = DEFAULT.policy;
 // 12/16: 2026 → 2027 모임통장 이관액(84,902,114원)을 이월금에 넣음. 이미 대표님이 직접 넣은 값은 건드리지 않음
@@ -473,7 +494,7 @@ if (!S.rows.some(r => r.auto === "minus")) { const i = S.rows.findIndex(r => r.s
   S.rows.splice(i + 1, 0, { id: "m" + Date.now().toString(36), sec: "inc", name: "12월 말까지 나갈 돈 (빼기)", who: "12/21 이·취임식 겸 송년회, 상품권 등", unit: 0, cnt: 1, ref: null, note: "금액을 적으면 이월금에서 빠짐", auto: "minus" }); }
 S.rows.forEach(r => { if (r.sec === "inc" && /이월금/.test(r.name) && !(parseFloat(r.unit) > 0)) { r.unit = 8490.2114; if (!r.who || /결산 뒤/.test(r.who)) r.who = "12/9 모임통장 이관 84,902,114원"; } });
 let saveT;
-function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); say("저장됨"); } catch (e) { say("이 브라우저에서는 저장이 안 됩니다. '파일로 저장'을 써 주세요"); } }, 300); }
+function save(){ if (RO) return; clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); say("저장됨"); } catch (e) { say("이 브라우저에서는 저장이 안 됩니다. '파일로 저장'을 써 주세요"); } }, 300); }
 let msgT; function say(t){ const m = document.getElementById("msg"); m.textContent = t; clearTimeout(msgT); msgT = setTimeout(() => m.textContent = "", 1800); }
 
 // ===== 계산 =====
@@ -482,14 +503,15 @@ function others(){ return S.rows.filter(r => r.sec === "fee" && r.auto !== "gene
 function cntOf(r){ if (r.auto === "minus") return num(r.cnt); if (r.auto === "general") return Math.max(0, num(S.members) - others()); if (r.auto === "members") return num(S.members); return num(r.cnt); }
 const amt = r => (r.auto === "minus" ? -1 : 1) * num(r.unit) * cntOf(r);
 const secTot = k => S.rows.filter(r => r.sec === k).reduce((a, r) => a + amt(r), 0);
-function man(v){ const n = Math.round(v * 10) / 10; return n.toLocaleString("ko-KR") + "만"; }
+function man(v){ const n = Math.round(v * 10) / 10 || 0; return n.toLocaleString("ko-KR") + "만"; }
 function won(v){ return Math.round(v * 10000).toLocaleString("ko-KR") + "원"; }
 
 // ===== 그리기 =====
 const $ = id => document.getElementById(id);
 function el(t, c, x){ const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-function inp(v, cls, on, ph){ const i = document.createElement("input"); i.type = "text"; i.value = v ?? ""; if (cls) i.className = cls; if (ph) i.placeholder = ph; if (cls === "num") i.inputMode = "decimal"; i.addEventListener("input", () => { on(i.value); save(); refresh(); }); return i; }
-function cell(cls, label, child){ const d = el("div", cls); if (label) d.appendChild(el("span", "lbl", label)); if (child) d.appendChild(child); return d; }
+function inp(v, cls, on, ph){ if (RO) return el("span", "ro-v" + (cls ? " " + cls : ""), cls === "num" ? num(v).toLocaleString("ko-KR", { maximumFractionDigits: 4 }) : String(v ?? "").trim());
+  const i = document.createElement("input"); i.type = "text"; i.value = v ?? ""; if (cls) i.className = cls; if (ph) i.placeholder = ph; if (cls === "num") i.inputMode = "decimal"; i.addEventListener("input", () => { on(i.value); save(); refresh(); }); return i; }
+function cell(cls, label, child){ const d = el("div", cls); if (label) d.appendChild(el("span", "lbl", label)); if (child) d.appendChild(child); if (RO && child && child.classList.contains("ro-v") && !child.textContent) d.classList.add("emp"); return d; }
 
 function build(){
   const box = $("secs"); box.textContent = "";
@@ -498,6 +520,7 @@ function build(){
     const h = el("h2"); h.appendChild(el("span", null, title + " · " + desc)); const t = el("span", "tot"); t.id = "tot-" + k; h.appendChild(t); sec.appendChild(h);
     const hd = el("div", "hd"); [k === "fee" ? "직함" : "항목", k === "fee" ? "이름" : "내용", "단가(만 원)", k === "fee" ? "인원" : "인원·횟수", "금액", k === "fee" ? "2026 1인" : "2026 실적", "비고", ""].forEach(x => hd.appendChild(el("span", null, x))); sec.appendChild(hd);
     S.rows.filter(r => r.sec === k).forEach(r => sec.appendChild(row(r)));
+    if (RO) { box.appendChild(sec); return; }
     const add = el("div", "add"); const b = el("button", null, "+ 줄 더하기"); b.type = "button";
     b.addEventListener("click", () => { S.rows.splice(lastIndex(k) + 1, 0, { id: "u" + Date.now().toString(36), sec: k, name: "", who: "", unit: 0, cnt: 1, ref: null, note: "", auto: "" }); save(); build(); const last = document.querySelectorAll(`section[data-k="${k}"] .rw`); last[last.length - 1].querySelector("input").focus(); });
     add.appendChild(b); sec.appendChild(add); box.appendChild(sec);
@@ -516,6 +539,7 @@ function row(r){
   const am = el("span", "amt"); am.dataset.amt = r.id; d.appendChild(cell("c5", "금액", am));
   d.appendChild(cell("c6", r.sec === "fee" ? "2026 1인" : "2026 실적", el("span", "ref", r.ref == null || r.ref === "" ? "—" : man(r.ref))));
   d.appendChild(cell("c7", "비고", inp(r.note, "", v => r.note = v, "")));
+  if (RO) return d;
   const x = el("div", "c8"); const del = el("button", "del", "×"); del.type = "button"; del.title = "줄 지우기";
   if (r.auto === "general") del.style.visibility = "hidden";
   del.addEventListener("click", () => { if (!del.classList.contains("sure")) { del.classList.add("sure"); del.textContent = "지움?"; setTimeout(() => { del.classList.remove("sure"); del.textContent = "×"; }, 2500); return; }
@@ -585,6 +609,7 @@ function renderDoc(){
 }
 const pol = $("policy");
 pol.value = S.policy || "";
+if (RO) { $("policyRo").innerHTML = policyHTML(S.policy); ["members", "cDep", "cRate"].forEach(id => { $(id).readOnly = true; $(id).tabIndex = -1; }); }
 const fit = () => { pol.style.height = "auto"; pol.style.height = pol.scrollHeight + 4 + "px"; };
 pol.addEventListener("input", () => { S.policy = pol.value; fit(); save(); renderDoc(); });
 setTimeout(fit, 0);
