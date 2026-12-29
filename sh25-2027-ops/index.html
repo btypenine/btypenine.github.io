@@ -12,6 +12,7 @@
 // 12/29: 이 페이지는 기본이 보기 전용(숫자·글 고치기 없음, 늘 회의안 그대로 보임). 고칠 때만 주소 끝에 ?edit=1
 const RO = !/[?&]edit=1(&|$)/.test(location.search);
 document.documentElement.classList.add(RO ? "ro" : "ed");
+try { if (window.self !== window.top) document.documentElement.classList.add("emb"); } catch (e) { document.documentElement.classList.add("emb"); }
 </script>
 <style>
 .ro .edit-only,.ed .ro-only{display:none!important}
@@ -175,15 +176,41 @@ ul.chk b{margin-right:6px}
 .ob-unit b{font-size:14px!important}
 .ob.todo{border-style:dashed!important;color:#8a93a8}
 .o-foot{text-align:center;font-size:11.5px;color:#6b7590;margin-top:10px}
-@media (max-width:640px){
-  .o-row3{grid-template-columns:1fr;gap:8px}
+/* 12/29 22:04: 폭이 좁아도 세로로 풀지 않고 같은 가지 모양을 지킴(폰마다 다르게 보이던 것). 좁을수록 칸·글자만 조금씩 줄임 */
+.o-row3>*,.o-cols>*{min-width:0}
+.org-title,.o-foot{text-wrap:balance}
+@media screen and (max-width:640px){
+  .org{padding:14px 10px 10px}
+  .o-row3{grid-template-columns:1fr minmax(0,auto) 1fr;gap:14px}
+  .ob-vp{min-width:126px}.ob-adv,.ob-audit{min-width:110px}
+  .o-left::after,.o-right::before{width:14px}.o-left::after{right:-14px}.o-right::before{left:-14px}
+  .o-cols{gap:8px}
+  .org .ob{padding:7px 9px}
+  .ob-unit{padding:6px 6px!important}
+}
+@media screen and (max-width:520px){
+  .org{padding:12px 6px 10px}
+  .org-title{font-size:13.5px;margin-bottom:10px}
+  .o-row3{grid-template-columns:1fr minmax(0,1.05fr) 1fr;gap:10px}
   .o-left,.o-right{align-items:stretch}
-  .o-left::after,.o-right::before{display:none}
-  .o-center{order:-1}
-  .o-bus{display:none}
-  .o-cols{grid-template-columns:1fr}
-  .o-col::before{display:none}
-  .org .ob b{white-space:normal}
+  .ob-vp,.ob-adv,.ob-audit{min-width:0}
+  .o-left::after,.o-right::before{width:10px}.o-left::after{right:-10px}.o-right::before{left:-10px}
+  .o-center .ob{width:100%;box-sizing:border-box}
+  .o-cols{gap:6px}
+  .org .ob{padding:6px 4px;border-radius:10px}
+  .org .ob em{font-size:10.5px;letter-spacing:-.2px;white-space:normal}
+  .org .ob b{font-size:13.5px;letter-spacing:-.3px;white-space:normal}
+  .org .ob small{font-size:10.5px;letter-spacing:-.2px;line-height:1.3}
+  .ob-unit{padding:6px 3px!important}.ob-unit b{font-size:13px!important}
+  .ob-pres{padding:8px 4px!important}.ob-pres b{font-size:17px!important}
+  .ob-assembly{font-size:13px;padding:5px 18px!important}
+  .o-head{font-size:12px;padding:6px 3px;white-space:normal;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;min-height:42px;box-sizing:border-box;line-height:1.25}
+  .o-foot{font-size:10.5px}
+}
+/* 앱 안에서 볼 때: 겹치는 바깥 여백을 줄여 넓게 */
+@media screen and (max-width:760px){
+  .emb .wrap{padding:12px 8px 24px}
+  .emb .brief .pg{padding:12px 10px}
 }
 
 table.bud td:nth-child(odd),table.bud th:nth-child(odd){text-align:left;white-space:normal}
@@ -272,30 +299,30 @@ table.bud td:nth-child(odd),table.bud th:nth-child(odd){text-align:left;white-sp
     <div class="o-center">
       <div class="ob ob-pres"><em>회장</em><b>이성연</b></div>
       <div class="o-v short"></div>
-      <div class="ob ob-vp"><em>수석부회장</em><b>송경덕</b><small>2028 회장 예정</small></div>
+      <div class="ob ob-vp"><em>수석부회장</em><b>송경덕</b><small><span class="nw">2028</span> <span class="nw">회장 예정</span></small></div>
     </div>
     <div class="o-side o-right">
-      <div class="ob ob-audit"><em>감사</em><b>박성민 · 이용구</b><small>회계 감사 · 총회 보고</small></div>
+      <div class="ob ob-audit"><em>감사</em><b><span class="nw">박성민 ·</span> <span class="nw">이용구</span></b><small><span class="nw">회계 감사 ·</span> <span class="nw">총회 보고</span></small></div>
     </div>
   </div>
   <div class="o-v"></div>
   <div class="o-bus"></div>
   <div class="o-cols">
     <div class="o-col">
-      <div class="o-head h-sec">사무국 · 실무 운영진</div>
+      <div class="o-head h-sec"><span><span class="nw">사무국 ·</span> <span class="nw">실무 운영진</span></span></div>
       <div class="ob ob-unit"><em>사무국장</em><b>구성민</b></div>
-      <div class="ob ob-unit"><em>재무</em><b>권다은</b><small>모임통장 · 장부</small></div>
+      <div class="ob ob-unit"><em>재무</em><b>권다은</b><small><span class="nw">모임통장 ·</span> <span class="nw">장부</span></small></div>
       <div class="ob ob-unit todo"><em>사무차장</em><b>미정</b></div>
     </div>
     <div class="o-col">
       <div class="o-head h-club">분과</div>
-      <div class="ob ob-unit"><em>산악회</em><b>회장 김민수</b><small>총무 박성민 · 명예회장 최철희</small></div>
-      <div class="ob ob-unit"><em>골프회</em><b>총무 정동헌</b><small>골프회장 없이 총무 체제</small></div>
+      <div class="ob ob-unit"><em>산악회</em><b>회장 김민수</b><small><span class="nw">총무 박성민 ·</span> <span class="nw">명예회장 최철희</span></small></div>
+      <div class="ob ob-unit"><em>골프회</em><b>총무 정동헌</b><small><span class="nw">골프회장 없이</span> <span class="nw">총무 체제</span></small></div>
       <div class="ob ob-unit"><em>여행추진단</em><b>단장 나태욱</b><small>부단장 조영진</small></div>
     </div>
     <div class="o-col">
       <div class="o-head h-com">위원단</div>
-      <div class="ob ob-unit"><em>대외협력단</em><b>최영태 · 박성민</b></div>
+      <div class="ob ob-unit"><em>대외협력단</em><b><span class="nw">최영태 ·</span> <span class="nw">박성민</span></b></div>
       <div class="ob ob-unit"><em>회칙조정위원단</em><b>단장 최영태</b><small>회칙 개정안 작성</small></div>
     </div>
   </div>
