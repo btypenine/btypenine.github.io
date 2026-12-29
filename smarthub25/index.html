@@ -1619,7 +1619,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.29-5";
+const APP_VER = "2026.12.29-6";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -3504,10 +3504,10 @@ if (isKakao) { $("#kko").hidden = false; $("#kkoBtn").onclick = openOutside;
   if (!tried) setTimeout(openOutside, 700); }
 
 // ---------- 화면 공통 ----------
-// 2026-12-29: 운영진 회의자료 — 핵심 운영진(회장·수석부회장·사무국장·재무)과 실무 참고 열람(골프총무·산악총무·여행추진단장)만 봄
+// 2026-12-29: 운영진 회의자료 — 핵심 운영진(회장·수석부회장·사무국장·재무)과 실무 참고 열람(골프총무·산악회장·산악총무·여행추진단장, 산악회장은 12/29 21:58 더함)만 봄
 // 누가 보는지는 임원 명단(off)의 직책으로 정함 → 임원이 바뀌면 자동으로 따라감. 자료는 MTG0(data.js), 댓글은 mtc[id] = { g: 회의id, who, text, c, del }
 // ※ 앱 화면에서만 가리는 것(자료 주소와 저장소는 주소를 아는 사람은 열 수 있음)
-const MTG_CORE = ["회장", "수석부회장", "사무국장", "재무"], MTG_REF = { "골프총무": "골프총무", "산악회 총무": "산악총무", "산악총무": "산악총무", "여행단장": "여행추진단장", "여행추진단장": "여행추진단장" };
+const MTG_CORE = ["회장", "수석부회장", "사무국장", "재무"], MTG_REF = { "골프총무": "골프총무", "산악회장": "산악회장", "산악회 총무": "산악총무", "산악총무": "산악총무", "여행단장": "여행추진단장", "여행추진단장": "여행추진단장" };
 // 회의록: mtn[id] = { d, title, who(참석), text, ph:[사진id], by, c, del } — 쓰고 고치는 것은 핵심 운영진·관리자, 실무 참고 열람은 보기·댓글
 const mtnDocs = () => Object.entries(state.mtn || {}).filter(([, x]) => x && !x.del && x.title).map(([id, x]) => ({ id, d: x.d || "", title: x.title, sub: x.who ? "참석 " + x.who : "", min: x }));
 const mtgDocs = () => [...mtnDocs(), ...(typeof MTG0 !== "undefined" ? MTG0 : []).filter(x => x && !x.del)].sort((a, b) => (b.d || "").localeCompare(a.d || ""));
@@ -3515,7 +3515,7 @@ const mtnCan = () => meOk() && (adminValid() || mtgPeople().core.some(x => x.k =
 function mtgPeople(){ const byName = {}; members().forEach(([k, m]) => { if (!byName[m.name]) byName[m.name] = k; }); const core = [], ref = [], seen = {};
   offs().forEach(o => { const k = byName[o.n]; if (!k) return; if (MTG_CORE.includes(o.r)) { core.push({ k, n: o.n, r: o.r }); seen[k] = 1; } });
   offs().forEach(o => { const k = byName[o.n], r = MTG_REF[o.r]; if (k && r && !seen[k]) ref.push({ k, n: o.n, r }); });
-  const RO = ["골프총무", "산악총무", "여행추진단장"]; core.sort((a, b) => MTG_CORE.indexOf(a.r) - MTG_CORE.indexOf(b.r)); ref.sort((a, b) => RO.indexOf(a.r) - RO.indexOf(b.r));
+  const RO = ["골프총무", "산악회장", "산악총무", "여행추진단장"]; core.sort((a, b) => MTG_CORE.indexOf(a.r) - MTG_CORE.indexOf(b.r)); ref.sort((a, b) => RO.indexOf(a.r) - RO.indexOf(b.r));
   return { core, ref }; }
 const mtgKeys = () => { const P = mtgPeople(); return [...new Set([...P.core, ...P.ref].map(x => x.k))]; };
 const mtgOk = () => meOk() && mtgKeys().includes(meKey);
