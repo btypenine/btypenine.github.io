@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="스마트허브 25기 · 2027 운영진 회의 자료">
+<meta property="og:description" content="조직도 · 회비와 기금 운용 · 총회 안건 · 1년 수입 지출 (1/5 1차 임원회의)">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트허브25기 2027 운영진 회의 자료 · 조직도 · 회비 · 기금 운용 · 총회 안건</title>
+<style>
+:root{--ink:#1d2747;--sub:#5d6a85;--line:#e3e6ee;--bg:#f6f4f1;--card:#fff;--coral:#ff6b6b;--teal:#14a08a;--gold:#b9841c;--in:#1f7a5a;--out:#c2452f;--soft:#fff4ec;--grad:linear-gradient(90deg,#ff6b6b 0%,#ff9f43 45%,#c66bff 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "Pretendard","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 70px}
+.nw{white-space:nowrap}
+header{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.eye{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em}
+h1{margin:0;font-size:25px;line-height:1.3}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts{font-size:14px;color:var(--sub)}
+/* 요약 */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sum dt{font-size:12.5px;color:var(--sub);font-weight:600;white-space:nowrap}
+.sum dd{margin:2px 0 0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum .in dd{color:var(--in)} .sum .out dd{color:var(--out)}
+.sum .bal.neg dd{color:var(--out)} .sum .bal dd{color:var(--ink)}
+.sum small{display:block;font-size:12px;color:var(--sub);font-weight:500;white-space:nowrap}
+@media (max-width:980px){.sum{grid-template-columns:repeat(2,1fr)}}@media (max-width:720px){.sum{grid-template-columns:repeat(2,1fr)}.sum dd{font-size:19px}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.tools button,.tools label{font-family:inherit;font-weight:700;font-size:13.5px;line-height:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.tools input[type=file]{display:none}
+.msg{font-size:13px;color:var(--teal);font-weight:700;align-self:center}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--sub);margin-bottom:14px}
+.note b{color:var(--ink)}
+.mem{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.mem b{font-size:15px}
+.mem input[type=number]{width:96px;flex:none}
+.mem .warn{color:var(--out);font-weight:700;font-size:13.5px}
+/* 표 */
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;break-inside:avoid-page}
+section h2{margin:0;font-size:16.5px;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border-bottom:1px solid var(--line)}
+section.in h2{background:#ecf7f2} section.out h2{background:#fdf0ec}
+section h2 .tot{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hd,.rw{display:grid;grid-template-columns:minmax(120px,1.25fr) minmax(110px,1.1fr) 96px 74px 112px 84px minmax(110px,1.3fr) 30px;gap:6px;align-items:center;padding:6px 10px}
+.hd{font-size:12px;color:var(--sub);font-weight:700;border-bottom:1px solid var(--line);background:#fafbfc}
+.hd span:nth-child(3),.hd span:nth-child(4),.hd span:nth-child(5),.hd span:nth-child(6){text-align:right}
+.rw{border-top:1px solid #f0f1f5}
+.rw:first-of-type{border-top:0}
+input[type=text],input[type=number]{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fff}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid #ffb38a;border-color:transparent}
+.c5,.c6{text-align:right}
+.amt.neg{color:var(--out)}
+.amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ref{text-align:right;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.auto{display:block;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal);font-size:14px;white-space:nowrap}
+.auto small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.del{border:0;background:none;color:#b7bccb;font-size:18px;cursor:pointer;padding:0;line-height:1}
+.del.sure{color:var(--out);font-size:12px;font-weight:800}
+.add{display:flex;justify-content:flex-start;padding:8px 10px;border-top:1px dashed var(--line)}
+.add button{font-family:inherit;font-weight:700;font-size:13px;line-height:1;border:1px dashed #c9ced9;background:none;color:var(--sub);border-radius:8px;padding:8px 12px;cursor:pointer}
+.lbl{display:none}
+@media (max-width:760px){
+  .hd{display:none}
+  .rw{grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;position:relative}
+  .rw .c1{grid-column:1 / 3;padding-right:28px} .rw .c2{grid-column:1 / 3} .rw .c7{grid-column:1 / 3}
+  .rw .c5,.rw .c6{display:flex;justify-content:space-between;align-items:baseline}
+  .rw .c8{position:absolute;right:10px;top:12px}
+  .lbl{display:block;font-size:11.5px;color:var(--sub);font-weight:700;margin-bottom:2px}
+  .rw .c5 .lbl,.rw .c6 .lbl{display:inline;margin:0}
+}
+/* 비율 막대 */
+.mix{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.mix h3{margin:0 0 8px;font-size:15px}
+.mbar{display:flex;height:22px;border-radius:11px;overflow:hidden;background:#eef0f4}
+.mbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--sub)}
+.legend span{white-space:nowrap}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+footer{font-size:12.5px;color:var(--sub);margin-top:16px;line-height:1.7}
+.pol{background:var(--card);border:1px solid var(--line);border-left:5px solid #ff9f43;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.polh{font-weight:800;font-size:16px;margin-bottom:6px}
+.polh span{font-size:12px;font-weight:500;color:var(--sub);margin-left:6px}
+#policy{width:100%;font:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);border:1px dashed var(--line);border-radius:8px;padding:8px 10px;resize:vertical;background:#fffdfa}
+/* ===== ①~③ 회의 자료 ===== */
+.brief .pg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.ptop{display:none}
+.flow{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.flow b{margin-right:6px}
+h2.part{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:20px;margin:4px 0 10px;padding-bottom:6px;border-bottom:3px solid transparent;border-image:var(--grad) 1}
+h2.part .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-size:17px;flex:none}
+h2.part small{font-size:13px;color:var(--sub);font-weight:500}
+.brief h3{font-size:15.5px;margin:14px 0 6px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.scrollx{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:13.8px}
+table.t th{background:#f5f6f9;color:var(--sub);font-weight:700;font-size:12.5px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:6px 8px;border-bottom:1px solid #eef0f4;vertical-align:top}
+table.t td.nm{font-weight:700;white-space:nowrap}
+table.t td.k{font-weight:700;white-space:nowrap;color:var(--ink)}
+table.num td,table.num th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.num td:first-child,table.num th:first-child,table.num td.l{text-align:left;white-space:normal}
+table.num td.l{color:var(--sub);font-size:12.8px}
+table.t .hi{background:#fff4ec;font-weight:800;color:#c2452f}
+table.t tr.sub td{background:#fafbfc;font-weight:700;font-size:13px}
+table.t tr.sub td.hi{background:#ffe9db}
+table.opt th:not(:first-child){color:var(--ink);font-size:13.5px;white-space:normal}
+table.opt td{font-size:13.4px}
+table.ag td.k{white-space:normal;min-width:150px}
+.ask{margin-top:10px;border:1px dashed #ff9f43;border-radius:10px;padding:9px 12px;font-size:14px;background:#fffaf5}
+.ask b{color:#c2452f;margin-right:6px}
+.fn2{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+ul.chk{margin:4px 0 0;padding-left:20px;font-size:14px}
+ul.chk li{margin:4px 0}
+ul.chk b{margin-right:6px}
+@media (max-width:760px){table.opt,table.ag{display:block;overflow-x:auto}table.opt td,table.opt th{min-width:150px}table.opt td.k{min-width:80px}}
+@media (max-width:760px){table.num th,table.num tr.sub td{white-space:normal}table.num{font-size:12.5px}table.num td,table.num th{padding:5px 5px}.sum small,.sum dt{white-space:normal}.sum div{padding:8px 10px}}
+/* ===== 조직도 ===== */
+.org{--oc1:#ff6b6b;--oc2:#ff9f43;--oc3:#c66bff;--oink:#1d2747;--oline:#c9cfdc;background:linear-gradient(180deg,#fffaf6,#fbf7ff);border:1px solid #f0e6f7;border-radius:14px;padding:16px 14px 12px;color:var(--oink);word-break:keep-all}
+.org-title{text-align:center;font-weight:800;font-size:15px;margin-bottom:12px;letter-spacing:-.2px}
+.org .ob{background:#fff;border:1.5px solid #e2e6ef;border-radius:12px;padding:8px 12px;text-align:center;line-height:1.35;box-shadow:0 2px 6px rgba(29,39,71,.05)}
+.org .ob em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#7a6aa0;letter-spacing:.3px;margin-bottom:1px;white-space:nowrap}
+.org .ob b{display:block;font-size:15px;white-space:nowrap}
+.org .ob small{display:block;font-size:11.5px;color:#6b7590;margin-top:1px}
+.org .ob b + small + b{margin-top:4px}
+.o-top{display:flex;justify-content:center}
+.ob-assembly{background:var(--oink)!important;color:#fff;border-color:var(--oink)!important;padding:6px 22px!important;font-weight:800;font-size:14px;white-space:nowrap}
+.ob-assembly small{color:#c9d1e6!important}
+.o-v{width:2px;height:16px;background:var(--oline);margin:0 auto}
+.o-v.short{height:10px}
+.o-row3{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.o-center{display:flex;flex-direction:column;align-items:center}
+.ob-pres{background:linear-gradient(135deg,var(--oc1),var(--oc2) 55%,var(--oc3))!important;border:0!important;color:#fff;padding:10px 30px!important;box-shadow:0 6px 16px rgba(255,107,107,.28)!important}
+.ob-pres em{color:#fff!important;opacity:.9}
+.ob-pres b{font-size:20px!important}
+.ob-vp{border-color:#f1b9a0!important;min-width:150px}
+.o-side{display:flex;flex-direction:column;gap:8px;position:relative}
+.o-left{align-items:flex-end}
+.o-right{align-items:flex-start}
+.ob-adv,.ob-audit{border-style:dashed!important;border-color:#b9a7dc!important;min-width:140px}
+.ob-audit{border-color:#8fb7d8!important}
+.o-left::after,.o-right::before{content:"";position:absolute;top:50%;width:18px;border-top:2px dashed var(--oline)}
+.o-left::after{right:-18px}
+.o-right::before{left:-18px}
+.o-bus{height:2px;background:var(--oline);margin:0 16.66%}
+.o-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.o-col{display:flex;flex-direction:column;gap:7px;position:relative;padding-top:14px}
+.o-col::before{content:"";position:absolute;top:0;left:50%;width:2px;height:14px;background:var(--oline)}
+.o-head{text-align:center;color:#fff;font-weight:800;font-size:13.5px;border-radius:10px;padding:6px 8px;white-space:nowrap}
+.h-sec{background:#1d2747}.h-club{background:linear-gradient(135deg,var(--oc1),var(--oc2))}.h-com{background:linear-gradient(135deg,#9b6bff,var(--oc3))}
+.ob-unit{padding:6px 10px!important}
+.ob-unit b{font-size:14px!important}
+.ob.todo{border-style:dashed!important;color:#8a93a8}
+.o-foot{text-align:center;font-size:11.5px;color:#6b7590;margin-top:10px}
+@media (max-width:640px){
+  .o-row3{grid-template-columns:1fr;gap:8px}
+  .o-left,.o-right{align-items:stretch}
+  .o-left::after,.o-right::before{display:none}
+  .o-center{order:-1}
+  .o-bus{display:none}
+  .o-cols{grid-template-columns:1fr}
+  .o-col::before{display:none}
+  .org .ob b{white-space:normal}
+}
+
+table.bud td:nth-child(odd),table.bud th:nth-child(odd){text-align:left;white-space:normal}
+
+#doc{display:none}
+@page{size:A4;margin:0}
+/* ===== 인쇄 · PDF 문서 ===== */
+#doc{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1b2033;font-size:9.6pt;line-height:1.42;padding:9mm 10mm 8mm}
+#doc .dh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.2pt solid #1d2747;padding-bottom:5pt;margin-bottom:7pt}
+#doc .dh h1{font-size:16.5pt;margin:0;letter-spacing:-.2pt}
+#doc .dh .k{font-size:8.6pt;color:#5d6a85;font-weight:700;margin-bottom:2pt}
+#doc .dh .r{text-align:right;font-size:8.6pt;color:#5d6a85}
+#doc .dpol{border:1pt solid #f0c9a6;background:#fff7f0;border-radius:4pt;padding:6pt 9pt;margin-bottom:7pt}
+#doc .dpol b{display:block;font-size:10.2pt;margin-bottom:2pt}
+#doc .dpol ul{margin:0;padding-left:13pt}
+#doc .dpol li{margin:1pt 0}
+#doc .dpol ul ul{padding-left:12pt;list-style:"– "}
+#doc .kp{display:grid;grid-template-columns:repeat(5,1fr);border:1pt solid #cfd5e2;border-radius:4pt;margin-bottom:7pt;overflow:hidden}
+#doc .kp div{padding:4pt 7pt;border-left:1pt solid #e1e5ee}
+#doc .kp div:first-child{border-left:0}
+#doc .kp dt{font-size:7.8pt;color:#5d6a85;font-weight:700}
+#doc .kp dd{margin:0;font-size:12.5pt;font-weight:800;white-space:nowrap}
+#doc .kp .g dd{color:#1f7a5a} #doc .kp .o dd{color:#c2452f} #doc .kp .b{background:#f3f6fb}
+#doc .cols{display:grid;grid-template-columns:1fr 1fr;gap:9pt;align-items:start}
+#doc h2{font-size:10.6pt;margin:0 0 3pt;padding:3pt 6pt;border-radius:3pt;color:#fff}
+#doc .ci h2{background:#1f7a5a} #doc .co h2{background:#c2452f}
+#doc table{width:100%;border-collapse:collapse;margin-bottom:5pt}
+#doc th{font-size:7.9pt;color:#5d6a85;font-weight:700;text-align:left;border-bottom:1pt solid #b9c0cf;padding:1.6pt 3pt}
+#doc td{padding:1.6pt 3pt;border-bottom:.5pt solid #e4e7ee;vertical-align:top}
+#doc td.n,#doc th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#doc td.w{color:#5d6a85;font-size:8.4pt}
+#doc tr.st td{font-weight:800;background:#f4f6fa;border-bottom:1pt solid #b9c0cf}
+#doc tr.cap td{font-weight:800;font-size:9pt;padding-top:4pt;border-bottom:1pt solid #b9c0cf;color:#1d2747}
+#doc tr.neg td.n{color:#c2452f}
+#doc .tot{display:flex;justify-content:space-between;font-weight:800;font-size:10.4pt;border-top:1.6pt solid #1d2747;padding:3pt 3pt 0}
+#doc .fn{margin-top:7pt;font-size:7.8pt;color:#5d6a85;border-top:.6pt solid #d5dae4;padding-top:4pt;line-height:1.5}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0;margin:0}
+  .wrap > *:not(.brief){display:none!important}
+  .brief .pg{border:0;border-radius:0;margin:0;padding:9mm 11mm 8mm;height:296mm;overflow:hidden;break-after:page;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .ptop{display:block;font-size:8.4pt;color:#5d6a85;font-weight:700;border-bottom:1.6pt solid #1d2747;padding-bottom:3pt;margin-bottom:6pt}
+  .flow{font-size:9.6pt;padding:5pt 8pt;margin-bottom:6pt}
+  h2.part{font-size:14pt;margin:2pt 0 5pt;padding-bottom:3pt}
+  h2.part .no{width:20pt;height:20pt;font-size:11pt}
+  .brief h3{font-size:10.6pt;margin:8pt 0 3pt}
+  .grid2{grid-template-columns:1fr 1fr;gap:8pt}
+  table.t{font-size:8.9pt}
+  table.t th{font-size:8pt;padding:2.6pt 4pt}
+  table.t td{padding:2.6pt 4pt}
+  table.opt td{font-size:8.6pt}
+  table.num td.l{font-size:8.2pt}
+  table.t tr.sub td{font-size:8.6pt}
+  .ask{font-size:9.2pt;padding:5pt 8pt;margin-top:6pt}
+  .fn2{font-size:7.8pt}
+  ul.chk{font-size:9pt}
+  ul.chk li{margin:2pt 0}
+  table.opt,table.ag{display:table}
+  #doc{display:block}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eye">스마트허브 CEO아카데미 25기 · 4기 집행부 · 사무국 자료 · 12/29 회장 · 수석부회장 회의 결과 반영</div>
+<h1>2027 운영진 회의 자료 <span>1/5 1차 임원회의</span></h1>
+<div class="facts">① 임원진 구성 · 조직도 · ② 회비와 기금 운용(6,000만 원 고금리 예치) · ③ 총회 안건 · ④ 1년 수입 · 지출</div>
+</header>
+<div class="brief">
+<div class="pg">
+<div class="ptop">스마트허브 CEO아카데미 25기 · 4기 집행부 · 2027 운영진 회의 자료 (1/5 1차 임원회의) · 사무국</div>
+<div class="flow"><b>12/29 회장 · 수석부회장 회의에서 정한 것</b> 부회장단은 두지 않음 · 고문은 초대 · 2대 회장 2분 · 직전 회장 최기탁은 명예회장 · 회비 회장 300만 원, 그 밖의 원우 모두 90만 원 · 모아 둔 회비 중 6,000만 원은 고금리 예금으로 이자 수익</div>
+
+<h2 class="part" id="p1"><span class="no">①</span>2027 임원진 구성 · 조직도</h2>
+<div class="org" id="orgChart">
+  <div class="org-title">스마트허브 경영자협회 25기 · 2027년도 제4기 집행부 조직도</div>
+  <div class="o-top"><div class="ob ob-assembly">정기총회<small>원우 전원</small></div></div>
+  <div class="o-v"></div>
+  <div class="o-row3">
+    <div class="o-side o-left">
+      <div class="ob ob-adv"><em>고문</em><b>최영태</b><small>초대 회장</small><b>류길수</b><small>2대 회장</small></div>
+      <div class="ob ob-adv"><em>명예회장</em><b>최기탁</b><small>직전 3대 회장</small></div>
+    </div>
+    <div class="o-center">
+      <div class="ob ob-pres"><em>회장</em><b>이성연</b></div>
+      <div class="o-v short"></div>
+      <div class="ob ob-vp"><em>수석부회장</em><b>송경덕</b><small>2028 회장 예정</small></div>
+    </div>
+    <div class="o-side o-right">
+      <div class="ob ob-audit"><em>감사</em><b>박성민 · 이용구</b><small>회계 감사 · 총회 보고</small></div>
+    </div>
+  </div>
+  <div class="o-v"></div>
+  <div class="o-bus"></div>
+  <div class="o-cols">
+    <div class="o-col">
+      <div class="o-head h-sec">사무국 · 실무 운영진</div>
+      <div class="ob ob-unit"><em>사무국장</em><b>구성민</b></div>
+      <div class="ob ob-unit"><em>재무</em><b>권다은</b><small>모임통장 · 장부</small></div>
+      <div class="ob ob-unit todo"><em>사무차장</em><b>미정</b></div>
+    </div>
+    <div class="o-col">
+      <div class="o-head h-club">분과</div>
+      <div class="ob ob-unit"><em>산악회</em><b>회장 김민수</b><small>총무 박성민 · 명예회장 최철희</small></div>
+      <div class="ob ob-unit"><em>골프회</em><b>총무 정동헌</b><small>골프회장 없이 총무 체제</small></div>
+      <div class="ob ob-unit"><em>여행추진단</em><b>단장 나태욱</b><small>부단장 조영진</small></div>
+    </div>
+    <div class="o-col">
+      <div class="o-head h-com">위원단</div>
+      <div class="ob ob-unit"><em>대외협력단</em><b>최영태 · 박성민</b></div>
+      <div class="ob ob-unit"><em>회칙조정위원단</em><b>단장 최영태</b><small>회칙 개정안 작성</small></div>
+    </div>
+  </div>
+  <div class="o-foot">부회장단은 두지 않음 (12/29 회장 · 수석부회장 회의) · 점선은 자문 · 감사 관계</div>
+</div>
+
+<div class="grid2" style="margin-top:12px">
+<div>
+<h3>정해진 자리</h3>
+<table class="t">
+<tr><th>직책</th><th>이름</th><th>비고</th></tr>
+<tr><td>회장</td><td class="nm">이성연</td><td></td></tr>
+<tr><td>수석부회장</td><td class="nm">송경덕</td><td>2028 회장 예정</td></tr>
+<tr><td>고문</td><td class="nm">최영태 · 류길수</td><td>초대 · 2대 회장, 회칙상 2인</td></tr>
+<tr><td>명예회장</td><td class="nm">최기탁</td><td>직전 3대 회장</td></tr>
+<tr><td>사무국장 · 재무</td><td class="nm">구성민 · 권다은</td><td>실무 운영진</td></tr>
+<tr><td>감사</td><td class="nm">박성민 · 이용구</td><td>회칙상 2인</td></tr>
+<tr><td>대외협력단</td><td class="nm">최영태 · 박성민</td><td></td></tr>
+<tr><td>회칙조정위원단장</td><td class="nm">최영태</td><td></td></tr>
+</table>
+</div>
+<div>
+<h3>아직 안 정한 것</h3>
+<table class="t">
+<tr><th>자리</th><th>논의할 점</th></tr>
+<tr><td>사무차장</td><td>회칙상 차기 사무국장. 둘지와 사람</td></tr>
+<tr><td>골프회장</td><td>총무 체제 유지인지</td></tr>
+<tr><td>명예회장 직책</td><td>회칙에 없는 직책이라 개정 때 넣음</td></tr>
+<tr><td>부회장 조항</td><td>회칙 제8조 '부회장 10인 이내'를 그대로 둘지, 정리할지</td></tr>
+<tr><td>그 밖의 동아리</td><td>여성원우회 · 상조회 · 기업교류회 · 체육회는 회칙에만 있음. 정리 여부</td></tr>
+<tr><td>임원회</td><td>회칙은 12인 구성. 2027 실제 구성에 맞춰 정리</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<div class="pg">
+<h2 class="part" id="p2"><span class="no">②</span>회비와 기금 운용 <small>12/29 회의안</small></h2>
+
+<div class="fund">
+  <div class="fund-l">
+    <div class="fund-eye">25기 기금, 잠자지 않게 굴립니다</div>
+    <div class="fund-big"><span id="fDep">6,000</span>만 원 <i>→</i> 고금리 예금</div>
+    <div class="fund-sub">모아 둔 회비 중 6,000만 원을 1년 정기예금에 넣고, <b>원금은 그대로 둔 채 이자만</b> 25기 살림에 보탭니다.</div>
+    <ul class="fund-pt">
+      <li>1년 이자 <b id="fYear">약 222만 원</b> <span>(연 <span id="fRate">3.7</span>%, 세전)</span></li>
+      <li>원우 1인 회비로 치면 <b id="fPer">약 6.3만 원</b>씩 덜 내는 효과</li>
+      <li>이자만으로 <b>추석 선물(175만 원)</b>을 치르고도 남음</li>
+      <li>예금자보호 한도(1억 원) 안이라 원금 걱정 없음</li>
+    </ul>
+  </div>
+  <div class="fund-r">
+    <div class="fund-num"><small>1년 이자 (세전)</small><b id="fBig">222</b><span>만 원</span></div>
+    <div class="fund-calc">
+      <label>예치금 <input type="number" id="cDep" min="0" step="100" value="6000"> 만 원</label>
+      <label>연이율 <input type="number" id="cRate" min="0" step="0.05" value="3.7"> %</label>
+      <div class="fund-tax" id="fTax">세후 약 187.8만 원 (15.4% 떼는 경우)</div>
+      <button type="button" id="cApply">④ 이자 수입 줄에 넣기</button>
+    </div>
+  </div>
+</div>
+<p class="fn2">연이율 3.7%는 12월 시중은행 1년 정기예금 수준(1금융권 3.4 ~ 3.7%, 저축은행 4% 안팎)으로 잡은 가정임. 가입할 상품의 실제 금리로 바꿔 넣으면 위 숫자와 ④ 표가 함께 바뀜. 단체 통장의 이자 세금은 은행에 확인 필요.</p>
+
+
+<div class="assoc">
+  <div class="as-l">
+    <div class="as-eye">눈여겨볼 점 · 협회로 나가는 돈</div>
+    <div class="as-big">1년 지출의 <b><span data-live="ascPct">23</span>%</b></div>
+    <div class="as-sub">원우 1인 회비 <span data-live="genUnit">90</span>만 원 중 <b>약 <span data-live="ascPer">21.4</span>만 원</b>은 협회 회비 · 기수분담금으로 나갑니다.</div>
+    <div class="as-note">회비를 낮춰도 협회 분담은 그대로라, 25기 살림이 작아질수록 비중이 커짐 (2026년 17% → 2027 <span data-live="ascPct">23</span>%)</div>
+  </div>
+  <div class="as-r">
+    <div class="as-bar" id="asBar"></div>
+    <div class="as-leg" id="asLeg"></div>
+    <table class="as-tb" id="asList"></table>
+  </div>
+</div>
+
+<h3>직책별 1인 회비 (만 원)</h3>
+<table class="t num">
+<tr><th>직책</th><th>2023~24 (2년 치)</th><th>2025</th><th>2026</th><th class="hi">2027 (12/29안)</th></tr>
+<tr><td>회장</td><td>2,000</td><td>1,000</td><td>500</td><td class="hi">300</td></tr>
+<tr><td>수석부회장</td><td>500</td><td>500</td><td>250</td><td class="hi">90</td></tr>
+<tr><td>고문 · 명예회장</td><td>—</td><td>300</td><td>170</td><td class="hi">90</td></tr>
+<tr><td>부회장단</td><td>250</td><td>250</td><td>150</td><td class="hi">없음</td></tr>
+<tr><td>분과 · 동아리 회장</td><td>250 ~ 300</td><td>250</td><td>150</td><td class="hi">90</td></tr>
+<tr><td>감사</td><td>250</td><td>150</td><td>150</td><td class="hi">90</td></tr>
+<tr><td>일반 원우 · 실무 임원</td><td>200</td><td>120</td><td>95</td><td class="hi">90</td></tr>
+<tr class="sub"><td>인원 · 회비 수입</td><td>52명 · 1억 3,400</td><td>45명 · 8,330</td><td>37명 · 4,940</td><td class="hi"><span data-live="M">35</span>명 · <span data-live="fee">3,360</span></td></tr>
+<tr class="sub"><td>1년 지출</td><td>2년 1억 6,658</td><td>9,261</td><td>4,363</td><td class="hi"><span data-live="out">3,316</span></td></tr>
+<tr class="sub"><td>다음 해로 넘긴 돈</td><td>4,523</td><td>7,236</td><td>8,490</td><td class="hi"><span data-live="bal">8,756</span></td></tr>
+</table>
+<p class="fn2">출처: 지난 3년 감사보고 자료. 2027은 12/29 회의에서 잡은 ④ 표 기준(회비 낼 원우 <span data-live="M">35</span>명 가정).</p>
+
+<h3>2027 한눈 예산 (만 원, 12/29 회의안)</h3>
+<table class="t num bud">
+<tr><th>수입</th><th>금액</th><th>지출</th><th>금액</th></tr>
+<tr><td>원우회비</td><td><span data-live="fee">3,360</span></td><td>행사비 (월례회 · 명절 선물 · 여행 · 송년회 등)</td><td><span data-live="ev">2,000</span></td></tr>
+<tr class="as-hi"><td>전년도 이월금</td><td><span data-live="carry">8,490</span></td><td><b>협회 · 기수 분담 (<span data-live="ascPct">23</span>%)</b></td><td><b><span data-live="asc">750</span></b></td></tr>
+<tr><td><b>기금 이자 (6,000만 원 예치)</b></td><td><b><span data-live="intr">222</span></b></td><td>분과 지원</td><td><span data-live="club">200</span></td></tr>
+<tr><td>찬조 · 그 밖</td><td><span data-live="etc">0</span></td><td>운영 (경조사 · 회의 · 세금 · 운영비)</td><td><span data-live="ops">366</span></td></tr>
+<tr class="sub"><td>수입 합계</td><td><span data-live="inc">12,072</span></td><td>지출 합계</td><td><span data-live="out">3,316</span></td></tr>
+</table>
+<div class="ask"><b>남은 확인</b> 회비 납부 기한과 분납 · 예치할 은행과 상품(1년 정기예금, 예금자보호 1억 원 안) · 이자 받는 방식 · 단체 통장 명의(고유번호증)</div>
+</div>
+
+<div class="pg">
+<h2 class="part" id="p3"><span class="no">③</span>총회 때 다룰 안건</h2>
+<table class="t ag">
+<tr><th>안건</th><th>내용</th><th>회칙 근거 · 준비</th></tr>
+<tr><td class="k">1. 2026 사업 · 결산 · 감사 보고</td><td>사업경과, 수입 · 지출 결산(이월 84,902,114원), 감사 의견</td><td>제21조 결산은 감사 · 임원회를 거쳐 총회 보고, 제9조 감사 보고 · 이임 재무와 감사에게 자료 요청</td></tr>
+<tr><td class="k">2. 회칙 개정</td><td>정기총회 시기(12월 → 연초), 명예회장 직책 신설, 부회장 조항 정리(2027은 두지 않음), 신설 조직(대외협력단 · 회칙조정위원단 · 여행추진단), 동아리 · 임원회 구성 정리, 조문 번호 · 오기 정리</td><td>제14조 총회 의결 사항 · 회칙조정위원단(최영태)이 개정안 작성</td></tr>
+<tr><td class="k">3. 2027 임원 선출 · 인준</td><td>회장 · 감사 선출, 그 밖의 임원은 회장 추천 뒤 동의 (① 조직도)</td><td>제10조</td></tr>
+<tr><td class="k">4. 2027 원우회비 결정</td><td>회장 300만 원, 그 밖의 원우 모두 90만 원 · 납부 기한 · 분납</td><td>제19조 회비는 정기총회에서 결정</td></tr>
+<tr><td class="k">5. 2027 사업계획 · 예산 · 기금 운용</td><td>월별 행사 계획, 1년 수입 · 지출(④), <b>모아 둔 회비 6,000만 원 고금리 예치와 이자 수익 활용</b></td><td>제14조 · 제20조 재정은 회장 소관 아래 재무가 관리</td></tr>
+<tr><td class="k">6. 회원 현황 확정</td><td>재적 원우 수, 탈회 처리, 회비 낸 원우 기준</td><td>제5조 · 제14조 · 성원 계산의 기준</td></tr>
+<tr><td class="k">7. 그 밖의 안건</td><td>경조사 기준 손질, 25기 앱 운영, 분과 운영 방식</td><td>부칙 제2조 (명시 안 된 것은 임원회의에서 정함)</td></tr>
+</table>
+
+<h3>총회 열기 전에 정할 것</h3>
+<ul class="chk">
+<li><b>총회 성격</b> 회칙은 정기총회를 12월 중에 열게 되어 있음(제13조). 연초에 열려면 ① 임의총회로 여는 길(회장과 임원회 의결) ② 이번 총회에서 시기를 고치는 회칙 개정을 함께 하는 길</li>
+<li><b>날짜 · 장소</b> 산단공 대회의실 희망 · 신년회와 함께 (④ 표에 '신년회 겸 총회'로 잡음)</li>
+<li><b>성원 · 의결</b> 재적 과반 출석, 출석 과반 찬성(제15조) · 재적 기준을 먼저 확정 · 위임장 양식 준비</li>
+<li><b>보고자</b> 결산: 2026 재무 송경덕 · 감사: 2026 감사 이성연 · 이용구 · 경과: 2026 사무국장 정래웅</li>
+<li><b>소집 공지</b> 회칙에 통지 기간 규정은 없음 · 2주 전 공지, 1주 전 자료 배포 권장</li>
+</ul>
+
+<h3>다음 일정</h3>
+<table class="t">
+<tr><td class="k">12/29 (화) 낮</td><td>회장 · 수석부회장 회의 — 이 자료의 결정 사항</td></tr>
+<tr><td class="k">1/5 (화) 오후 6시 30분</td><td>1차 임원회의 · 저녁식사 · 장소 미정 · 의제: 회칙 개정, 총회 준비, 회비, 분과 연간 행사, 25기 전체 운영 계획</td></tr>
+<tr><td class="k">1월 중</td><td>신년회 겸 총회 날짜 · 장소 확정과 소집 공지 → 회칙 개정안 · 회비안 · 예산안 자료 배포</td></tr>
+</table>
+</div>
+</div>
+
+<h2 class="part" id="p4"><span class="no">④</span>1년 수입 · 지출 <small>12/29 회의안 · 하나씩 불려 가기</small></h2>
+<div class="facts" style="margin-bottom:8px">금액은 <b>만 원</b> 단위로 적습니다. 숫자를 바꾸거나 줄을 더하면 합계가 바로 바뀌고, 이 브라우저에 저절로 저장됩니다. 0원인 줄도 모두 남겨 두었으니 필요한 줄에 금액만 넣으면 됩니다.</div>
+
+<div class="sum" id="sum"></div>
+
+<div class="tools">
+<button type="button" id="printBtn">인쇄 · PDF</button>
+<button type="button" id="exportBtn">파일로 저장 (다른 PC·폰으로 옮기기)</button>
+<label>저장한 파일 불러오기<input type="file" id="importFile" accept=".json,application/json"></label>
+<button type="button" id="resetBtn">12/29 회의안으로 되돌리기</button>
+<span class="msg" id="msg"></span>
+</div>
+
+<div class="pol"><div class="polh">2027년 회비 기본 방향 <span>칸을 눌러 문구를 고칠 수 있음 · '- '로 시작하면 아래 항목</span></div>
+<textarea id="policy" rows="7" spellcheck="false"></textarea></div>
+<div class="note"><b>기준:</b> 12/29 회장 · 수석부회장 회의안(회장 300만 · 그 밖 원우 모두 90만, 부회장단 없음, 기금 6,000만 원 예치 이자). 이월금은 12/9 「27년25기스마트허브」 모임통장 이관액 84,902,114원. 오른쪽 '2026'은 회비 줄은 2026년 1인 회비, 나머지는 2026 감사보고 실적. 회칙상 원우회비는 <b>정기총회에서 결정</b>함. 12/16 배분안은 「2027 회비산정 예산안 초안」 파일에 그대로 있음.</div>
+
+<div class="mem"><b>전체 원우 수</b><input type="number" class="num" id="members" min="0" step="1"><span>명</span>
+<span id="genInfo"></span><span class="warn" id="memWarn"></span></div>
+
+<div id="secs"></div>
+
+<div class="mix" id="mix"></div>
+
+<footer>
+· 한 분이 직함을 여러 개 맡으면 회비는 한 줄에만 넣습니다 (예: 감사 박성민 = 산악회 총무 겸임).<br>
+· '일반 원우' 인원은 전체 원우 수에서 다른 회비 줄의 인원을 뺀 수로 저절로 계산됩니다.<br>
+· 협회 회비 · 동문체육대회처럼 '원우 수' 표시가 있는 줄은 전체 원우 수를 따라 인원이 바뀝니다.<br>
+· 전년도 이월금은 12/9 「27년25기스마트허브」 모임통장으로 넘어온 84,902,114원입니다. 12/21 이·취임식 겸 송년회 비용을 이 통장에서 내면 그만큼 빼야 합니다.
+</footer>
+</div>
+
+<div id="doc"></div>
+<script>
+// ===== 초안 자료 (만 원 단위) =====
+// sec: fee 회비 / inc 기타 수입 / ev 행사 / asc 협회·기수 분담 / club 분과 지원 / ops 운영·예비
+const SECS = [
+  ["fee", "in", "① 원우회비", "직함별 1년 회비"],
+  ["inc", "in", "② 회비 밖의 수입", "이월금 · 찬조금"],
+  ["ev", "out", "③ 행사비", "신년회 · 월례회 · 송년회"],
+  ["asc", "out", "④ 협회 · 기수 분담", "협회 회비 · 협회 행사 분담금"],
+  ["club", "out", "⑤ 분과 지원", "골프회 · 산악회 · 여행추진단"],
+  ["ops", "out", "⑥ 운영 · 예비비", "경조사 · 운영비 · 예비비"]
+];
+// 12/28 최소안: 회비는 꼭 나가는 지출만 감당, 행사는 0원에서 시작
+const DEFAULT = {"members": "35", "rows": [{"id": "f01", "sec": "fee", "name": "회장", "who": "이성연", "unit": "300", "cnt": 1, "ref": 500, "note": "최소 회비 + 상징 금액", "auto": ""}, {"id": "f02", "sec": "fee", "name": "수석부회장", "who": "송경덕", "unit": "90", "cnt": 1, "ref": 250, "note": "2028 회장 예정 · 찬조로 예우", "auto": ""}, {"id": "f03", "sec": "fee", "name": "고문", "who": "최영태 (초대 회장) · 류길수 (2대 회장)", "unit": "90", "cnt": 2, "ref": 170, "note": "회칙상 고문 2인", "auto": ""}, {"id": "f03b", "sec": "fee", "name": "명예회장", "who": "최기탁 (직전 3대 회장)", "unit": "90", "cnt": 1, "ref": 170, "note": "12/29 결정", "auto": ""}, {"id": "f05", "sec": "fee", "name": "사무국장", "who": "구성민", "unit": "90", "cnt": 1, "ref": 95, "note": "실무 운영진", "auto": ""}, {"id": "f06", "sec": "fee", "name": "사무차장", "who": "미정", "unit": "90", "cnt": 0, "ref": null, "note": "회칙상 차기 사무국장", "auto": ""}, {"id": "f07", "sec": "fee", "name": "재무", "who": "권다은", "unit": "90", "cnt": 1, "ref": 95, "note": "실무 운영진", "auto": ""}, {"id": "f08", "sec": "fee", "name": "감사", "who": "박성민 · 이용구", "unit": "90", "cnt": 2, "ref": 150, "note": "회칙상 2인", "auto": ""}, {"id": "f09", "sec": "fee", "name": "산악회장", "who": "김민수", "unit": "90", "cnt": 1, "ref": 150, "note": "", "auto": ""}, {"id": "f10", "sec": "fee", "name": "산악총무", "who": "박성민 (감사 겸임)", "unit": "90", "cnt": 0, "ref": null, "note": "겸임이라 회비는 감사 줄에만", "auto": ""}, {"id": "f11", "sec": "fee", "name": "골프회장", "who": "미정", "unit": "90", "cnt": 0, "ref": 150, "note": "골프총무 체제면 0", "auto": ""}, {"id": "f12", "sec": "fee", "name": "골프총무", "who": "정동헌", "unit": "90", "cnt": 1, "ref": 95, "note": "", "auto": ""}, {"id": "f13", "sec": "fee", "name": "여행추진단장", "who": "나태욱", "unit": "90", "cnt": 1, "ref": null, "note": "새 분과", "auto": ""}, {"id": "f14", "sec": "fee", "name": "여행추진 부단장", "who": "조영진", "unit": "90", "cnt": 1, "ref": null, "note": "", "auto": ""}, {"id": "f15", "sec": "fee", "name": "대외협력단장 · 회칙조정위원단장", "who": "최영태 (고문 겸임)", "unit": 0, "cnt": 0, "ref": null, "note": "겸임이라 고문 줄에만", "auto": ""}, {"id": "f16", "sec": "fee", "name": "그 밖의 동아리 회장", "who": "여성원우회 · 상조회 · 기업교류회 · 체육회", "unit": "90", "cnt": 0, "ref": 150, "note": "회칙에 있는 직책 · 2027 미정", "auto": ""}, {"id": "f17", "sec": "fee", "name": "일반 원우", "who": "그 외 원우 전원", "unit": "90", "cnt": 0, "ref": 95, "note": "2026년 95만", "auto": "general"}, {"id": "i01", "sec": "inc", "name": "전년도(2026) 이월금", "who": "12/9 모임통장 이관 84,902,114원", "unit": 8490.2114, "cnt": 1, "ref": 7236.2963, "note": "2026 전기 이월 7,236만", "auto": ""}, {"id": "i02", "sec": "inc", "name": "12월 말까지 나갈 돈 (빼기)", "who": "12/21 이·취임식 · 송년회 · 상품권 등", "unit": 0, "cnt": 1, "ref": null, "note": "금액을 적으면 이월금에서 빠짐", "auto": "minus"}, {"id": "i03", "sec": "inc", "name": "수석부회장 찬조", "who": "낮은 회비 대신 찬조", "unit": 0, "cnt": 1, "ref": null, "note": "", "auto": ""}, {"id": "i04", "sec": "inc", "name": "고문 · 명예회장 찬조", "who": "낮은 회비 대신 찬조", "unit": 0, "cnt": 3, "ref": null, "note": "", "auto": ""}, {"id": "i06", "sec": "inc", "name": "분과 · 동아리 회장 찬조", "who": "낮은 회비 대신 찬조", "unit": 0, "cnt": 1, "ref": null, "note": "", "auto": ""}, {"id": "i07", "sec": "inc", "name": "발전기금", "who": "", "unit": 0, "cnt": 1, "ref": 0, "note": "2025년 300만", "auto": ""}, {"id": "i08", "sec": "inc", "name": "원우회장배 골프대회 찬조", "who": "", "unit": 0, "cnt": 1, "ref": 320, "note": "2025년 1,600만", "auto": ""}, {"id": "i09", "sec": "inc", "name": "체육대회 · 그 밖의 행사 찬조", "who": "", "unit": 0, "cnt": 1, "ref": 0, "note": "2025년 체육대회 580만", "auto": ""}, {"id": "i10", "sec": "inc", "name": "경조사 답례 · 개업 답례", "who": "", "unit": 0, "cnt": 1, "ref": 110.3, "note": "", "auto": ""}, {"id": "i11", "sec": "inc", "name": "행사 참석자 부담금", "who": "골프대회 참가비 등", "unit": 0, "cnt": 1, "ref": 240, "note": "들어온 만큼 같은 금액을 지출 줄에도", "auto": ""}, {"id": "i12", "sec": "inc", "name": "이자 수입 (기금 6,000만 원 예치)", "who": "고금리 정기예금 · 연 3.7% 가정 (세전)", "unit": 222, "cnt": 1, "ref": 6.8421, "note": "예치금 × 연이율 · 위 계산기로 바꿈", "auto": ""}, {"id": "e01", "sec": "ev", "name": "신년회 (1월) 겸 총회", "who": "회의 후 만찬", "unit": "5", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "e02", "sec": "ev", "name": "정기총회 준비 (대관 · 자료)", "who": "", "unit": 50, "cnt": 1, "ref": null, "note": "대관 무료 가정", "auto": ""}, {"id": "e03", "sec": "ev", "name": "2월 월례회 점심", "who": "점식 식사 ", "unit": "2", "cnt": "30", "ref": null, "note": "", "auto": ""}, {"id": "e04", "sec": "ev", "name": "설 명절 선물", "who": "정관장", "unit": "7", "cnt": "35", "ref": null, "note": "2026년 설 · 추석 합계 717만", "auto": ""}, {"id": "e05", "sec": "ev", "name": "3월 월례회", "who": "저녁 식사 ", "unit": "4", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "e06", "sec": "ev", "name": "4월 1박 2일 워크숍 · 여행 지원", "who": "여행추진단", "unit": "10", "cnt": "20", "ref": null, "note": "2025년 일본 여행 615만", "auto": ""}, {"id": "e07", "sec": "ev", "name": "5월 월례회", "who": "", "unit": "5", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "e08", "sec": "ev", "name": "6월", "who": "", "unit": "5", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "e09", "sec": "ev", "name": "7월", "who": "", "unit": "5", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "umy860n82", "sec": "ev", "name": "8월 휴회", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "", "auto": ""}, {"id": "umy86cgu7", "sec": "ev", "name": "9월 추석   점심 월례회", "who": "식사", "unit": "2", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "umy86chi6", "sec": "ev", "name": "추석 선물", "who": "미정", "unit": "5", "cnt": "35", "ref": null, "note": "", "auto": ""}, {"id": "umy86cida", "sec": "ev", "name": "10월 월례회 겸 회장배여행", "who": "원우회장배 골프대회 대체", "unit": "10", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "umy86cj1u", "sec": "ev", "name": "11월 월례회", "who": "", "unit": "5", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "umy86e14m", "sec": "ev", "name": "12월 이취임식 및 송년회", "who": "식사", "unit": "5", "cnt": "30", "ref": null, "note": "", "auto": ""}, {"id": "umy86fjgf", "sec": "ev", "name": "12월 이취임식 및 송년회", "who": "원우 선물", "unit": "5", "cnt": "30", "ref": null, "note": "", "auto": ""}, {"id": "umy86gz9a", "sec": "ev", "name": "12월 이취임식 및 송년회", "who": "시상품", "unit": "5", "cnt": "20", "ref": null, "note": "", "auto": ""}, {"id": "umy86j8am", "sec": "ev", "name": "12월 이취임식 및 송년회", "who": "회장 감사패", "unit": "1", "cnt": "50", "ref": null, "note": "", "auto": ""}, {"id": "a01", "sec": "asc", "name": "협회 회비", "who": "1인 10만 원", "unit": 10, "cnt": 0, "ref": 360, "note": "원우 수를 따라감", "auto": "members"}, {"id": "a02", "sec": "asc", "name": "경영자산악회 기수분담금", "who": "1년", "unit": 200, "cnt": 1, "ref": 200, "note": "", "auto": ""}, {"id": "a03", "sec": "asc", "name": "협회장배 골프대회 기수분담금", "who": "10월", "unit": 200, "cnt": 1, "ref": 200, "note": "", "auto": ""}, {"id": "a04", "sec": "asc", "name": "협회장배 골프 참가 지원", "who": "1인 10만 원", "unit": "0", "cnt": "8", "ref": 160, "note": "2026년 16명", "auto": ""}, {"id": "a05", "sec": "asc", "name": "협회장배 골프 참석자 부담분", "who": "걷어서 그대로 냄", "unit": 0, "cnt": 1, "ref": 240, "note": "수입 줄과 같은 금액", "auto": ""}, {"id": "a06", "sec": "asc", "name": "동문체육대회 기수분담금", "who": "3월", "unit": "0", "cnt": 1, "ref": 0, "note": "2026년 취소로 돌려받음 · 2025년 200만", "auto": ""}, {"id": "a07", "sec": "asc", "name": "체육대회 회장 분담금", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "2025년 100만", "auto": ""}, {"id": "a08", "sec": "asc", "name": "협회 행사 광고비", "who": "체육대회 · 골프대회", "unit": 0, "cnt": 1, "ref": null, "note": "2025년 100만", "auto": ""}, {"id": "a09", "sec": "asc", "name": "협회 회장단 분담금", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "2025년 200만", "auto": ""}, {"id": "c01", "sec": "club", "name": "골프회 지원금", "who": "", "unit": "100", "cnt": 1, "ref": 150, "note": "", "auto": ""}, {"id": "c02", "sec": "club", "name": "산악회 지원금", "who": "", "unit": "100", "cnt": 1, "ref": 150, "note": "", "auto": ""}, {"id": "c03", "sec": "club", "name": "여행추진단 지원금", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "새 분과", "auto": ""}, {"id": "c05", "sec": "club", "name": "기업교류 · 상조 · 여성원우회 지원금", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "2025년 기업교류 259만", "auto": ""}, {"id": "c06", "sec": "club", "name": "25기 원우회장배 골프대회", "who": "", "unit": 0, "cnt": 1, "ref": 527.7, "note": "2026년 찬조 320만으로 충당", "auto": ""}, {"id": "c07", "sec": "club", "name": "골프회장배 골프대회", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "", "auto": ""}, {"id": "o01", "sec": "ops", "name": "경조사비", "who": "회칙 제18조 기준", "unit": 300, "cnt": 1, "ref": 337.037, "note": "", "auto": ""}, {"id": "o02", "sec": "ops", "name": "임원회의비", "who": "", "unit": 10, "cnt": 4, "ref": 46.1, "note": "분기 1회", "auto": ""}, {"id": "o03", "sec": "ops", "name": "제세공과금", "who": "주민세", "unit": 6.25, "cnt": 1, "ref": 6.25, "note": "", "auto": ""}, {"id": "o04", "sec": "ops", "name": "다른 기수 축하 · 찬조", "who": "입학 · 수료 · 이취임 · 골프", "unit": 0, "cnt": 1, "ref": null, "note": "2025년 200만", "auto": ""}, {"id": "o05", "sec": "ops", "name": "운영비", "who": "현수막 · 인쇄 · 명찰 · 감사패", "unit": "20", "cnt": 1, "ref": null, "note": "", "auto": ""}, {"id": "o06", "sec": "ops", "name": "25기 앱 · 통신비", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "지금은 무료", "auto": ""}, {"id": "o07", "sec": "ops", "name": "예비비", "who": "", "unit": 0, "cnt": 1, "ref": null, "note": "", "auto": ""}], "policy": "회비: 회장 300만 원, 그 밖의 원우 모두 90만 원 (직책 차등 없음) — 12/29 회장 · 수석부회장 회의\n부회장단은 두지 않음 · 고문은 초대 · 2대 회장 2분 · 직전 회장은 명예회장\n모아 둔 회비 중 6,000만 원은 고금리 예금에 넣어 이자 수익을 냄\n- 원금은 그대로 두고, 이자만 행사 · 운영에 보탬\n행사 · 분과 지원은 금액을 넣어 가며 1년 규모를 정함\n고문 · 명예회장 · 수석부회장 · 분과회장의 마음은 찬조로 받고 이름 표기 · 감사패로 예우함", "dep": 6000, "rate": 3.7};
+const COLORS = { ev: "#ff8a5b", asc: "#4fb6ff", club: "#5fd3a8", ops: "#b98cff" };
+
+// ===== 저장 =====
+const KEY = "sh25-2027-min-budget-v2";
+let S;
+function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
+try { S = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { S = null; }
+if (!S || !Array.isArray(S.rows)) S = fresh();
+if (S.policy == null) S.policy = DEFAULT.policy;
+// 12/16: 2026 → 2027 모임통장 이관액(84,902,114원)을 이월금에 넣음. 이미 대표님이 직접 넣은 값은 건드리지 않음
+if (!S.rows.some(r => r.auto === "minus")) { const i = S.rows.findIndex(r => r.sec === "inc" && /이월금/.test(r.name));
+  S.rows.splice(i + 1, 0, { id: "m" + Date.now().toString(36), sec: "inc", name: "12월 말까지 나갈 돈 (빼기)", who: "12/21 이·취임식 겸 송년회, 상품권 등", unit: 0, cnt: 1, ref: null, note: "금액을 적으면 이월금에서 빠짐", auto: "minus" }); }
+S.rows.forEach(r => { if (r.sec === "inc" && /이월금/.test(r.name) && !(parseFloat(r.unit) > 0)) { r.unit = 8490.2114; if (!r.who || /결산 뒤/.test(r.who)) r.who = "12/9 모임통장 이관 84,902,114원"; } });
+let saveT;
+function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); say("저장됨"); } catch (e) { say("이 브라우저에서는 저장이 안 됩니다. '파일로 저장'을 써 주세요"); } }, 300); }
+let msgT; function say(t){ const m = document.getElementById("msg"); m.textContent = t; clearTimeout(msgT); msgT = setTimeout(() => m.textContent = "", 1800); }
+
+// ===== 계산 =====
+const num = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; };
+function others(){ return S.rows.filter(r => r.sec === "fee" && r.auto !== "general").reduce((a, r) => a + num(r.cnt), 0); }
+function cntOf(r){ if (r.auto === "minus") return num(r.cnt); if (r.auto === "general") return Math.max(0, num(S.members) - others()); if (r.auto === "members") return num(S.members); return num(r.cnt); }
+const amt = r => (r.auto === "minus" ? -1 : 1) * num(r.unit) * cntOf(r);
+const secTot = k => S.rows.filter(r => r.sec === k).reduce((a, r) => a + amt(r), 0);
+function man(v){ const n = Math.round(v * 10) / 10; return n.toLocaleString("ko-KR") + "만"; }
+function won(v){ return Math.round(v * 10000).toLocaleString("ko-KR") + "원"; }
+
+// ===== 그리기 =====
+const $ = id => document.getElementById(id);
+function el(t, c, x){ const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function inp(v, cls, on, ph){ const i = document.createElement("input"); i.type = "text"; i.value = v ?? ""; if (cls) i.className = cls; if (ph) i.placeholder = ph; if (cls === "num") i.inputMode = "decimal"; i.addEventListener("input", () => { on(i.value); save(); refresh(); }); return i; }
+function cell(cls, label, child){ const d = el("div", cls); if (label) d.appendChild(el("span", "lbl", label)); if (child) d.appendChild(child); return d; }
+
+function build(){
+  const box = $("secs"); box.textContent = "";
+  SECS.forEach(([k, io, title, desc]) => {
+    const sec = el("section", io); sec.dataset.k = k;
+    const h = el("h2"); h.appendChild(el("span", null, title + " · " + desc)); const t = el("span", "tot"); t.id = "tot-" + k; h.appendChild(t); sec.appendChild(h);
+    const hd = el("div", "hd"); [k === "fee" ? "직함" : "항목", k === "fee" ? "이름" : "내용", "단가(만 원)", k === "fee" ? "인원" : "인원·횟수", "금액", k === "fee" ? "2026 1인" : "2026 실적", "비고", ""].forEach(x => hd.appendChild(el("span", null, x))); sec.appendChild(hd);
+    S.rows.filter(r => r.sec === k).forEach(r => sec.appendChild(row(r)));
+    const add = el("div", "add"); const b = el("button", null, "+ 줄 더하기"); b.type = "button";
+    b.addEventListener("click", () => { S.rows.splice(lastIndex(k) + 1, 0, { id: "u" + Date.now().toString(36), sec: k, name: "", who: "", unit: 0, cnt: 1, ref: null, note: "", auto: "" }); save(); build(); const last = document.querySelectorAll(`section[data-k="${k}"] .rw`); last[last.length - 1].querySelector("input").focus(); });
+    add.appendChild(b); sec.appendChild(add); box.appendChild(sec);
+  });
+  $("members").value = S.members;
+  refresh();
+}
+function lastIndex(k){ let i = -1; S.rows.forEach((r, j) => { if (r.sec === k) i = j; }); return i; }
+function row(r){
+  const d = el("div", "rw"); d.dataset.id = r.id;
+  d.appendChild(cell("c1", "항목", inp(r.name, "", v => r.name = v, "항목 이름")));
+  d.appendChild(cell("c2", r.sec === "fee" ? "이름" : "내용", inp(r.who, "", v => r.who = v, "")));
+  d.appendChild(cell("c3", "단가(만 원)", inp(r.unit, "num", v => r.unit = v)));
+  if (r.auto && r.auto !== "minus") { const a = el("span", "auto"); a.dataset.auto = r.id; d.appendChild(cell("c4", r.auto === "general" ? "인원 (자동)" : "원우 수 (자동)", a)); }
+  else d.appendChild(cell("c4", r.sec === "fee" ? "인원" : "인원·횟수", inp(r.cnt, "num", v => r.cnt = v)));
+  const am = el("span", "amt"); am.dataset.amt = r.id; d.appendChild(cell("c5", "금액", am));
+  d.appendChild(cell("c6", r.sec === "fee" ? "2026 1인" : "2026 실적", el("span", "ref", r.ref == null || r.ref === "" ? "—" : man(r.ref))));
+  d.appendChild(cell("c7", "비고", inp(r.note, "", v => r.note = v, "")));
+  const x = el("div", "c8"); const del = el("button", "del", "×"); del.type = "button"; del.title = "줄 지우기";
+  if (r.auto === "general") del.style.visibility = "hidden";
+  del.addEventListener("click", () => { if (!del.classList.contains("sure")) { del.classList.add("sure"); del.textContent = "지움?"; setTimeout(() => { del.classList.remove("sure"); del.textContent = "×"; }, 2500); return; }
+    S.rows = S.rows.filter(z => z.id !== r.id); save(); build(); });
+  x.appendChild(del); d.appendChild(x);
+  return d;
+}
+function refresh(){
+  S.rows.forEach(r => { const a = document.querySelector(`[data-amt="${r.id}"]`); if (a) { a.textContent = man(amt(r)); a.classList.toggle("neg", amt(r) < 0); }
+    const c = document.querySelector(`[data-auto="${r.id}"]`); if (c) c.innerHTML = cntOf(r) + "명";
+  });
+  SECS.forEach(([k]) => { const t = $("tot-" + k); if (t) t.textContent = "합계 " + man(secTot(k)); });
+  const fee = secTot("fee"), inc = secTot("inc"), IN = fee + inc;
+  const OUT = ["ev", "asc", "club", "ops"].reduce((a, k) => a + secTot(k), 0), BAL = IN - OUT;
+  const m = num(S.members), avg = m ? fee / m : 0;
+  $("sum").innerHTML = `
+    <div class="in"><dt>총수입</dt><dd>${man(IN)}</dd><small>회비 ${man(fee)} + 이월·찬조 ${man(inc)}</small></div>
+    <div class="out"><dt>총지출 (1년 예상 경비)</dt><dd>${man(OUT)}</dd><small>${won(OUT)}</small></div>
+    <div class="bal${BAL < 0 ? " neg" : ""}"><dt>${BAL < 0 ? "모자라는 돈" : "남는 돈 (2028 이월)"}</dt><dd>${man(Math.abs(BAL))}</dd><small>${BAL < 0 ? "회비를 올리거나 지출을 줄여야 함" : "수입 − 지출"}</small></div>
+    <div class="bal${fee - OUT < 0 ? " neg" : ""}"><dt>회비 − 1년 지출</dt><dd>${fee - OUT < 0 ? "−" : ""}${man(Math.abs(fee - OUT))}</dd><small>${fee - OUT < 0 ? "이월금 · 찬조로 메우는 돈" : "이월금을 안 써도 됨"}</small></div>`;
+  const gen = S.rows.find(r => r.auto === "general");
+  $("genInfo").textContent = gen ? `→ 직함 회비 ${others()}명, 일반 원우 ${cntOf(gen)}명` : "";
+  $("memWarn").textContent = num(S.members) - others() < 0 ? "직함 인원이 전체 원우 수보다 많습니다" : "";
+  // 지출 비율
+  const parts = ["ev", "asc", "club", "ops"].map(k => [k, secTot(k)]);
+  $("mix").innerHTML = `<h3>지출 구성</h3><div class="mbar">${parts.map(([k, v]) => OUT > 0 ? `<i style="width:${v / OUT * 100}%;background:${COLORS[k]}"></i>` : "").join("")}</div>
+    <div class="legend">${parts.map(([k, v]) => `<span><b style="background:${COLORS[k]}"></b>${SECS.find(s => s[0] === k)[2].slice(2)} ${man(v)} (${OUT ? Math.round(v / OUT * 100) : 0}%)</span>`).join("")}</div>`;
+  if (typeof renderDoc === "function") renderDoc();
+}
+
+// ===== 인쇄 · PDF 문서 (A4 한 장 목표) =====
+const escH = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function policyHTML(t){
+  const lines = String(t || "").split(/\n/).map(x => x.trim()).filter(Boolean); let h = "<ul>", sub = false;
+  lines.forEach(l => { if (/^[-–·]\s*/.test(l) && !/^·\s*$/.test(l) && l.startsWith("-")) { if (!sub) { h += "<ul>"; sub = true; } h += "<li>" + escH(l.replace(/^-\s*/, "")) + "</li>"; }
+    else { if (sub) { h += "</ul>"; sub = false; } h += "<li>" + escH(l) + "</li>"; } });
+  return h + (sub ? "</ul>" : "") + "</ul>";
+}
+function renderDoc(){
+  const fee = secTot("fee"), inc = secTot("inc"), IN = fee + inc, OUT = ["ev", "asc", "club", "ops"].reduce((a, k) => a + secTot(k), 0), BAL = IN - OUT;
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const feeRows = S.rows.filter(r => r.sec === "fee" && (r.auto === "general" || amt(r) !== 0)).map(r => `<tr><td>${escH(r.name)}</td><td class="w">${escH(r.who)}</td><td class="n">${man(num(r.unit))}</td><td class="n">${cntOf(r)}</td><td class="n">${num(r.unit) ? man(amt(r)) : "—"}</td></tr>`).join("");
+  const list = k => S.rows.filter(r => r.sec === k && amt(r) !== 0).map(r => `<tr class="${amt(r) < 0 ? "neg" : ""}"><td>${escH(r.name)}${r.who ? ` <span class="w" style="font-size:7.6pt">· ${escH(r.who)}</span>` : ""}</td><td class="n">${cntOf(r) !== 1 ? man(num(r.unit)) + " × " + cntOf(r) : ""}</td><td class="n">${man(amt(r))}</td></tr>`).join("");
+  const outSec = k => { const t = SECS.find(x => x[0] === k); return `<tr class="cap"><td colspan="2">${t[2].slice(2)}</td><td class="n">${man(secTot(k))}</td></tr>` + list(k); };
+  $("doc").innerHTML = `
+  <div class="dh"><div><div class="k">스마트허브 CEO아카데미 25기 · 4기 집행부</div><h1>④ 2027년도 1년 수입 · 지출 (12/29 회의안)</h1></div>
+    <div class="r">${d.getFullYear()}. ${p(d.getMonth() + 1)}. ${p(d.getDate())} · 사무국<br>단위: 만 원 · 원우 ${num(S.members)}명</div></div>
+  <div class="dpol"><b>회비 기본 방향 (안)</b>${policyHTML(S.policy)}</div>
+  <dl class="kp"><div><dt>원우회비</dt><dd>${man(fee)}</dd></div><div><dt>이월 · 찬조 등</dt><dd>${man(inc)}</dd></div>
+    <div class="g"><dt>총수입</dt><dd>${man(IN)}</dd></div><div class="o"><dt>총지출 (1년)</dt><dd>${man(OUT)}</dd></div>
+    <div class="b"><dt>${BAL < 0 ? "모자라는 돈" : "남는 돈 (2028 이월)"}</dt><dd>${man(Math.abs(BAL))}</dd></div></dl>
+  <div class="fn" style="margin:-3pt 0 6pt;border:0;padding:0">· 회비만으로 1년 지출을 감당하면 ${fee - OUT >= 0 ? man(fee - OUT) + " 남음" : man(OUT - fee) + " 모자람 (이월금 · 찬조로 메움)"} · 금액이 0인 줄은 문서에서 생략 (화면에는 모두 남아 있음)</div>
+  <div class="cols">
+    <div class="ci"><h2>수입</h2>
+      <table><tr><th>직함</th><th>이름</th><th class="n">1인</th><th class="n">인원</th><th class="n">금액</th></tr>${feeRows}
+      <tr class="st"><td colspan="3">원우회비 합계</td><td class="n">${S.rows.filter(r => r.sec === "fee").reduce((a, r) => a + cntOf(r), 0)}</td><td class="n">${man(fee)}</td></tr></table>
+      <table><tr><th>이월금 · 찬조</th><th class="n">단가 × 수</th><th class="n">금액</th></tr>${list("inc")}
+      <tr class="st"><td colspan="2">이월 · 찬조 합계</td><td class="n">${man(inc)}</td></tr></table>
+      <div class="tot"><span>총수입</span><span>${man(IN)}</span></div></div>
+    <div class="co"><h2>지출</h2>
+      <table><tr><th>항목</th><th class="n">단가 × 수</th><th class="n">금액</th></tr>${["ev", "asc", "club", "ops"].map(outSec).join("")}</table>
+      <div class="tot"><span>총지출</span><span>${man(OUT)}</span></div>
+      <div class="tot" style="border-top:0;color:${BAL < 0 ? "#c2452f" : "#1d2747"}"><span>${BAL < 0 ? "모자라는 돈" : "남는 돈 (2028 이월)"}</span><span>${man(Math.abs(BAL))}</span></div></div>
+  </div>
+  <div class="fn">· 이월금: 2026 → 2027 모임통장 이관액 84,902,114원 기준, 12월 말까지 나갈 2026 집행 비용은 '빼기'로 반영<br>
+  · 한 분이 직함을 여러 개 맡으면 회비는 한 줄에만 넣음 · 일반 원우 인원 = 전체 원우 수 − 직함 인원 · 회칙상 원우회비는 정기총회에서 결정</div>`;
+}
+const pol = $("policy");
+pol.value = S.policy || "";
+const fit = () => { pol.style.height = "auto"; pol.style.height = pol.scrollHeight + 4 + "px"; };
+pol.addEventListener("input", () => { S.policy = pol.value; fit(); save(); renderDoc(); });
+setTimeout(fit, 0);
+addEventListener("beforeprint", renderDoc);
+$("members").addEventListener("input", e => { S.members = e.target.value; save(); refresh(); });
+$("printBtn").addEventListener("click", () => window.print());
+$("exportBtn").addEventListener("click", () => {
+  const b = new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), a = document.createElement("a");
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  a.href = URL.createObjectURL(b); a.download = `스마트허브25기_2027_회비산정_저장_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.json`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); say("파일로 저장했습니다");
+});
+$("importFile").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { try { const o = JSON.parse(rd.result); if (!o || !Array.isArray(o.rows)) throw 0; S = o; if (S.policy == null) S.policy = DEFAULT.policy; pol.value = S.policy; fit(); save(); build(); say("불러왔습니다"); } catch (x) { say("이 파일은 불러올 수 없습니다"); } e.target.value = ""; };
+  rd.readAsText(f); });
+$("resetBtn").addEventListener("click", function(){ const b = this;
+  if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "한 번 더 누르면 처음 초안으로 (지금 고친 것은 사라짐)"; setTimeout(() => { delete b.dataset.sure; b.textContent = "12/29 회의안으로 되돌리기"; }, 3500); return; }
+  delete b.dataset.sure; b.textContent = "12/29 회의안으로 되돌리기"; S = fresh(); pol.value = S.policy; fit(); save(); build(); say("12/29 회의안으로 되돌렸습니다"); });
+build();
+</script>
+<!-- ===== 기금 이자 계산 · ② 숫자를 ④ 표와 연동 ===== -->
+<style>
+.fund{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;background:linear-gradient(135deg,#1d2747,#3b2a6b 60%,#6b2f7a);color:#fff;border-radius:16px;padding:18px 20px;margin:4px 0 6px;box-shadow:0 10px 26px rgba(59,42,107,.28)}
+.fund-eye{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.4px;background:linear-gradient(135deg,#ff6b6b,#ff9f43);padding:3px 10px;border-radius:999px;margin-bottom:8px;white-space:nowrap}
+.fund-big{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1.2;white-space:nowrap}
+.fund-big i{font-style:normal;color:#ffb36b;margin:0 4px}
+.fund-sub{font-size:14.5px;line-height:1.6;margin:8px 0 6px;color:#e8e3f6}
+.fund-sub b{color:#ffd27a}
+.fund-pt{margin:0;padding-left:18px;font-size:14px;line-height:1.75;color:#f1eef9}
+.fund-pt b{color:#ffd27a}
+.fund-pt span{color:#c3bddb;font-size:12.5px}
+.fund-r{display:flex;flex-direction:column;gap:10px}
+.fund-num{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;text-align:center}
+.fund-num small{display:block;font-size:12.5px;color:#d9d3ee}
+.fund-num b{font-size:46px;font-weight:900;line-height:1.1;background:linear-gradient(135deg,#ffd27a,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fund-num span{font-size:16px;font-weight:800;margin-left:3px}
+.fund-calc{background:#fff;color:#1d2747;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.fund-calc label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fund-calc input{width:90px;text-align:right;border:1px solid #d9dde7;border-radius:8px;padding:5px 8px;font:inherit;font-weight:700}
+.fund-tax{font-size:12.3px;color:#5d6a85}
+.fund-calc button{border:0;border-radius:9px;padding:8px 10px;font:700 13.5px inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,#ff6b6b,#ff9f43);cursor:pointer;white-space:nowrap}
+
+.assoc{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;border:2px solid #1d2747;border-radius:16px;padding:16px 18px;margin:12px 0 6px;background:#fff}
+.as-eye{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:#1d2747;border-radius:999px;padding:3px 10px;margin-bottom:8px;white-space:nowrap}
+.as-big{font-size:26px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
+.as-big b{font-size:40px;color:#c2452f}
+.as-sub{font-size:14.5px;line-height:1.6;margin:6px 0}
+.as-sub b{color:#c2452f}
+.as-note{font-size:12.8px;color:#5d6a85;background:#f5f6f9;border-radius:8px;padding:7px 10px;line-height:1.5}
+.as-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;margin-bottom:6px}
+.as-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;min-width:0}
+.as-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.3px;color:#3a4460;margin-bottom:8px}
+.as-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.as-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.as-leg b.on{color:#c2452f}
+.as-tb{width:100%;border-collapse:collapse;font-size:13.2px}
+.as-tb td{padding:4px 6px;border-bottom:1px solid #eef0f4}
+.as-tb td.n{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.as-tb tr.z td{color:#8a93a8;font-size:12.3px}
+.as-tb tr.t td{border-top:1.5px solid #1d2747;border-bottom:0;font-weight:800;color:#c2452f}
+tr.as-hi td:nth-child(3),tr.as-hi td:nth-child(4){background:#fff1ea;color:#c2452f}
+@media (max-width:760px){.assoc{grid-template-columns:1fr}.as-big{font-size:21px;white-space:normal}.as-big b{font-size:32px}}
+@media print{
+  .assoc{padding:8pt 10pt;gap:9pt;margin:6pt 0 3pt;border-width:1.4pt;border-radius:9pt}
+  .as-eye{font-size:8.3pt;margin-bottom:3pt}.as-big{font-size:15pt}.as-big b{font-size:22pt}
+  .as-sub{font-size:9.2pt;margin:3pt 0}.as-note{font-size:8pt;padding:4pt 6pt}
+  .as-bar{height:18pt}.as-bar div{font-size:8pt}.as-leg{font-size:7.8pt;margin-bottom:4pt}
+  .as-tb{font-size:8.3pt}.as-tb td{padding:1.4pt 4pt}.as-tb tr.z td{font-size:7.8pt}
+}
+@media (max-width:760px){.fund{grid-template-columns:1fr}.fund-big{font-size:24px;white-space:normal}.fund-num b{font-size:38px}}
+@media print{
+  .fund{padding:10pt 12pt;gap:9pt;border-radius:10pt;margin:2pt 0 3pt}
+  .fund-eye{font-size:8.5pt;margin-bottom:4pt}
+  .fund-big{font-size:19pt}
+  .fund-sub{font-size:9.6pt;margin:4pt 0 3pt}
+  .fund-pt{font-size:9.3pt;line-height:1.6}
+  .fund-num{padding:7pt}.fund-num b{font-size:28pt}.fund-num small{font-size:8.5pt}
+  .fund-calc{font-size:8.8pt;padding:6pt 8pt;gap:3pt}
+  .fund-calc input{border:0;padding:0;width:auto;max-width:60pt}
+  .fund-calc button{display:none}
+  .fund-tax{font-size:8.2pt}
+  .brief .pg:nth-child(2) table.t td,.brief .pg:nth-child(2) table.t th{padding-top:1.6pt;padding-bottom:1.6pt}
+  .brief .pg:nth-child(2) .brief h3,.brief .pg:nth-child(2) h3{margin-top:6pt}
+  .fund-pt{line-height:1.5!important}
+  #doc table td,#doc table th{padding-top:.6pt!important;padding-bottom:.6pt!important}
+  #doc .dpol{padding-top:4pt!important;padding-bottom:4pt!important}
+  #doc .kp{margin-bottom:4pt!important}
+  #doc{font-size:9.2pt!important;line-height:1.36!important;padding-top:7mm!important;padding-bottom:5mm!important}
+}
+</style>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const f1 = v => (Math.round(v * 10) / 10).toLocaleString("ko-KR");
+  const f0 = v => Math.round(v).toLocaleString("ko-KR");
+  const INT_ID = "i12";
+  function sums() {
+    const s = {}; S.rows.forEach(r => { s[r.sec] = (s[r.sec] || 0) + amt(r); });
+    const ir = S.rows.find(r => r.id === INT_ID), intr = ir ? amt(ir) : 0;
+    const carry = S.rows.filter(r => r.sec === "inc" && (/이월금/.test(r.name) || r.auto === "minus")).reduce((a, r) => a + amt(r), 0);
+    const fee = s.fee || 0, inc = fee + (s.inc || 0), out = (s.ev || 0) + (s.asc || 0) + (s.club || 0) + (s.ops || 0);
+    return { fee, carry, intr, etc: (s.inc || 0) - carry - intr, inc, ev: s.ev || 0, asc: s.asc || 0, club: s.club || 0, ops: s.ops || 0, out, bal: inc - out };
+  }
+
+  const SEGS = [["ev", "행사", "#ff9f43"], ["asc", "협회 · 기수 분담", "#c2452f"], ["club", "분과 지원", "#c66bff"], ["ops", "운영", "#8a93a8"]];
+  function assoc(v, m) {
+    const pct = v.out ? v.asc / v.out * 100 : 0;
+    const gen = S.rows.find(r => r.auto === "general");
+    document.querySelectorAll('[data-live="ascPct"]').forEach(e => e.textContent = Math.round(pct));
+    document.querySelectorAll('[data-live="ascPer"]').forEach(e => e.textContent = m ? f1(v.asc / m) : "—");
+    document.querySelectorAll('[data-live="genUnit"]').forEach(e => e.textContent = gen ? f1(num(gen.unit)) : "—");
+    const bar = $("asBar"), leg = $("asLeg"), tb = $("asList"); if (!bar) return;
+    bar.innerHTML = SEGS.map(([k, n, c]) => { const p = v.out ? v[k] / v.out * 100 : 0; return p > 0 ? `<div style="width:${p}%;background:${c}">${p >= 9 ? Math.round(p) + "%" : ""}</div>` : ""; }).join("");
+    leg.innerHTML = SEGS.map(([k, n, c]) => `<span><i style="background:${c}"></i>${k === "asc" ? `<b class="on">${n}</b>` : n} ${f0(v[k])}만</span>`).join("");
+    const esc = t => String(t).replace(/[&<>"]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[x]));
+    const rows = S.rows.filter(r => r.sec === "asc");
+    tb.innerHTML = rows.map(r => { const a = amt(r), c = cntOf(r); const why = r.auto === "members" ? ` (1인 ${f1(num(r.unit))}만 × ${c}명)` : "";
+      return a ? `<tr><td>${esc(r.name)}${why}</td><td class="n">${f0(a)}만</td></tr>` : (/동문체육대회/.test(r.name) ? `<tr class="z"><td>${esc(r.name)} · 2026 취소, 다시 열리면 +200만</td><td class="n">0</td></tr>` : ""); }).join("")
+      + `<tr class="t"><td>협회로 나가는 돈 합계</td><td class="n">${f0(v.asc)}만</td></tr>`;
+  }
+  function live() {
+    if (typeof S === "undefined" || !S || !S.rows) return;
+    const v = sums(), m = num(S.members);
+    document.querySelectorAll("[data-live]").forEach(e => {
+      const k = e.dataset.live;
+      if (!(k in v) && k !== "M") return;
+      e.textContent = k === "M" ? f0(m) : f0(v[k] || 0);
+    });
+    assoc(v, m);
+    const dep = S.dep != null ? num(S.dep) : 6000, rate = S.rate != null ? num(S.rate) : 3.7;
+    const yr = dep * rate / 100;
+    if (document.activeElement !== $("cDep")) $("cDep").value = dep;
+    if (document.activeElement !== $("cRate")) $("cRate").value = rate;
+    $("fDep").textContent = f0(dep); $("fRate").textContent = rate;
+    $("fYear").textContent = "약 " + f1(yr) + "만 원"; $("fBig").textContent = f1(yr);
+    $("fPer").textContent = m ? "약 " + f1(yr / m) + "만 원" : "—";
+    $("fTax").textContent = "세후 약 " + f1(yr * (1 - 0.154)) + "만 원 (15.4% 떼는 경우) · 한 달 약 " + f1(yr / 12) + "만 원";
+  }
+  const _refresh = refresh;
+  refresh = function () { _refresh.apply(this, arguments); live(); };
+  ["cDep", "cRate"].forEach(id => $(id).addEventListener("input", () => {
+    S.dep = num($("cDep").value); S.rate = num($("cRate").value); save(); live();
+  }));
+  $("cApply").addEventListener("click", e => {
+    const yr = Math.round(num(S.dep ?? 6000) * num(S.rate ?? 3.7)) / 100;
+    let r = S.rows.find(x => x.id === INT_ID);
+    if (!r) { r = { id: INT_ID, sec: "inc", name: "이자 수입 (기금 예치)", who: "", unit: 0, cnt: 1, ref: null, note: "", auto: "" }; S.rows.push(r); }
+    r.unit = yr; r.cnt = 1;
+    r.name = "이자 수입 (기금 " + f0(num(S.dep ?? 6000)) + "만 원 예치)";
+    r.who = "고금리 정기예금 · 연 " + num(S.rate ?? 3.7) + "% 가정 (세전)";
+    save(); build(); refresh();
+    e.currentTarget.textContent = "넣었습니다 (" + f1(yr) + "만)"; setTimeout(() => { $("cApply").textContent = "④ 이자 수입 줄에 넣기"; }, 2500);
+  });
+  live();
+})();
+</script>
+<!-- ===== 따라다니는 회의 메모 ===== -->
+<style>
+#memoBtn{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:12px 18px;font:700 15px/1 inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,#ff6b6b,#ff9f43 55%,#c66bff);box-shadow:0 6px 18px rgba(198,107,255,.35);cursor:pointer;white-space:nowrap}
+#memoBtn .dot{display:none;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+#memoBtn.has .dot{display:inline-block}
+#memoBtn[aria-expanded="true"]{opacity:.85}
+#memoBox{position:fixed;right:18px;bottom:74px;z-index:51;width:360px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #e3e6ee;border-radius:14px;box-shadow:0 14px 40px rgba(29,39,71,.22);display:none;flex-direction:column;overflow:hidden}
+#memoBox.open{display:flex}
+#memoBox .mh{display:flex;align-items:center;gap:6px;padding:9px 10px 9px 14px;background:linear-gradient(135deg,#fff1ea,#f6edff);border-bottom:1px solid #eee}
+#memoBox .mh b{flex:1;font-size:14.5px;white-space:nowrap}
+#memoBox .mh button,#memoBox .mf button{border:1px solid #dfe3ec;background:#fff;border-radius:8px;padding:5px 9px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap;color:#1d2747}
+#memoBox .mh .x{border:0;background:transparent;font-size:18px;padding:2px 6px;color:#5d6a85}
+#memoTxt{border:0;outline:0;resize:none;height:260px;padding:12px 14px;font:14.5px/1.6 inherit;font-family:inherit;color:#1d2747}
+#memoBox.big #memoTxt{height:min(62vh,560px)}
+#memoBox .mf{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid #eee;background:#fafbfc}
+#memoBox .mf .st{flex:1;font-size:12px;color:#5d6a85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){#memoBox{right:12px;bottom:68px}#memoBtn{right:12px;bottom:12px}#memoTxt{height:38vh}}
+#memoPrint{display:none}
+@media print{
+  #memoBtn,#memoBox{display:none!important}
+  #memoPrint.on{display:block;break-before:page;padding:12mm 13mm;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  #memoPrint h2{font-size:14pt;margin:0 0 6pt;padding-bottom:4pt;border-bottom:1.6pt solid #1d2747}
+  #memoPrint pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:10.5pt/1.7 inherit;font-family:inherit;margin:0}
+}
+</style>
+<button type="button" id="memoBtn" aria-expanded="false" title="회의 메모 (Alt+M)"><span class="dot"></span>📝 메모</button>
+<div id="memoBox" role="dialog" aria-label="회의 메모">
+  <div class="mh"><b>📝 회의 메모</b><button type="button" id="memoTime" title="지금 시각을 넣습니다">시각 넣기</button><button type="button" id="memoBig" title="창 크기">크게</button><button type="button" class="x" id="memoClose" title="닫기 (Esc)">✕</button></div>
+  <textarea id="memoTxt" placeholder="회의하면서 바로 적으세요. 이 브라우저에 저절로 저장됩니다.&#10;예) 부회장단 → C안으로 가자 / 회장 회비 200 의견"></textarea>
+  <div class="mf"><span class="st" id="memoSt">저절로 저장</span><button type="button" id="memoCopy">복사</button><button type="button" id="memoClear">지우기</button></div>
+</div>
+<div id="memoPrint"><h2>회의 메모</h2><pre id="memoPrintTxt"></pre></div>
+<script>
+(function () {
+  const KEY = "sh25-1229-meeting-memo-v1", KEY_UI = "sh25-1229-meeting-memo-ui";
+  const $ = id => document.getElementById(id);
+  const btn = $("memoBtn"), box = $("memoBox"), ta = $("memoTxt"), st = $("memoSt");
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
+  ta.value = ls.get(KEY) || "";
+  let ui = {}; try { ui = JSON.parse(ls.get(KEY_UI) || "{}"); } catch (e) {}
+  const two = n => String(n).padStart(2, "0");
+  const now = () => { const d = new Date(); return two(d.getHours()) + ":" + two(d.getMinutes()); };
+  function mark() { btn.classList.toggle("has", ta.value.trim() !== ""); }
+  function saveUI() { ls.set(KEY_UI, JSON.stringify(ui)); }
+  function open(v) {
+    box.classList.toggle("open", v); btn.setAttribute("aria-expanded", v ? "true" : "false");
+    ui.open = v; saveUI();
+    if (v) { ta.focus(); ta.selectionStart = ta.selectionEnd = ta.value.length; }
+  }
+  function big(v) { box.classList.toggle("big", v); $("memoBig").textContent = v ? "작게" : "크게"; ui.big = v; saveUI(); }
+  let t = null;
+  ta.addEventListener("input", () => {
+    mark(); st.textContent = "저장 중…"; clearTimeout(t);
+    t = setTimeout(() => { st.textContent = ls.set(KEY, ta.value) ? "저장됨 " + now() : "저장 안 됨 (브라우저 저장소 막힘)"; }, 400);
+  });
+  btn.addEventListener("click", () => open(!box.classList.contains("open")));
+  $("memoClose").addEventListener("click", () => open(false));
+  $("memoBig").addEventListener("click", () => big(!box.classList.contains("big")));
+  $("memoTime").addEventListener("click", () => {
+    const s = ta.selectionStart, pre = ta.value.slice(0, s), ins = (pre && !pre.endsWith("\n") ? "\n" : "") + "[" + now() + "] ";
+    ta.setRangeText(ins, s, ta.selectionEnd, "end"); ta.focus(); ta.dispatchEvent(new Event("input"));
+  });
+  $("memoCopy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(ta.value); st.textContent = "복사했습니다"; }
+    catch (e) { ta.select(); document.execCommand("copy"); st.textContent = "복사했습니다"; }
+  });
+  $("memoClear").addEventListener("click", e => {
+    const b = e.currentTarget;
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "정말 지울까요?"; setTimeout(() => { delete b.dataset.sure; b.textContent = "지우기"; }, 3000); return; }
+    delete b.dataset.sure; b.textContent = "지우기"; ta.value = ""; ta.dispatchEvent(new Event("input"));
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && box.classList.contains("open")) open(false);
+    if (e.altKey && (e.key === "m" || e.key === "M" || e.key === "ㅡ")) { e.preventDefault(); open(!box.classList.contains("open")); }
+  });
+  window.addEventListener("beforeprint", () => {
+    const v = ta.value.trim(); $("memoPrintTxt").textContent = v; $("memoPrint").classList.toggle("on", v !== "");
+  });
+  window.addEventListener("storage", e => { if (e.key === KEY && e.newValue !== ta.value) { ta.value = e.newValue || ""; mark(); } });
+  mark(); if (ui.big) big(true); if (ui.open) open(true);
+})();
+</script>
+
+</body>
+</html>
