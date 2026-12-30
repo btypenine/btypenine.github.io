@@ -3,7 +3,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#fff;color:#161a22;font:16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow:hidden}iframe{flex:1;min-height:0;width:100%;border:0;display:block}.bar{flex:none;display:flex;gap:10px;align-items:center;padding:10px 14px;background:#e9eefc}.bar span{flex:1;min-width:0;font-size:15px}button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#3b5bdb;color:#fff;white-space:nowrap;cursor:pointer}.x{background:transparent;color:#5a6273;padding:0 8px}#off{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:64px 24px}#off h1{font-size:21px;margin:0}#off p{margin:0;color:#5a6273}</style></head><body>
 <div class="bar" id="bar" hidden><span id="bt"></span><button id="bb"></button><button class="x" id="bx" aria-label="닫기">✕</button></div>
-<iframe id="f" title="리쿠스 대화" allow="autoplay *; clipboard-read *; clipboard-write *; fullscreen *; camera *; microphone *"></iframe>
+<iframe id="f" title="리쿠스 대화" allow="autoplay *; clipboard-read *; clipboard-write *; fullscreen *; camera *; microphone *; web-share *"></iframe>
 <div id="off" hidden><h1>대화방에 연결되지 않습니다</h1><p>인터넷 연결을 확인해 주세요. 계속 안 되면 회사 플랫폼이 켜져 있는지 확인해 주세요.</p><button id="re">다시 연결</button></div>
 <script>
 // 리쿠스 대화 앱 껍데기. 화면과 대화는 모두 회사 플랫폼에서 옵니다. 이 파일에는 아이디, 비밀번호, 대화가 들어 있지 않습니다.
