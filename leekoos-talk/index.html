@@ -9,25 +9,26 @@
 // 리쿠스 대화 앱 껍데기. 화면과 대화는 모두 회사 플랫폼에서 옵니다. 이 파일에는 아이디, 비밀번호, 대화가 들어 있지 않습니다.
 (function(){'use strict';
 var BASE='https://koo.tailea850d.ts.net',F=document.getElementById('f'),$=function(i){return document.getElementById(i)},KEY='',REG=null,BIP=null,OK=false,T=0;
-var q=new URLSearchParams(location.hash.slice(1)),pair=q.get('p')||'';try{if(pair)localStorage.setItem('pair',pair);else pair=localStorage.getItem('pair')||''}catch(e){}
-function open(h){$('off').hidden=true;clearTimeout(T);T=setTimeout(function(){if(!OK)$('off').hidden=false},15000);F.src=BASE+'/chat'+(h?'#'+h:'')}
+var PC=!/Android|iPhone|iPad/i.test(navigator.userAgent),q=new URLSearchParams(location.hash.slice(1)),W=q.get('w')==='1'?1:q.get('w')==='2'?2:0,pair=q.get('p')||'';try{if(pair)localStorage.setItem('pair',pair);else pair=localStorage.getItem('pair')||''}catch(e){}
+function open(h){$('off').hidden=true;clearTimeout(T);T=setTimeout(function(){if(!OK)$('off').hidden=false},15000);F.src=BASE+'/chat'+(W?'?w='+W:'')+(h?'#'+h:'')}
 function tell(o){try{F.contentWindow.postMessage(o,BASE)}catch(e){}}
 function bar(t,b,f){$('bt').textContent=t;$('bb').textContent=b;$('bb').onclick=f;$('bar').hidden=false}
 $('bx').onclick=function(){$('bar').hidden=true;try{sessionStorage.setItem('nobar','1')}catch(e){}};$('re').onclick=function(){location.reload()};
 var APP=matchMedia('(display-mode: standalone)').matches;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;ask()});window.addEventListener('appinstalled',function(){BIP=null;bar('설치했습니다. 홈 화면의 「리쿠스 대화」로 열어 주세요.','확인',function(){$('bar').hidden=true})});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;ask()});window.addEventListener('appinstalled',function(){BIP=null;bar(PC?'설치했습니다. 바탕 화면이나 시작 메뉴의 「리쿠스 대화」로 여세요.':'설치했습니다. 홈 화면의 「리쿠스 대화」로 열어 주세요.','확인',function(){$('bar').hidden=true})});
 function key(s){var p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,function(c){return c.charCodeAt(0)})}
 async function sub(make){if(!REG||!KEY||!('PushManager' in window))return false;var s=await REG.pushManager.getSubscription();if(!s&&make)s=await REG.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(KEY)});if(s)tell({lkp:'sub',sub:s.toJSON(),pair:pair});return !!s}
 async function ask(){ // 먼저 설치, 그다음 알림
-  var no='';try{no=sessionStorage.getItem('nobar')}catch(e){}if(no||!OK)return;
-  if(!APP&&BIP)return bar('카톡처럼 따로 쓰려면 앱으로 설치하세요.','설치',async function(){var e=BIP;if(!e)return;e.prompt();var r=await e.userChoice.catch(function(){return{}});BIP=null;if(r.outcome!=='accepted')ask()});
+  var no='';try{no=sessionStorage.getItem('nobar')}catch(e){}if(no||!OK||W)return;
+  if(!APP&&BIP)return bar(PC?'「설치」를 누르면 PC 프로그램으로 따로 열립니다.':'카톡처럼 따로 쓰려면 앱으로 설치하세요.','설치',async function(){var e=BIP;if(!e)return;e.prompt();var r=await e.userChoice.catch(function(){return{}});BIP=null;if(r.outcome!=='accepted')ask()});
   if(!('Notification' in window)||!KEY)return;var has=Notification.permission==='granted'&&await sub(false);if(has){$('bar').hidden=true;return}
-  if(Notification.permission==='denied')return bar('알림이 꺼져 있습니다. 휴대폰 설정에서 「리쿠스 대화」 알림을 켜 주세요.','확인',function(){$('bar').hidden=true});
+  if(Notification.permission==='denied')return bar(PC?'알림이 꺼져 있습니다. 창 위쪽(주소 표시줄)의 아이콘을 눌러 알림을 허용해 주세요.':'알림이 꺼져 있습니다. 휴대폰 설정에서 「리쿠스 대화」 알림을 켜 주세요.','확인',function(){$('bar').hidden=true});
   bar('알림을 켜야 새 메시지를 알려 드립니다.','알림 켜기',async function(){try{if(await Notification.requestPermission()!=='granted')return ask();await sub(true);$('bar').hidden=true}catch(e){bar('알림을 켜지 못했습니다: '+e.message,'다시',ask)}})}
-window.addEventListener('message',function(e){if(e.origin!==BASE||e.source!==F.contentWindow||!e.data)return;var d=e.data;if(d.lkp==='login'||d.lkp==='ready'){OK=true;clearTimeout(T);$('off').hidden=true}if(d.lkp==='ready'){KEY=d.key||'';ask()}else if(d.lkp==='n'){if(navigator.setAppBadge)(d.n?navigator.setAppBadge(d.n):navigator.clearAppBadge()).catch(function(){});tidy(d)}});
+window.addEventListener('message',function(e){if(e.origin!==BASE||e.source!==F.contentWindow||!e.data)return;var d=e.data;if(d.lkp==='login'||d.lkp==='ready'){OK=true;clearTimeout(T);$('off').hidden=true}if(d.lkp==='ready'){KEY=d.key||'';ask();if(PC&&!APP&&!W)setTimeout(function(){if(!BIP&&$('bar').hidden&&!sessionStorage.getItem('nobar'))bar('설치 단추가 안 보이면 주소 표시줄 오른쪽 끝의 설치 아이콘을 누르세요. 이미 설치했다면 시작 메뉴의 「리쿠스 대화」로 여세요.','확인',function(){$('bar').hidden=true})},6000)}else if(d.lkp==='open'){if(/^(r=\d{1,9}&w=1|w=2)$/.test(d.h||'')&&/^lkptalk\d*$/.test(d.n||'')&&/^[a-z0-9=,-]{1,120}$/.test(d.f||'')){var o=window.open('',d.n,d.f);if(o){try{if(o.location.pathname!==location.pathname)o.location.href=location.pathname+'#'+d.h}catch(x){}o.focus()}}}else if(d.lkp==='close')window.close();else if(d.lkp==='rang'){var g=RING[d.id];if(g){delete RING[d.id];g.postMessage(!!d.ok)}}else if(d.lkp==='n'){if(navigator.setAppBadge)(d.n?navigator.setAppBadge(d.n):navigator.clearAppBadge()).catch(function(){});tidy(d)}});
+var RING={};if(PC&&APP&&!W)try{if(!localStorage.getItem('sz')){localStorage.setItem('sz','1');window.resizeTo(460,820)}}catch(e){} // 처음 열 때 카톡만 한 크기로
 function tidy(d){if(!REG||!REG.getNotifications)return;REG.getNotifications().then(function(L){L.forEach(function(x){var a=/^r=(\d+)&m=(\d+)/.exec((x.data||{}).h||''),rd=d.rd||{};if(!d.n||(a&&+a[2]<=(rd[a[1]]||0)))x.close()})}).catch(function(){})} // 읽은 대화의 알림을 지워 앱 아이콘 숫자를 맞춤
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){REG=r;ask()}).catch(function(){});navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(typeof d.go==='string'&&d.go)tell({lkp:'go',h:d.go})})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){REG=r;ask()}).catch(function(){});navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.ring&&e.ports&&e.ports[0]){RING[d.ring]=e.ports[0];tell({lkp:'ring',id:d.ring});return}if(typeof d.go==='string'&&d.go)tell({lkp:'go',h:d.go})})}
 window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(/^[rmt0-9=&]{1,60}$/.test(h))tell({lkp:'go',h:h})});
-var h0=q.get('k')?'k='+encodeURIComponent(q.get('k')):/^[rmt0-9=&]{1,60}$/.test(location.hash.slice(1))?location.hash.slice(1):'';history.replaceState(null,'',location.pathname);open(h0);
+var h0=q.get('k')?'k='+encodeURIComponent(q.get('k')):/^[rmt0-9=&]{1,60}$/.test(location.hash.slice(1).replace(/&?w=\d/,''))?location.hash.slice(1).replace(/&?w=\d/,''):'';history.replaceState(null,'',location.pathname+(W?'#w='+W:''));open(h0);
 })();
 </script></body></html>
