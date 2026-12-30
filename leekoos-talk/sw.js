@@ -1,7 +1,8 @@
 // 리쿠스 대화 앱 껍데기: 알림 받기와 눌러서 열기. 대화 내용은 여기에 남기지 않음
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-const SCOPE = self.registration.scope, hashOf = u => (String(u || '').match(/#([rmt0-9=&]{1,60})$/) || [])[1] || '';
+const SCOPE = self.registration.scope, hashOf = u => (String(u || '').match(/#([rmt0-9=&-]{1,60})$/) || [])[1] || '';
+const hp = c => new URLSearchParams(new URL(c.url).hash.slice(1)); // 창의 처음 주소로 어느 창인지 앎
 const wins = async () => (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(c => c.url.startsWith(SCOPE));
 // 앱 아이콘의 숫자: 갤럭시는 알림창에 남아 있는 알림 수가 그대로 숫자가 됨. 그래서 메시지마다 하나씩 남기고, 읽으면 지움
 const at = h => { const m = /^r=(\d+)&m=(\d+)/.exec(h || ''); return m ? { r: +m[1], m: +m[2] } : null; }, tray = async () => { try { return await self.registration.getNotifications(); } catch (x) { return []; } };
@@ -20,7 +21,8 @@ self.addEventListener('notificationclick', e => {
   e.notification.close(); const h = (e.notification.data || {}).h || '';
   e.waitUntil((async () => {
     const k = at(h); if (k) for (const x of await tray()) { const o = at((x.data || {}).h); if (o && o.r === k.r) x.close(); } // 그 방을 열므로 같은 방의 알림을 함께 지움
-    const L = (await wins()).filter(x => !/#w=1/.test(x.url)), c = L.find(x => x.focused) || L.find(x => x.visibilityState === 'visible');
+    if (PC && k) { const o = (await wins()).find(x => hp(x).get('w') === '1' && hp(x).get('r') === String(k.r)); if (o) { o.postMessage({ go: h }); try { await o.focus(); return; } catch (x) {} } try { if (await self.clients.openWindow(SCOPE + '#' + h + '&w=1')) return; } catch (x) {} } // PC: 그 대화 창을 앞으로, 없으면 새 창으로
+    const L = (await wins()).filter(x => hp(x).get('w') !== '1'), c = L.find(x => x.focused) || L.find(x => x.visibilityState === 'visible');
     if (c) { c.postMessage({ go: h }); try { await c.focus(); } catch (x) {} return; }
     try { if (await self.clients.openWindow(SCOPE + (h ? '#' + h : ''))) return; } catch (x) {}
     if (L[0]) { L[0].postMessage({ go: h }); try { await L[0].focus(); } catch (x) {} }
