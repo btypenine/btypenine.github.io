@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>리쿠스 대화</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#fff;color:#161a22;font:16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow:hidden}iframe{flex:1;min-height:0;width:100%;border:0;display:block}.bar{flex:none;display:flex;gap:10px;align-items:center;padding:10px 14px;background:#e9eefc}.bar span{flex:1;min-width:0;font-size:15px}button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#3b5bdb;color:#fff;white-space:nowrap;cursor:pointer}.x{background:transparent;color:#5a6273;padding:0 8px}#off{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:64px 24px}#off h1{font-size:21px;margin:0}#off p{margin:0;color:#5a6273}</style></head><body>
+<div class="bar" id="bar" hidden><span id="bt"></span><button id="bb"></button><button class="x" id="bx" aria-label="닫기">✕</button></div>
+<iframe id="f" title="리쿠스 대화" allow="autoplay *; clipboard-read *; clipboard-write *; fullscreen *; camera *; microphone *"></iframe>
+<div id="off" hidden><h1>대화방에 연결되지 않습니다</h1><p>인터넷 연결을 확인해 주세요. 계속 안 되면 회사 플랫폼이 켜져 있는지 확인해 주세요.</p><button id="re">다시 연결</button></div>
+<script>
+// 리쿠스 대화 앱 껍데기. 화면과 대화는 모두 회사 플랫폼에서 옵니다. 이 파일에는 아이디, 비밀번호, 대화가 들어 있지 않습니다.
+(function(){'use strict';
+var BASE='https://koo.tailea850d.ts.net',F=document.getElementById('f'),$=function(i){return document.getElementById(i)},KEY='',REG=null,BIP=null,OK=false,T=0;
+var q=new URLSearchParams(location.hash.slice(1)),pair=q.get('p')||'';try{if(pair)localStorage.setItem('pair',pair);else pair=localStorage.getItem('pair')||''}catch(e){}
+function open(h){$('off').hidden=true;clearTimeout(T);T=setTimeout(function(){if(!OK)$('off').hidden=false},15000);F.src=BASE+'/chat'+(h?'#'+h:'')}
+function tell(o){try{F.contentWindow.postMessage(o,BASE)}catch(e){}}
+function bar(t,b,f){$('bt').textContent=t;$('bb').textContent=b;$('bb').onclick=f;$('bar').hidden=false}
+$('bx').onclick=function(){$('bar').hidden=true;try{sessionStorage.setItem('nobar','1')}catch(e){}};$('re').onclick=function(){location.reload()};
+var APP=matchMedia('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;ask()});window.addEventListener('appinstalled',function(){BIP=null;bar('설치했습니다. 홈 화면의 「리쿠스 대화」로 열어 주세요.','확인',function(){$('bar').hidden=true})});
+function key(s){var p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,function(c){return c.charCodeAt(0)})}
+async function sub(make){if(!REG||!KEY||!('PushManager' in window))return false;var s=await REG.pushManager.getSubscription();if(!s&&make)s=await REG.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(KEY)});if(s)tell({lkp:'sub',sub:s.toJSON(),pair:pair});return !!s}
+async function ask(){ // 먼저 설치, 그다음 알림
+  var no='';try{no=sessionStorage.getItem('nobar')}catch(e){}if(no||!OK)return;
+  if(!APP&&BIP)return bar('카톡처럼 따로 쓰려면 앱으로 설치하세요.','설치',async function(){var e=BIP;if(!e)return;e.prompt();var r=await e.userChoice.catch(function(){return{}});BIP=null;if(r.outcome!=='accepted')ask()});
+  if(!('Notification' in window)||!KEY)return;var has=Notification.permission==='granted'&&await sub(false);if(has){$('bar').hidden=true;return}
+  if(Notification.permission==='denied')return bar('알림이 꺼져 있습니다. 휴대폰 설정에서 「리쿠스 대화」 알림을 켜 주세요.','확인',function(){$('bar').hidden=true});
+  bar('알림을 켜야 새 메시지를 알려 드립니다.','알림 켜기',async function(){try{if(await Notification.requestPermission()!=='granted')return ask();await sub(true);$('bar').hidden=true}catch(e){bar('알림을 켜지 못했습니다: '+e.message,'다시',ask)}})}
+window.addEventListener('message',function(e){if(e.origin!==BASE||e.source!==F.contentWindow||!e.data)return;var d=e.data;if(d.lkp==='login'||d.lkp==='ready'){OK=true;clearTimeout(T);$('off').hidden=true}if(d.lkp==='ready'){KEY=d.key||'';ask()}else if(d.lkp==='n'&&navigator.setAppBadge)(d.n?navigator.setAppBadge(d.n):navigator.clearAppBadge()).catch(function(){})});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){REG=r;ask()}).catch(function(){});navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(typeof d.go==='string'&&d.go)tell({lkp:'go',h:d.go})})}
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(/^[rmt0-9=&]{1,60}$/.test(h))tell({lkp:'go',h:h})});
+var h0=q.get('k')?'k='+encodeURIComponent(q.get('k')):/^[rmt0-9=&]{1,60}$/.test(location.hash.slice(1))?location.hash.slice(1):'';history.replaceState(null,'',location.pathname);open(h0);
+})();
+</script></body></html>
