@@ -1615,11 +1615,11 @@ details.art summary span:nth-child(2){word-break:keep-all}
 </div></div>
 
 <script>var HASH_AT_LOAD = location.hash || "";</script>
-<script src="data.js?v=2026.12.30-2"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
+<script src="data.js?v=2026.12.30-3"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.30-2";
+const APP_VER = "2026.12.30-3";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -1898,6 +1898,8 @@ const myAtt = id => (state.att || {})[id + "|" + meKey] || attOf(id).all.find(a 
 function infoRows(e){
   const g = el("div", "info"); const add = (i, t) => { if (!t) return; g.append(el("i", null, i), el("span", null, t)); };
   add("📅", evDate(e) + (e.t ? " · " + e.t : "")); add("📍", e.place); add("📝", e.plan); add("🍽️", e.meal); add("💰", e.fee ? "참가비 " + e.fee : ""); add("🚩", e.meet); add("🚗", e.park); add("🎒", e.prep); add("🏛️", e.org ? "협회 행사" + (e.host ? " · 주관 " + e.host : "") : ""); add("🔒", audIds(e) ? "일부 공개 · " + audLabel(e) + (isAdminMem(meKey) ? ` (${audIds(e).map(memLabel).join(", ")})` : "") : "");
+  // mtg: 이 회의의 자료 id(MTG0·회의록) — 볼 수 있는 운영진에게만 보임
+  if (e.mtg && mtgOk() && mtgDocs().some(x => x.id === e.mtg)) { const s = el("span", "mapr"), a = el("a", "maplink", "회의 안건 보기 ›"); a.href = "#mtg=" + encodeURIComponent(e.mtg); a.onclick = ev => { ev.preventDefault(); if ($("#evSheet") && $("#evSheet").classList.contains("on")) closeSheet("evSheet"); openMtg(e.mtg); }; s.append(el("b", null, "회의 자료"), a); g.append(el("i", null, "🗂️"), s); }
   (e.maps || []).forEach(mp => { const s = el("span", "mapr"); s.append(el("b", null, mp.n), el("small", null, mp.a)); const a = el("a", "maplink", "네이버 지도 열기 ›"); a.href = mp.u; a.target = "_blank"; a.rel = "noopener"; s.append(a); g.append(el("i", null, "🗺️"), s); });
   return g;
 }
@@ -1973,6 +1975,7 @@ function shareText(e, long){ const dd = Math.round((new Date(e.d + "T00:00:00") 
     const A = attOf(e.id); if (A.yes.length) L.push("", `지금까지 참석 ${A.yes.length}명${A.fam ? ` + 가족 ${A.fam}명` : ""}`); }
   L.push("", `👉 참석 여부는 앱에서 눌러 주세요${e.rsvp ? ` (${mdw(e.rsvp)}까지)` : ""}`, evLink(e));
   if (audIds(e)) L.push("(참석 대상 원우만 열어 볼 수 있어요)");
+  if (e.mtg) L.push("", "🗂️ 회의 안건 보기", APP_URL + "#mtg=" + encodeURIComponent(e.mtg));
   return L.join("\n"); }
 function shareBlock(e){ const W = el("div", "shareb"), hd = el("div", "shh");
   hd.append(el("b", null, "📣 카톡으로 알리기"));
