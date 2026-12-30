@@ -3,16 +3,20 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const SCOPE = self.registration.scope, hashOf = u => (String(u || '').match(/#([rmt0-9=&]{1,60})$/) || [])[1] || '';
 const wins = async () => (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).filter(c => c.url.startsWith(SCOPE));
+// 앱 아이콘의 숫자: 갤럭시는 알림창에 남아 있는 알림 수가 그대로 숫자가 됨. 그래서 메시지마다 하나씩 남기고, 읽으면 지움
+const at = h => { const m = /^r=(\d+)&m=(\d+)/.exec(h || ''); return m ? { r: +m[1], m: +m[2] } : null; }, tray = async () => { try { return await self.registration.getNotifications(); } catch (x) { return []; } };
 self.addEventListener('push', e => {
   let m = {}; try { m = e.data.json(); } catch (x) {}
   e.waitUntil((async () => {
-    const h = hashOf(m.url);
-    await self.registration.showNotification(m.title || '리쿠스 대화', Object.assign({ body: m.body || '', tag: m.tag || undefined, renotify: !!m.tag, timestamp: Date.now(), lang: 'ko', icon: SCOPE + 'icon-192.png', badge: SCOPE + 'badge.png', data: { h }, silent: false, vibrate: [180, 90, 180] }));
+    const h = hashOf(m.url), k = at(h), tag = k ? 'talk-' + k.r + '-' + k.m : m.tag, L = (await tray()).sort((a, b) => a.timestamp - b.timestamp); L.slice(0, Math.max(0, L.length - 30)).forEach(x => x.close());
+    if (typeof m.n === 'number' && self.navigator.setAppBadge) try { await (m.n ? self.navigator.setAppBadge(m.n) : self.navigator.clearAppBadge()); } catch (x) {}
+    await self.registration.showNotification(m.title || '리쿠스 대화', Object.assign({ body: m.body || '', tag: tag || undefined, renotify: !!tag, timestamp: Date.now(), lang: 'ko', icon: SCOPE + 'icon-192.png', badge: SCOPE + 'badge.png', data: { h }, silent: false, vibrate: [180, 90, 180] }));
   })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const h = (e.notification.data || {}).h || '';
   e.waitUntil((async () => {
+    const k = at(h); if (k) for (const x of await tray()) { const o = at((x.data || {}).h); if (o && o.r === k.r) x.close(); } // 그 방을 열므로 같은 방의 알림을 함께 지움
     const L = await wins(), c = L.find(x => x.focused) || L.find(x => x.visibilityState === 'visible');
     if (c) { c.postMessage({ go: h }); try { await c.focus(); } catch (x) {} return; }
     try { if (await self.clients.openWindow(SCOPE + (h ? '#' + h : ''))) return; } catch (x) {}
