@@ -1099,7 +1099,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
   </section>
 
   <section id="s-mtg" hidden>
-    <div class="sh"><h2>운영진 회의자료</h2><small>자료 · 회의록 · 운영진만 보여요</small></div>
+    <div class="sh"><h2>운영진 회의자료</h2><small>자료 · 회의록 · 임원만 보여요</small></div>
     <div class="card"><div class="mtgl" id="mtgList"></div><button type="button" class="btn mtgadd" id="mtnAdd" hidden>📝 회의록 쓰기</button></div>
     <div class="mtgmemo" id="mtgMemo"></div>
   </section>
@@ -1343,7 +1343,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
   <div class="mtgmemo" id="mtgMemo2"></div>
   <div id="mtgFrBox"></div>
   <div class="mtgcm"><h3 id="mtgCT">💬 회의 내용 댓글</h3><div class="mtgcl" id="mtgCmts"></div>
-    <form class="mtgf" id="mtgForm"><textarea id="mtgTx" maxlength="1000" placeholder="회의 자료에 대한 의견을 남겨 주세요" aria-label="댓글"></textarea><div class="row"><small>운영진에게만 보이고, 새 댓글은 운영진에게 알림이 가요</small><button type="submit" class="btn pri" id="mtgSend">등록</button></div></form></div>
+    <form class="mtgf" id="mtgForm"><textarea id="mtgTx" maxlength="1000" placeholder="회의 자료에 대한 의견을 남겨 주세요" aria-label="댓글"></textarea><div class="row"><small>임원에게만 보이고, 새 댓글은 임원에게 알림이 가요</small><button type="submit" class="btn pri" id="mtgSend">등록</button></div></form></div>
 </div></div>
 <div class="sheet" id="mtnSheet" role="dialog" aria-modal="true" aria-labelledby="mtnT"><div class="sheetin tall">
   <div class="sh"><h2 id="mtnT">📝 회의록 쓰기</h2><button type="button" class="x" data-close="mtnSheet" aria-label="닫기">✕</button></div>
@@ -1615,11 +1615,11 @@ details.art summary span:nth-child(2){word-break:keep-all}
 </div></div>
 
 <script>var HASH_AT_LOAD = location.hash || "";</script>
-<script src="data.js?v=2026.12.30-3"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
+<script src="data.js?v=2026.12.30-4"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.30-3";
+const APP_VER = "2026.12.30-4";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -3059,7 +3059,7 @@ function renderPushAdmin(){ if (!$("#pPick").contains(document.activeElement)) r
   const S = $("#pTo"); if (!S.contains(document.activeElement)) { const v = S.value; S.innerHTML = "";
     const add = (val, tx) => { const o = el("option", null, tx); o.value = val; S.append(o); };
     add("", "앱 첫 화면"); add("#s-next", "다음 모임"); add("#s-plan", "연간 일정"); add("#s-fee", "회비"); add("#spon", "찬조 현황"); add("#s-bbs", "게시판"); add("#vote", "투표"); add("#s-mem", "원우");
-    mtgDocs().forEach(x => add("#mtg=" + encodeURIComponent(x.id), `운영진 ${x.min ? "회의록" : "회의자료"} · ${md(x.d)} ${x.title} (운영진만 열림)`));
+    mtgDocs().forEach(x => add("#mtg=" + encodeURIComponent(x.id), `운영진 ${x.min ? "회의록" : "회의자료"} · ${md(x.d)} ${x.title} (임원만 열림)`));
     evs().forEach(e => add("#ev=" + encodeURIComponent(e.id), `일정 · ${md(e.d)} ${e.title}`));
     evs().forEach(e => add("#rev=" + encodeURIComponent(e.id), `후기·사진 · ${md(e.d)} ${e.title}`));
     S.value = v || ""; if (S.selectedIndex < 0) S.value = ""; }
@@ -3507,25 +3507,26 @@ if (isKakao) { $("#kko").hidden = false; $("#kkoBtn").onclick = openOutside;
   if (!tried) setTimeout(openOutside, 700); }
 
 // ---------- 화면 공통 ----------
-// 2026-12-29: 운영진 회의자료 — 핵심 운영진(회장·수석부회장·사무국장·재무)과 실무 참고 열람(골프총무·산악회장·산악총무·여행추진단장, 산악회장은 12/29 21:58 더함)만 봄
+// 2026-12-29: 운영진 회의자료 — 핵심 운영진(회장·수석부회장·사무국장·재무)은 쓰기까지, 그 밖의 임원은 실무 참고로 보기·댓글 (12/30부터 임원 명단 전체)
 // 누가 보는지는 임원 명단(off)의 직책으로 정함 → 임원이 바뀌면 자동으로 따라감. 자료는 MTG0(data.js), 댓글은 mtc[id] = { g: 회의id, who, text, c, del }
 // ※ 앱 화면에서만 가리는 것(자료 주소와 저장소는 주소를 아는 사람은 열 수 있음)
-const MTG_CORE = ["회장", "수석부회장", "사무국장", "재무"], MTG_REF = { "골프총무": "골프총무", "산악회장": "산악회장", "산악회 총무": "산악총무", "산악총무": "산악총무", "여행단장": "여행추진단장", "여행추진단장": "여행추진단장" };
+const MTG_CORE = ["회장", "수석부회장", "사무국장", "재무"], MTG_NM = { "산악회 총무": "산악총무", "여행단장": "여행추진단장", "여행 부단장": "여행추진 부단장" };
 // 회의록: mtn[id] = { d, title, who(참석), text, ph:[사진id], by, c, del } — 쓰고 고치는 것은 핵심 운영진·관리자, 실무 참고 열람은 보기·댓글
 const mtnDocs = () => Object.entries(state.mtn || {}).filter(([, x]) => x && !x.del && x.title).map(([id, x]) => ({ id, d: x.d || "", title: x.title, sub: x.who ? "참석 " + x.who : "", min: x }));
 const mtgDocs = () => [...mtnDocs(), ...(typeof MTG0 !== "undefined" ? MTG0 : []).filter(x => x && !x.del)].sort((a, b) => (b.d || "").localeCompare(a.d || ""));
 const mtnCan = () => meOk() && (adminValid() || mtgPeople().core.some(x => x.k === meKey));
 function mtgPeople(){ const byName = {}; members().forEach(([k, m]) => { if (!byName[m.name]) byName[m.name] = k; }); const core = [], ref = [], seen = {};
   offs().forEach(o => { const k = byName[o.n]; if (!k) return; if (MTG_CORE.includes(o.r)) { core.push({ k, n: o.n, r: o.r }); seen[k] = 1; } });
-  offs().forEach(o => { const k = byName[o.n], r = MTG_REF[o.r]; if (k && r && !seen[k]) ref.push({ k, n: o.n, r }); });
-  const RO = ["골프총무", "산악회장", "산악총무", "여행추진단장"]; core.sort((a, b) => MTG_CORE.indexOf(a.r) - MTG_CORE.indexOf(b.r)); ref.sort((a, b) => RO.indexOf(a.r) - RO.indexOf(b.r));
+  // 2026-12-30 대표님: "임원 운영진은 모두 보게" → 임원 명단에 있는 분 모두(한 분이 여러 직책이면 묶어서)
+  offs().forEach(o => { const k = byName[o.n], r = MTG_NM[o.r] || o.r; if (!k || seen[k] === 1) return; if (seen[k]) seen[k].r += "·" + r; else { seen[k] = { k, n: o.n, r }; ref.push(seen[k]); } });
+  core.sort((a, b) => MTG_CORE.indexOf(a.r) - MTG_CORE.indexOf(b.r));
   return { core, ref }; }
 const mtgKeys = () => { const P = mtgPeople(); return [...new Set([...P.core, ...P.ref].map(x => x.k))]; };
 const mtgOk = () => meOk() && mtgKeys().includes(meKey);
 const mtgRole = k => { const P = mtgPeople(); return [...P.core, ...P.ref].filter(x => x.k === k).map(x => x.r).join(" · "); };
 const mtcFor = g => Object.entries(state.mtc || {}).filter(([, c]) => c && !c.del && c.g === g).sort((a, b) => (a[1].c || 0) - (b[1].c || 0));
 function mtgMemo(box){ const P = mtgPeople(); box.innerHTML = ""; const ln = (lead, L) => { const p = el("div"); p.append(el("b", null, lead + " ")); L.forEach((x, i) => { if (i) p.append(" · "); p.append(el("span", "nw", `${x.r} ${x.n}`)); }); return p; };
-  box.append(ln("🔒 열람:", P.core)); if (P.ref.length) { box.append(ln("📌 실무 참고 열람:", P.ref)); box.append(el("div", null, `메모 — ${P.ref.map(x => x.r).join(" · ")} ${P.ref.length}분은 실무 참고를 위해 열람 권한을 드려요.`)); } }
+  box.append(ln("🔒 열람:", P.core)); if (P.ref.length) { box.append(ln("📌 실무 참고 열람:", P.ref)); box.append(el("div", null, `메모 — 그 밖의 임원 ${P.ref.length}분은 실무 참고를 위해 열람 권한을 드려요.`)); } }
 let mtgCur = "";
 function renderMtg(){ const ok = mtgOk(); $("#s-mtg").hidden = !ok; $("#navMtg").hidden = !ok;
   if (!ok) { if ($("#mtgSheet").classList.contains("on")) closeSheet("mtgSheet"); return; }
@@ -3568,7 +3569,7 @@ $("#mtnForm").onsubmit = async e => { e.preventDefault(); if (!mtnCan()) { toast
     openMtg(id);
   } catch(err) { M.textContent = "사진을 올리지 못했어요. 인터넷을 확인하고 다시 눌러 주세요."; } finally { B.disabled = false; } };
 function mtgFit(fr){ try { const d = fr.contentDocument; if (!d || !d.documentElement) return; const h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0); if (h > 0) fr.style.height = (h + 4) + "px"; } catch(e) {} }
-function openMtg(id){ if (!mtgOk()) { toast(meOk() ? "운영진만 볼 수 있어요" : "먼저 본인 확인을 해 주세요"); return; }
+function openMtg(id){ if (!mtgOk()) { toast(meOk() ? "임원만 볼 수 있어요" : "먼저 본인 확인을 해 주세요"); return; }
   const D = mtgDocs(), x = D.find(d => d.id === id) || D[0]; if (!x) return; const S = $("#mtgSel");
   S.innerHTML = ""; D.forEach(d => { const o = el("option", null, `${md(d.d)} ${d.title}`); o.value = d.id; S.append(o); }); S.value = x.id; S.hidden = D.length < 2;
   $("#mtgT").textContent = `🗂️ ${md(x.d)} ${x.title}`; $("#mtgNew").hidden = !!x.min; if (x.url) $("#mtgNew").href = new URL(x.url, location.href).href; mtgMemo($("#mtgMemo2"));
@@ -3615,7 +3616,7 @@ function openFromHash(){ const h = decodeURIComponent(location.hash || "");
   if (h.startsWith("#bp=")) { const id = h.slice(4), x = (state.bbs || {})[id]; history.replaceState(null, "", location.pathname);
     if (x && !x.del) { if (bbsMode !== x.t) { bbsMode = x.t; LS.set("sh-bbsmode", bbsMode); } const i = bbsPosts(x.t).findIndex(([k]) => k === id); if (i >= bbsN) bbsN = i + 1; bcmOpen.delete(id); renderBbs(true); document.getElementById("s-bbs").scrollIntoView(); flashTo($("#bbsList"), `[data-pid="${CSS.escape(id)}"]`, id); }
     else document.getElementById("s-bbs").scrollIntoView(); return; }
-  if (h.startsWith("#mtg")) { const id = h.startsWith("#mtg=") ? h.slice(5) : ""; history.replaceState(null, "", location.pathname); if (mtgOk()) openMtg(id); else { toast(meOk() ? "운영진만 볼 수 있어요" : "먼저 본인 확인을 해 주세요"); } return; }
+  if (h.startsWith("#mtg")) { const id = h.startsWith("#mtg=") ? h.slice(5) : ""; history.replaceState(null, "", location.pathname); if (mtgOk()) openMtg(id); else { toast(meOk() ? "임원만 볼 수 있어요" : "먼저 본인 확인을 해 주세요"); } return; }
   if (h === "#push") { history.replaceState(null, "", location.pathname); $("#pushOpen").click(); return; }
   if (h === "#spon") { history.replaceState(null, "", location.pathname); openSponTab(); return; }
   if (h.startsWith("#mr")) { const ym = /^#mr=\d{4}-\d{2}$/.test(h) ? h.slice(4) : ""; history.replaceState(null, "", location.pathname); openMR(ym); return; }
