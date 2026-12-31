@@ -1,4 +1,4 @@
-// 리쿠스 대화 앱 껍데기: 알림 받기와 눌러서 열기. 대화 내용은 여기에 남기지 않음
+// 리쿠스 대화 앱 껍데기: 알림 받기와 눌러서 열기. 대화 내용은 여기에 남기지 않음. 다른 앱에서 공유한 것만 화면에 넘길 때까지 이 휴대폰에 잠깐 둠
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const SCOPE = self.registration.scope, hashOf = u => (String(u || '').match(/#([rmt0-9=&-]{1,60})$/) || [])[1] || '';
@@ -29,4 +29,7 @@ self.addEventListener('notificationclick', e => {
   })());
 });
 // 설치할 수 있게 하고, 인터넷이 끊겼을 때 안내를 보여 줌
-self.addEventListener('fetch', e => { if (e.request.mode !== 'navigate') return; e.respondWith(fetch(e.request).catch(() => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리쿠스 대화</title><body style="font:16px/1.6 sans-serif;padding:48px 24px;word-break:keep-all"><h2 style="margin:0 0 8px">인터넷 연결을 확인해 주세요</h2><button onclick="location.reload()" style="font:inherit;font-weight:700;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#3b5bdb;color:#fff">다시 열기</button>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))); });
+// 다른 앱의 공유 목록에서 「리쿠스 대화」를 고르면: 받은 글과 파일을 잠깐 두고 화면을 엶. 화면이 대화방에 넘기면 바로 지움
+const keep = v => new Promise((ok, no) => { const o = indexedDB.open('lkshare', 1); o.onupgradeneeded = () => o.result.createObjectStore('in'); o.onerror = () => no(o.error); o.onsuccess = () => { const t = o.result.transaction('in', 'readwrite'); t.objectStore('in').put(v, 1); t.oncomplete = () => { o.result.close(); ok(); }; t.onerror = () => { o.result.close(); no(t.error); }; }; });
+const taken = async q => { let h = 'share=1'; try { const f = await q.formData(), s = k => String(f.get(k) || '').slice(0, 20000); await keep({ at: Date.now(), title: s('title'), text: s('text'), url: s('url'), files: f.getAll('files').filter(x => x && typeof x !== 'string' && x.size).slice(0, 30) }); } catch (x) { h = 'share=0'; } return Response.redirect(SCOPE + '#' + h, 303); };
+self.addEventListener('fetch', e => { if (e.request.method === 'POST' && e.request.url.startsWith(SCOPE) && new URL(e.request.url).searchParams.has('share')) return e.respondWith(taken(e.request)); if (e.request.mode !== 'navigate') return; e.respondWith(fetch(e.request).catch(() => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리쿠스 대화</title><body style="font:16px/1.6 sans-serif;padding:48px 24px;word-break:keep-all"><h2 style="margin:0 0 8px">인터넷 연결을 확인해 주세요</h2><button onclick="location.reload()" style="font:inherit;font-weight:700;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#3b5bdb;color:#fff">다시 열기</button>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }))); });
