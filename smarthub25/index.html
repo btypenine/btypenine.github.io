@@ -1636,11 +1636,11 @@ details.art summary span:nth-child(2){word-break:keep-all}
 </div></div>
 
 <script>var HASH_AT_LOAD = location.hash || "";</script>
-<script src="data.js?v=2026.12.31-1"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
+<script src="data.js?v=2026.12.31-2"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.31-1";
+const APP_VER = "2026.12.31-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -2034,7 +2034,7 @@ const opsOn = e => e.ops === undefined || e.ops === "" ? !e.org : !!+e.ops;
 // 협회 전체 일정(ASSOC27): 보기만 하는 목록. 알림·참석·후기와 안 엮임 (2026-12-11)
 function renderAssoc(){
   const B = $("#assocList"); B.innerHTML = ""; const L = (typeof ASSOC27 !== "undefined" ? ASSOC27 : []); let lastM = "";
-  B.append(el("p", "s", "(사)스마트허브경영자협회 2027 행사 계획(협회 2026.12.30 작성)이에요. 협회 사정에 따라 바뀔 수 있고, 앱 알림은 가지 않아요."));
+  B.append(el("p", "s", "(사)스마트허브경영자협회 2027 행사 계획(협회 2026.12.31 작성)이에요. 협회 사정에 따라 바뀔 수 있고, 앱 알림은 가지 않아요."));
   L.forEach(a => { const mo = +a.d.slice(5, 7); if (mo + "" !== lastM) { lastM = mo + ""; B.append(el("div", "mhd", mo + "월")); }
     const r = el("div", "asr" + (( a.d2 || a.d) < today() ? " past" : "")), dt = el("div", "dt"); a.nd ? dt.append(el("b", null, "–"), el("small", null, "미정")) : dt.append(el("b", null, +a.d.slice(8, 10) + (a.d2 ? "~" + +a.d2.slice(8, 10) : "")), el("small", null, "일월화수목금토"[new Date(a.d + "T00:00:00").getDay()]));
     const tt = el("div"); tt.append(el("b", null, wj(a.title)), el("small", null, [a.t, a.place, a.host ? "주관 " + a.host : ""].filter(Boolean).join(" · ") || "시간·장소 미정")); if (a.memo) tt.append(el("small", "amemo", "※ " + a.memo));
