@@ -60,6 +60,7 @@ input[type=text],input[type=number]{width:100%;min-height:50px;font-size:18px;bo
 .st{font-size:12px;color:var(--sub)}
 .guess{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .ok{color:var(--ok);font-weight:800}
+.chip.on .btn.ghost{color:#2a0710;border-color:#9c6b76;background:transparent}
 .confirm{border:2px solid var(--hot);border-radius:14px;padding:14px;margin:12px 0;text-align:center;word-break:keep-all}
 .confirm .cw{font:400 30px "Black Han Sans","Noto Sans KR",sans-serif;margin:6px 0 10px;word-break:keep-all}
 .confirm .row{justify-content:center}
@@ -105,6 +106,7 @@ details ol{margin:6px 0;padding-left:20px}
   <summary>게임 규칙 보기</summary>
   <ol>
     <li>방장이 방을 만들고 QR을 보여 주면, 각자 폰으로 스캔해 닉네임으로 참가함. 참가 순서대로 출제자가 됨</li>
+    <li>참가한 사람이 모두 '준비'를 누르면 게임이 시작됨(2명 이상). 다음 판도 모두 '다음 판 준비'를 누르면 시작됨</li>
     <li>출제자 폰에만 후보 단어 5개가 뜸(약 1만 개 중에서, 이 방에서 나온 단어와 감자튀김·쓰레기통 같은 합성 단어는 빼고). 그중 하나를 히든 워드로 고름(다시 뽑기 1번)</li>
     <li>출제자가 힌트 단어를 내면 AI가 연관성을 소수점 첫째 자리까지 판정함. 힌트와 점수는 기준점 미만이어도 모두에게 바로 보임</li>
     <li>힌트와 답은 '제출'을 누르면 내 화면에만 먼저 크게 보임. 틀렸으면 '수정', 맞으면 '확정 제출'을 눌러야 반영됨</li>
@@ -176,7 +178,14 @@ function nextSetter(){return D?nextOf(D):null}
 async function tx(fn){let changed=false;
   const r=await runTransaction(roomRef(),cur=>{if(!cur)return;const c=JSON.parse(JSON.stringify(cur));const ok=fn(c);if(!ok)return;changed=true;return c},{applyLocally:false});
   return r.committed&&changed}
-function startRound(c,setter,round){c.game={phase:"pick",setter,rk:rid(),round,stage:1};c.guesses=null}
+function startRound(c,setter,round){c.game={phase:"pick",setter,rk:rid(),round,stage:1};c.guesses=null;for(const k in (c.players||{}))c.players[k].ready=null}
+/* 모두 준비하면 시작: 참가자 2명 이상, 전원 준비 */
+const lobbyReady=c=>{const o=orderOf(c);return o.length>=2&&o.every(id=>c.players[id].ready)};
+const nextReady=c=>{const o=orderOf(c),nr=(c.game&&c.game.nr)||{};return o.length>=2&&o.every(id=>nr[id])};
+function autoStart(c){const g=c.game;
+  if((!g||!g.phase||g.phase==="lobby")&&lobbyReady(c)){startRound(c,orderOf(c)[0],1);return true}
+  if(g&&g.phase==="result"&&nextReady(c)){startRound(c,nextOf(c),(g.round||0)+1);return true}
+  return false}
 const timerHTML=end=>end?`<div class="timer" id="tmr" data-end="${end}"><b id="tmrTx"></b><div class="tbar"><i id="tmrBar"></i></div></div>`:"";
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* 서로 다른 분야 5개에서 하나씩, 이 방에서 이미 나온 단어는 빼고 */
@@ -217,12 +226,14 @@ function stageHTML(){
     let h=`<div class="stagebar"><h2>참가하기</h2><span class="tag">${o.length}명</span></div>
     <div class="qr"><img id="qrImg" alt="게임방 QR 코드"><div><div class="muted">방 코드</div><div class="code">${esc(R)}</div><div class="row" style="margin-top:6px"><button class="btn ghost small" id="share">링크 보내기</button></div></div></div>`;
     if(!amPlayer())h+=`<form class="row" id="fJoin"><input type="text" id="nick" placeholder="닉네임 (예: 다빈)" maxlength="10" autocomplete="off" value="${esc(ls.get("hw-name")||"")}"><button class="btn small">참가</button></form>`;
-    else h+=`<p class="muted">참가 완료. 모두 들어오면 누구든 '게임 시작'을 누르세요.</p>`;
-    h+=`<div class="chips">${o.map(p=>`<span class="chip">${esc(p.name)}${p.id===me?" (나)":""}<button class="btn ghost small" data-kick="${esc(p.id)}" aria-label="${esc(p.name)} 빼기" style="min-height:30px;padding:0 8px">✕</button></span>`).join("")||'<span class="muted">아직 없음</span>'}</div>
+    else h+=`<p class="muted">참가 완료. 모두 '준비'를 누르면 게임이 바로 시작됩니다.</p>`;
+    h+=`<div class="chips">${o.map(p=>`<span class="chip${p.ready?" on":""}">${p.ready?"✓ ":""}${esc(p.name)}${p.id===me?" (나)":""}<button class="btn ghost small" data-kick="${esc(p.id)}" aria-label="${esc(p.name)} 빼기" style="min-height:30px;padding:0 8px">✕</button></span>`).join("")||'<span class="muted">아직 없음</span>'}</div>
     <div class="row"><span class="muted">공개 기준점</span>${[85,90,95].map(n=>`<button class="chip${st.th===n?" on":""}" data-th="${n}">${n}%</button>`).join("")}</div>
     <div class="row" style="margin-top:6px"><span class="muted">단계마다 힌트 시도</span>${[3,5,7].map(n=>`<button class="chip${st.maxTries===n?" on":""}" data-tries="${n}">${n}번</button>`).join("")}</div>
     <div class="row" style="margin-top:6px"><span class="muted">판정</span><button class="chip${st.judge==="ai"?" on":""}" data-judge="ai">AI 판정</button><button class="chip${st.judge==="manual"?" on":""}" data-judge="manual">출제자가 직접 점수</button></div>
-    <p class="err" id="err">${esc(ui.err)}</p><button class="btn" id="start" style="width:100%" ${o.length<2||!amPlayer()?"disabled":""}>게임 시작</button>`;
+    <p class="err" id="err">${esc(ui.err)}</p>${(()=>{const rd=o.filter(p=>p.ready).length,mine=amPlayer()&&D.players[me].ready,wait=o.filter(p=>!p.ready).map(p=>esc(p.name));
+      return `<button class="btn${mine?" ghost":""}" id="ready" style="width:100%" ${!amPlayer()?"disabled":""}>${mine?"준비 취소":"준비"} (${rd}/${o.length})</button>
+      <p class="muted" style="margin-top:8px">${o.length<2?"2명 이상 들어와야 시작합니다":wait.length?`준비 안 한 사람: ${wait.join(", ")}`:"모두 준비 완료 · 곧 시작합니다"}</p>`})()}`;
     return h;
   }
   const head=`<div class="stagebar"><h2>${g.round}판 · ${g.stage}단계</h2><span class="tag">출제자 ${sName}</span></div>`;
@@ -274,7 +285,9 @@ function stageHTML(){
     <div class="env"><span class="seal"></span><div class="s">히든 워드</div><div class="big">${esc(r.answer)}</div><div class="s">${r.noHint?`출제자가 1분 안에 힌트를 못 냄 · <b>${(r.winners||[]).map(w=>esc(pname(w))).join(", ")}</b> 각 +1점`:(r.winners||[]).length?`<b>${(r.winners||[]).map(w=>esc(pname(w))).join(", ")}</b> 정답 · 각 +1점`:`3단계까지 아무도 못 맞힘`}${(r.fails||[]).length?`<br>출제자 <b>${sName}</b> +${r.setterPts}점 (${r.fails.map(n=>n+"단계 +"+n).join(", ")})`:""}</div></div>
     ${guesses().filter(x=>x.stage===g.stage).length?`<div class="muted">${g.stage}단계 모두의 답</div>${guesses().filter(x=>x.stage===g.stage).map(x=>`<div class="guess"><span>${esc(pname(x.pid))} · ${esc(x.w)}</span>${x.status==="right"?'<span class="ok">정답</span>':'<span class="muted">오답</span>'}</div>`).join("")}`:""}
     <div class="muted">힌트 전부</div>${hs.map(x=>hrow(x.w,x.score,true)+(x.reason?`<div class="st">${x.stage}단계 · ${esc(x.reason)}</div>`:"")).join("")||'<p class="muted">없음</p>'}
-    <button class="btn" id="nextRound" style="width:100%;margin-top:14px">다음 판 (출제자 ${esc(pname(nextSetter()))})</button>`;
+    ${(()=>{const o=players(),nr=g.nr||{},rd=o.filter(p=>nr[p.id]).length,mine=!!nr[me],wait=o.filter(p=>!nr[p.id]).map(p=>esc(p.name));
+      return `<button class="btn${mine?" ghost":""}" id="nextRound" style="width:100%;margin-top:14px" ${!amPlayer()?"disabled":""}>${mine?"준비 취소":`다음 판 준비 (출제자 ${esc(pname(nextSetter()))})`} · ${rd}/${o.length}</button>
+      <p class="muted" style="margin-top:8px">${wait.length?`준비 안 한 사람: ${wait.join(", ")}`:"모두 준비 완료 · 곧 시작합니다"}</p>`})()}`;
   }
   return "";
 }
@@ -320,6 +333,7 @@ JSON 하나만 답하세요: {"score": 숫자, "reason": "판정 이유 20자 �
 
 /* ---------- 심판: 방에 있는 아무 폰이나 진행시킴 (조건이 맞을 때만 한 번 적용) ---------- */
 function stepRoom(c,t){
+  if(autoStart(c))return true;
   const g=c.game;if(!g)return false;const st=Object.assign({th:95,maxTries:5},c.settings||{});
   const hs=Object.entries(g.hints||{});
   if(g.phase==="hint"&&g.pend){ /* 판정 중에는 시간이 멈춤. 출제자 폰이 끊겨 판정이 안 오면 남은 시간을 돌려주고 풀어 줌 */
@@ -355,7 +369,10 @@ function finishRoom(c,win,noHint){
   for(const k in (g.hints||{}))g.hints[k].revealed=g.hints[k].revealed||false;
   g.phase="result";g.result={winners:win,answer:g.ans,scored:true,noHint:!!noHint,fails,setterPts:fails.reduce((a,b)=>a+b,0)};return true}
 function due(){
-  const g=Gm(),t=now();if(!D||!D.game)return false;
+  const g=Gm(),t=now();if(!D)return false;
+  if(g.phase==="lobby")return !!(D.players&&lobbyReady(D));
+  if(g.phase==="result")return !!(D.players&&nextReady(D));
+  if(!D.game)return false;
   if(g.phase==="hint")return g.pend?t-(g.pend.at||0)>PEND_MS:(g.hintEnd&&t>g.hintEnd);
   if(g.phase==="guess"){if(g.revealReq||(g.guessEnd&&t>g.guessEnd))return true;
     const gl=players().filter(p=>p.id!==g.setter).map(p=>p.id),list=guesses().filter(x=>x.stage===g.stage);
@@ -458,16 +475,16 @@ document.addEventListener("click",async e=>{
       case"leave":go("");break;
       case"share":{const url=BASE+"?r="+R;try{if(navigator.share)await navigator.share({title:"히든 워드 연상게임",text:"게임방 "+R,url});else{await navigator.clipboard.writeText(url);err("링크를 복사했습니다")}}catch(x){}break}
       case"showQr":ui.showQr=!ui.showQr;render();break;
-      case"start":await tx(c=>{const G=c.game;if(G&&G.phase&&G.phase!=="lobby")return false;const o=orderOf(c);if(o.length<2)return false;startRound(c,o[0],1);return true});break;
+      case"ready":await tx(c=>{const G=c.game;if(G&&G.phase&&G.phase!=="lobby")return false;const p=c.players&&c.players[me];if(!p)return false;p.ready=!p.ready;autoStart(c);return true});break;
       case"reroll":ui.cands=pick5();ui.rerolled=true;render();break;
-      case"nextRound":await tx(c=>{const G=c.game;if(!G||G.phase!=="result"||G.round!==g.round)return false;startRound(c,nextOf(c),(G.round||0)+1);return true});break;
+      case"nextRound":await tx(c=>{const G=c.game;if(!G||G.phase!=="result"||G.round!==g.round||!(c.players&&c.players[me]))return false;G.nr=G.nr||{};G.nr[me]=G.nr[me]?null:true;autoStart(c);return true});break;
       case"skip":ui.skipAsk=!ui.skipAsk;ui.resetAsk=false;renderBoard();break;
       case"skipNo":ui.skipAsk=false;renderBoard();break;
       case"skipYes":ui.skipAsk=false;await tx(c=>{const G=c.game;if(!G||G.rk!==g.rk||G.phase==="result"||G.phase==="lobby")return false;startRound(c,nextOf(c),(G.round||0)+1);return true});break;
       case"reset":ui.resetAsk=!ui.resetAsk;ui.skipAsk=false;renderBoard();break;
       case"resetNo":ui.resetAsk=false;renderBoard();break;
       case"resetKeep":case"resetAll":{ui.resetAsk=false;const all=t.id==="resetAll";
-        await tx(c=>{c.game=null;c.guesses=null;if(all){c.players=null;c.used=null}else for(const k in (c.players||{}))c.players[k].score=0;return true});
+        await tx(c=>{c.game=null;c.guesses=null;if(all){c.players=null;c.used=null}else for(const k in (c.players||{})){c.players[k].score=0;c.players[k].ready=null}return true});
         window.scrollTo({top:0,behavior:"smooth"});break}
     }
   }catch(x){err("저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요")}
