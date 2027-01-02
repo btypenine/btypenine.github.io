@@ -1693,11 +1693,11 @@ details.art summary span:nth-child(2){word-break:keep-all}
 </div></div>
 
 <script>var HASH_AT_LOAD = location.hash || "";</script>
-<script src="data.js?v=2026.12.31-3"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
+<script src="data.js?v=2027.01.02-1"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2026.12.31-3";
+const APP_VER = "2027.01.02-1";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
@@ -3696,7 +3696,7 @@ document.querySelectorAll(".sheet").forEach(sh => sh.addEventListener("click", e
 let booted = false;
 function renderAll(){
   const act = document.activeElement;
-  renderAdmin(); try { renderAcct(); } catch(e) {} renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderMRBan(); mrAuto(); } catch(e) {} try { renderTick(); } catch(e) {} try { renderFin(); } catch(e) {} try { renderMtg(); } catch(e) {} try { renderMy(); } catch(e) {} try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
+  renderAdmin(); try { renderAcct(); } catch(e) {} renderMembers(); renderRules(); renderNext(); renderPlan(); renderBoards(); renderBbs(); renderPolls(); renderLedger(); renderNtc(); renderTodo(); renderFame(); renderBento(); syncSetGroups(); try { renderMRBan(); mrAuto(); } catch(e) {} try { renderTick(); } catch(e) {} try { renderFin(); } catch(e) {} try { renderMtg(); } catch(e) {} try { renderMy(); } catch(e) {} try { goMag(); } catch(e) {} try { renderRem(); renderOps(); setTimeout(() => syncSched(false), 0); } catch(e) {}
   if (!(act && act.closest && act.closest("#feed"))) renderFeed();
   if (curEv && $("#evSheet").classList.contains("on")) renderEvSheet();
   if ($("#board").classList.contains("on") && !$("#board").contains(act)) renderPosts();
@@ -3809,7 +3809,9 @@ function renderMyBk(){ const B = $("#myBk"), A = $("#myAsk"); if (B.dataset.sig 
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && myKey() && myOk() && $("#myCal").classList.contains("on")) mySync(); });
 window.addEventListener("storage", e => { if (e.key === myLsk() && myOk()) { myLoad(); renderMy(); } });
 
+let magPend = ""; function goMag(){ if (!magPend || !meOk() || $("#gate").classList.contains("on")) return; const k = magPend; magPend = ""; location.href = "mag/" + k + ".html"; }
 function openFromHash(){ const h = decodeURIComponent(location.hash || "");
+  if (/^#mag=\d{4}$/.test(h)) { history.replaceState(null, "", location.pathname); magPend = h.slice(5); goMag(); return; }   // 월간 매거진(mag/YYMM.html). 본인 확인 전이면 확인한 뒤 열림
   if (h === "#my" || h.startsWith("#my=")) { const k = /^#my=[\w-]{22}$/.test(h) ? h.slice(4) : ""; history.replaceState(null, "", location.pathname); myPend = k; if (meOk() || !k) openMy(); return; }   // 본인 확인 전이면 확인한 뒤 열림(renderMy)
   if (h.startsWith("#rv=")) { const id = h.slice(4), r = (state.rev || {})[id]; history.replaceState(null, "", location.pathname);
     if (r && !r.del && evOf(r.b)) { openBoard(r.b); flashTo($("#bdPosts"), `[data-rid="${CSS.escape(id)}"]`, id); } else document.getElementById("s-rev").scrollIntoView(); return; }
