@@ -1483,7 +1483,7 @@ details.art summary span:nth-child(2){word-break:keep-all}
 <!-- 임원 편집 -->
 <div class="sheet" id="offSheet" role="dialog" aria-modal="true" aria-labelledby="offT"><div class="sheetin">
   <div class="sh"><h2 id="offT">임원 정보</h2><button type="button" class="x" data-close="offSheet" aria-label="닫기">✕</button></div>
-  <div class="grid2"><label class="fld">직책<input type="text" id="oR" maxlength="12" placeholder="예: 사무차장, 골프회장"></label><label class="fld">이름<input type="text" id="oN" maxlength="10"></label></div>
+  <div class="grid2"><label class="fld">직책<input type="text" id="oR" maxlength="12" placeholder="예: 사무차장"></label><label class="fld">이름<input type="text" id="oN" maxlength="10"></label></div>
   <label class="fld">소속<input type="text" id="oC" maxlength="20"></label>
   <label class="fld">메모 (선택)<input type="text" id="oNote" maxlength="20" placeholder="예: 2028 회장 예정"></label>
   <label class="fld">구분<select id="oG"><option value="staff">실무 운영진 (회장·사무국장·재무·사무차장)</option><option value="etc">그 밖의 임원·분과장</option></select></label>
@@ -1693,11 +1693,11 @@ details.art summary span:nth-child(2){word-break:keep-all}
 </div></div>
 
 <script>var HASH_AT_LOAD = location.hash || "";</script>
-<script src="data.js?v=2027.01.02-1"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
+<script src="data.js?v=2027.01.02-2"></script><!-- v는 APP_VER와 같게: 새 버전이 뜰 때 일정·명단 자료도 함께 새로 받음 -->
 <script>
 "use strict";
 // ================= 25기 설정 (여기만 고치면 됨) =================
-const APP_VER = "2027.01.02-1";
+const APP_VER = "2027.01.02-2";
 const TZ = 9;                                     // 한국 시간
 const STORE = "https://textdb.dev/api/data/smarthub25-2027-d07757bd-5339-40de-aaca-d78f3d15f406";   // 마카오 앱과 다른 새 저장소
 const TOPIC = "smarthub25-2027-55f404449d", NTFY = "https://ntfy.sh/";                              // 새 알림 채널
